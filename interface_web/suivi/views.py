@@ -251,6 +251,11 @@ def accueil(request):
         bilan = _bilan_equipage(derniere)
         trafic = _trafic(donnees["trafic"])
         previsions = _previsions(donnees["trafic"], None if derniere["incomplet"] else derniere["niveau"])
+        # La tuile du trafic annonce la même semaine prochaine que le bloc Prévisions (prevision.py)
+        semaine = {l["cle"]: l["horizons"][0] for l in (previsions or {}).get("lieux", [])}
+        for x in (trafic or {}).get("lieux", []):
+            if x.get("prevision") and x["cle"] in semaine:
+                x["prevision"] = {**x["prevision"], "bas_txt": semaine[x["cle"]]["bas"], "haut_txt": semaine[x["cle"]]["haut"]}
     hist = ex.historique()
     # Une analyse incomplète n'annonce pas la couleur : la scène reste dans la brume
     meteo = _meteo(derniere["niveau"] if derniere and not derniere["incomplet"] else None)
