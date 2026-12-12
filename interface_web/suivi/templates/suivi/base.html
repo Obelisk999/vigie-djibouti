@@ -1,0 +1,47 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titre %}Vigie Djibouti{% endblock %}</title>
+<link rel="icon" href="{% static 'suivi/img/favicon.svg' %}" type="image/svg+xml">
+<link rel="preload" href="{% static 'suivi/polices/big-shoulders.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'suivi/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'suivi/css/agents.css' %}">
+<link rel="stylesheet" href="{% static 'suivi/css/scene.css' %}">
+<link rel="stylesheet" href="{% static 'suivi/css/pages.css' %}">
+<link rel="stylesheet" href="{% static 'suivi/css/plus.css' %}">
+<script>
+// Avant l'affichage : animations coupées si l'utilisateur l'a choisi, ou si son système le demande
+(() => {
+  const h = document.documentElement; h.classList.add("js");
+  let choix = null; try { choix = localStorage.getItem("anim"); } catch (e) {}
+  h.dataset.anim = choix || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
+})();
+</script>
+</head>
+<body data-mer="{{ meteo.mer|default:'vert' }}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="ag-peau" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="#ffe36b"/><stop offset=".6" stop-color="#ffc22e"/><stop offset="1" stop-color="#f08a12"/></radialGradient>
+  <linearGradient id="ag-laiton" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3c45a"/><stop offset=".35" stop-color="#ffeab0"/><stop offset="1" stop-color="#b9781c"/></linearGradient>
+  <linearGradient id="ag-barbe" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3e2e6"/></linearGradient>
+</defs></svg>
+{% block cadre %}
+<div class="portique" id="portique" aria-hidden="true"><i></i></div>
+<header class="barre">
+  <a class="marque" href="{% url 'accueil' %}"><img src="{% static 'suivi/img/favicon.svg' %}" alt="">VIGIE DJIBOUTI</a>
+  <nav aria-label="Principale">{% block nav %}<a href="{% url 'accueil' %}">Accueil</a><a href="{% url 'accueil' %}#maintenant">En ce moment</a><a href="{% url 'accueil' %}#prevoir">Prévisions</a><a href="{% url 'epreuve' %}">À l'épreuve</a><a href="{% url 'accueil' %}#journal">Journal de bord</a>{% endblock %}</nav>
+  <button type="button" class="bouton petit" data-ouvre="depart">Nouvelle analyse</button>
+</header>
+<main>{% block contenu %}{% endblock %}</main>
+<footer class="pied">
+  <span>Vigie Djibouti, Université de Djibouti, Master 2 IA et modélisation des données. Ce site n'engage ni le port de Djibouti ni ses exploitants.{% if en_ligne %} Version en ligne de démonstration.{% endif %}</span>
+  <button type="button" class="anim-bascule" id="anim">Couper les animations</button>
+</footer>
+{% include "suivi/_depart.html" %}
+{% endblock %}
+<div id="infobulle" role="tooltip"></div>
+<script src="{% static 'suivi/js/app.js' %}" defer></script>
+{% block script %}{% endblock %}
+</body>
+</html>

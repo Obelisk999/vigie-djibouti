@@ -1,0 +1,8 @@
+{# Face d'un conteneur : un événement #}
+<span class="boite-haut"><span class="mono">DJIU {{ ev.numero|stringformat:"04d" }}</span><span class="effet">{% if ev.langues_label %}<span class="badge-langue">{{ ev.langues_label }}</span>{% endif %}{{ ev.effet_label }}</span></span>
+<strong class="boite-titre" dir="auto">{{ ev.titre }}</strong>
+<span class="boite-bas">
+  {% if ev.statut_aff %}<span class="pastille {{ ev.statut_aff.classe }}"><span class="icone">{{ ev.statut_aff.icone }}</span>{{ ev.statut_aff.label }}</span>
+  <span class="verrous" data-tip="{{ ev.nb_sources }} média{{ ev.nb_sources|pluralize }} indépendant{{ ev.nb_sources|pluralize }}, {{ ev.verrous|length }} exigés">{% for v in ev.verrous %}<i class="{% if v %}ok{% endif %}"></i>{% endfor %}</span>
+  {% else %}<span class="pastille"><span class="icone">…</span>À vérifier</span>{% endif %}
+</span>

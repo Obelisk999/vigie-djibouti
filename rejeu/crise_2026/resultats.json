@@ -1,0 +1,565 @@
+{
+ "lieu": "Bab el-Mandeb",
+ "semaines": [
+  {
+   "debut": "2026-09-28",
+   "fin": "2026-10-04",
+   "articles": 168,
+   "medias": 127,
+   "faits": 30,
+   "confirmes": 4,
+   "score": 72.2,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 55.1,
+    "haut": 77.0,
+    "solide": false,
+    "niveau_bas": "orange",
+    "niveau_haut": "rouge"
+   },
+   "navires": 29.6,
+   "principaux": [
+    {
+     "titre": "Les Saoudiens préparent une offensive visant à briser l’emprise des Houthis sur le détroit de la mer Rouge",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.38
+    },
+    {
+     "titre": "Houthi-Al-Shabaab Ties Threaten Red Sea Trade, U.S. Warns",
+     "nb_sources": 5,
+     "statut": "confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.256
+    },
+    {
+     "titre": "EU Seeks More Warships As Houthi Attacks Strain Red Sea Mission",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.192
+    },
+    {
+     "titre": "Somali Forces Free Oil Tanker Hijacked by Pirates",
+     "nb_sources": 3,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.155
+    }
+   ]
+  },
+  {
+   "debut": "2026-10-05",
+   "fin": "2026-10-11",
+   "articles": 189,
+   "medias": 124,
+   "faits": 30,
+   "confirmes": 1,
+   "score": 24.3,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 43.4,
+    "solide": false,
+    "niveau_bas": "vert",
+    "niveau_haut": "orange"
+   },
+   "navires": 28.3,
+   "principaux": [
+    {
+     "titre": "Houthis seize Perim Island in Bab al-Mandeb Strait",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 5,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.097
+    },
+    {
+     "titre": "How Conflict in Ethiopia Poses Another Threat to Red Sea Shipping",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "commerce_fret",
+     "effet": "risque",
+     "poids": 0.078
+    },
+    {
+     "titre": "5 Seafarers Killed During Rescue of Hijacked Ship Off Somalia",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 4,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.077
+    },
+    {
+     "titre": "Maritime Authority: Explosions Near Tanker in the Gulf of Aden",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 4,
+     "categorie": "commerce_fret",
+     "effet": "risque",
+     "poids": 0.077
+    }
+   ]
+  },
+  {
+   "debut": "2026-10-12",
+   "fin": "2026-10-18",
+   "articles": 181,
+   "medias": 142,
+   "faits": 30,
+   "confirmes": 1,
+   "score": 53.6,
+   "niveau": "orange",
+   "fourchette": {
+    "bas": 5.8,
+    "haut": 56.4,
+    "solide": false,
+    "niveau_bas": "vert",
+    "niveau_haut": "orange"
+   },
+   "navires": 26.4,
+   "principaux": [
+    {
+     "titre": "Mer Rouge : un drone abattu par la France près d’un porte-conteneurs",
+     "nb_sources": 8,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.507
+    },
+    {
+     "titre": "Another Hormuz? What to know about the Houthi threat to the Red Sea",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.058
+    },
+    {
+     "titre": "La quête de l’Éthiopie pour un accès maritime à la mer Rouge : une priorité stratégique pour le développement économique, la sécurité nationale et…",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "Comment le trafic maritime a repris en toute discrétion dans le canal de Suez",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "commerce_fret",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2026-10-19",
+   "fin": "2026-10-25",
+   "articles": 177,
+   "medias": 138,
+   "faits": 30,
+   "confirmes": 0,
+   "score": 11.6,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 2.1,
+    "haut": 20.9,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 28.9,
+   "principaux": [
+    {
+     "titre": "China, Djibouti Call for Red Sea Maritime Security Amid Regional Tensions",
+     "nb_sources": 3,
+     "statut": "partiel",
+     "gravite": 2,
+     "categorie": "commerce_fret",
+     "effet": "risque",
+     "poids": 0.104
+    },
+    {
+     "titre": "Reopen Bab al-Mandeb: China amid oil disruptions",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.078
+    },
+    {
+     "titre": "Bab el-Mandeb : Pourquoi Djibouti est devenu un point stratégique face aux Houthis",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "securite_maritime",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "Détroit de Bab el-Mandeb: des milliers de réfugiés yéménites à Djibouti",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "securite_maritime",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2026-10-26",
+   "fin": "2026-11-01",
+   "articles": 147,
+   "medias": 100,
+   "faits": 30,
+   "confirmes": 2,
+   "score": 48.8,
+   "niveau": "orange",
+   "fourchette": {
+    "bas": 28.6,
+    "haut": 51.2,
+    "solide": false,
+    "niveau_bas": "vert",
+    "niveau_haut": "orange"
+   },
+   "navires": 27.3,
+   "principaux": [
+    {
+     "titre": "UK Maritime Agency Warns of Possible Pirate Activity in Gulf of Aden",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 3,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.312
+    },
+    {
+     "titre": "Guerre au Moyen-Orient : Une frégate française intercepte un missile balistique en mer Rouge près d'un chasseur de mines belge",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.283
+    },
+    {
+     "titre": "Des pirates somaliens s’emparent d’un bateau de pêche iranien",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.24
+    },
+    {
+     "titre": "Ethiopia to electrify strategic Djibouti Trade Corridor with Multi-Million-Dollar EV Infrastructure Plan",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "corridor_ethiopien",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2026-11-02",
+   "fin": "2026-11-08",
+   "articles": 129,
+   "medias": 96,
+   "faits": 30,
+   "confirmes": 2,
+   "score": 17.7,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 8.6,
+    "haut": 21.4,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 26.3,
+   "principaux": [
+    {
+     "titre": "Pirates hijack Iranian fishing vessel carrying 23 people",
+     "nb_sources": 5,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.177
+    },
+    {
+     "titre": "Indian navy rescues 20 crew from Iranian fishing boat hijacked off Somalia",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 3,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.099
+    },
+    {
+     "titre": "Sécurité maritime : le Japon prolonge sa mission anti-piraterie au large de la Somalie jusqu’en novembre 2027",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.049
+    },
+    {
+     "titre": "Pour traverser la mer Rouge, des navires demandent l'aval des houthis par email",
+     "nb_sources": 8,
+     "statut": "confirme",
+     "gravite": 1,
+     "categorie": "securite_maritime",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2026-11-09",
+   "fin": "2026-11-15",
+   "articles": 121,
+   "medias": 84,
+   "faits": 27,
+   "confirmes": 1,
+   "score": 74.4,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 14.6,
+    "haut": 76.3,
+    "solide": false,
+    "niveau_bas": "vert",
+    "niveau_haut": "rouge"
+   },
+   "navires": 25.6,
+   "principaux": [
+    {
+     "titre": "Houthis take control of Bab el-Mandeb Strait as Yemen's forces withdraw",
+     "nb_sources": 17,
+     "statut": "confirme",
+     "gravite": 5,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.7
+    },
+    {
+     "titre": "AP joins European Union naval patrol fighting piracy in the Gulf of Aden",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 3,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.192
+    },
+    {
+     "titre": "Une recrudescence de la piraterie en Somalie suscite des inquiétudes",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.064
+    },
+    {
+     "titre": "Djibouti’s SGTD brings container terminal services closer to Ethiopian customers",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "operations_portuaires",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2026-11-16",
+   "fin": "2026-11-22",
+   "articles": 141,
+   "medias": 108,
+   "faits": 30,
+   "confirmes": 3,
+   "score": 73.7,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 51.4,
+    "haut": 79.8,
+    "solide": false,
+    "niveau_bas": "orange",
+    "niveau_haut": "rouge"
+   },
+   "navires": 27.0,
+   "principaux": [
+    {
+     "titre": "les Houthis menacent de viser les ports saoudiens",
+     "nb_sources": 10,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.459
+    },
+    {
+     "titre": "Bab el-Mandeb : les Houthis prennent le contrôle après un retrait saoudien",
+     "nb_sources": 17,
+     "statut": "confirme",
+     "gravite": 5,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.386
+    },
+    {
+     "titre": "Jeddah port: Houthis warn ships to leave after 2 strikes",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.115
+    },
+    {
+     "titre": "Houthis Report New Saudi Strikes on Hodeidah, Threaten Saudi Red Sea Ports",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.105
+    }
+   ]
+  },
+  {
+   "debut": "2026-11-23",
+   "fin": "2026-11-29",
+   "articles": 149,
+   "medias": 110,
+   "faits": 30,
+   "confirmes": 4,
+   "score": 84.9,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 65.7,
+    "haut": 89.9,
+    "solide": true,
+    "niveau_bas": "rouge",
+    "niveau_haut": "rouge"
+   },
+   "navires": 25.4,
+   "principaux": [
+    {
+     "titre": "Houthis threaten Saudi ports after attack on Ras Issa",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.56
+    },
+    {
+     "titre": "Un navire détourné par des pirates dans le golfe d'Aden",
+     "nb_sources": 7,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.507
+    },
+    {
+     "titre": "Yemen's Houthis threaten to target Jeddah and other Saudi Red Sea ports",
+     "nb_sources": 10,
+     "statut": "confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.283
+    },
+    {
+     "titre": "Saudi Red Sea port calls plunge as Houthi threat drives shipping dark",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.086
+    }
+   ]
+  },
+  {
+   "debut": "2026-11-30",
+   "fin": "2026-12-06",
+   "articles": 154,
+   "medias": 111,
+   "faits": 30,
+   "confirmes": 0,
+   "score": 39.5,
+   "niveau": "orange",
+   "fourchette": {
+    "bas": 20.5,
+    "haut": 55.2,
+    "solide": false,
+    "niveau_bas": "vert",
+    "niveau_haut": "orange"
+   },
+   "navires": 30.0,
+   "principaux": [
+    {
+     "titre": "Golfe d’Aden : un petit porte-conteneurs abordé par des pirates",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.256
+    },
+    {
+     "titre": "Norwegian Cruise Line Cancels Red Sea Voyage Over Security Risks",
+     "nb_sources": 3,
+     "statut": "partiel",
+     "gravite": 2,
+     "categorie": "commerce_fret",
+     "effet": "risque",
+     "poids": 0.14
+    },
+    {
+     "titre": "Houthis Claim Attacks on Saudi Arabia's Jeddah Port, Gas Facilities",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.132
+    },
+    {
+     "titre": "Arabie saoudite : un port en mer Rouge visé par un missile houthi, selon la coalition",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.127
+    }
+   ]
+  }
+ ]
+}

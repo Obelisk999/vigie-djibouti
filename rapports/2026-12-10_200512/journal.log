@@ -1,0 +1,55 @@
+
+1/5 Collecte des articles
+  Google News [fr] port de Djibouti                         13 articles
+  Google News [fr] Doraleh                                   1 articles
+  Google News [fr] Djibouti Éthiopie corridor                6 articles
+  Google News [fr] Bab el-Mandeb                            36 articles
+  Google News [fr] golfe d'Aden piraterie                    2 articles
+  Google News [fr] mer Rouge Houthis navires                11 articles
+  Google News [en] Port of Djibouti                         42 articles
+  Google News [en] Doraleh port                              8 articles
+  Google News [en] Djibouti Ethiopia corridor               26 articles
+  Google News [en] Bab el-Mandeb shipping                   54 articles
+  Google News [en] Gulf of Aden piracy                      36 articles
+  Google News [en] Red Sea Houthi shipping                  64 articles
+  RSS gcaptain.com                                           0 articles
+  RSS maritime-executive.com                                 3 articles
+  RSS splash247.com                                          0 articles
+  RSS hellenicshippingnews.com                               0 articles
+  RSS allafrica.com                                          2 articles
+    253 articles uniques, 161 médias distincts
+
+2/5 Regroupement en événements (LLM)
+    60 articles pertinents sur 253, en 3 lot(s)
+    Lot 1/3 : 20 articles
+    8 événements jusqu'ici
+    Lot 2/3 : 20 articles
+    18 événements jusqu'ici
+    Lot 3/3 : 20 articles
+    21 événements jusqu'ici
+    18 événements
+
+3/5 Vérification : règle des sources
+
+  Relance (6 sources) : Piraterie dans le golfe d'Aden : attaques et réponses
+  Relance Google News [en] piracy Gulf of Aden Yemen 2026   16 articles
+  Relance Google News [fr] piracy Gulf of Aden Yemen 2026    0 articles
+    6 -> 8 sources, statut : partiel
+
+  Relance (2 sources) : Trafic maritime au détroit de Bab el-Mandeb en forte hausse
+  Relance Google News [en] ship traffic Bab el-Mandeb Strait December 2026   21 articles
+  Relance Google News [fr] ship traffic Bab el-Mandeb Strait December 2026    0 articles
+    2 -> 2 sources, statut : non_confirme
+
+  Relance (3 sources) : Damerjog va commencer des opérations de transbordement entre navires
+  Relance Google News [en] Damerjog port transshipment operations Djibouti 2026    5 articles
+  Relance Google News [fr] Damerjog port transshipment operations Djibouti 2026    0 articles
+    3 -> 3 sources, statut : partiel
+    Non confirmé : 13, Partiel : 5
+
+4/5 Score de risque
+    score global 9.9/100, niveau VERT
+
+5/5 Synthèse et rapport
+
+Rapport : C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\rapports\2026-12-10_200512\rapport.html

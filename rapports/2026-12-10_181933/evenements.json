@@ -1,0 +1,183 @@
+[
+ {
+  "articles": [
+   145
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "",
+  "date": "2026-12-08",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "zone",
+  "requete_verification": "Red Sea corridor seafarers refusal MV Asian Prosperity",
+  "resume": "Six Filipino seafarers refuse de naviguer dans les zones à risque du sud de la Mer Rouge, du détroit de Bab el-Mandeb et du golfe d'Aden, en raison de la situation de sécurité croissante dans la région.",
+  "titre": "Six marins filipins refusent de naviguer dans le corridor rouge",
+  "reprises": [],
+  "sources": [],
+  "nb_sources": 0,
+  "statut": "non_confirme",
+  "relance": {
+   "requete": "Red Sea corridor seafarers refusal MV Asian Prosperity",
+   "candidats": 0,
+   "ajouts": []
+  },
+  "poids": 0.0
+ },
+ {
+  "articles": [
+   110
+  ],
+  "categorie": "securite_maritime",
+  "contradiction": "",
+  "date": "2026-12-05",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "zone",
+  "requete_verification": "ship traffic Bab el-Mandeb Strait December 2026",
+  "resume": "Le trafic maritime dans le détroit de Bab el-Mandeb atteint un niveau record depuis décembre 2023, indiquant une augmentation de l'activité maritime dans cette zone.",
+  "titre": "Trafic maritime au détroit de Bab el-Mandeb à son niveau le plus élevé depuis 2023",
+  "reprises": [],
+  "sources": [
+   "middleeasteye.net"
+  ],
+  "nb_sources": 1,
+  "statut": "non_confirme",
+  "relance": {
+   "requete": "ship traffic Bab el-Mandeb Strait December 2026",
+   "candidats": 0,
+   "ajouts": []
+  },
+  "poids": 0.0
+ },
+ {
+  "articles": [
+   60,
+   55
+  ],
+  "categorie": "operations_portuaires",
+  "contradiction": "",
+  "date": "2026-12-08",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "port",
+  "requete_verification": "Damerjog port ship-to-ship transshipment operations start",
+  "resume": "Le port de Damerjog prévoit de commencer des opérations de transbordement entre navires à partir du mois de décembre.",
+  "titre": "Damerjog commence des opérations de transbordement entre navires",
+  "reprises": [],
+  "sources": [
+   "capitalethiopia.com",
+   "splash247.com"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "relance": {
+   "requete": "Damerjog port ship-to-ship transshipment operations start",
+   "candidats": 0,
+   "ajouts": []
+  },
+  "poids": 0.0
+ },
+ {
+  "articles": [
+   9,
+   91,
+   73,
+   75,
+   92
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "",
+  "date": "2026-12-04",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "regional",
+  "requete_verification": "Ethiopia-Djibouti energy partnership power link African Development Fund",
+  "resume": "L'Éthiopie et le Djibouti renforcent leurs liens énergétiques régionaux, avec l'approbation d'un financement de 44,6 millions de dollars par l'AFDB pour la mise en place d'une liaison électrique entre les deux pays.",
+  "titre": "Éthiopie et Djibouti renforcent leurs liens énergétiques régionaux",
+  "reprises": [],
+  "sources": [
+   "adi.dj",
+   "hornreview.org",
+   "ethiopiatoday.net",
+   "ethiopianbusinessreview.net",
+   "afdb.org"
+  ],
+  "nb_sources": 5,
+  "statut": "confirme",
+  "poids": 0.0
+ },
+ {
+  "articles": [
+   58,
+   4,
+   57,
+   53,
+   85,
+   90
+  ],
+  "categorie": "operations_portuaires",
+  "contradiction": "",
+  "date": "2026-12-09",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "port",
+  "requete_verification": "Doraleh port expansion Djibouti $600 million",
+  "resume": "Le Djibouti prévoit une expansion de 600 millions de dollars du terminal de Doraleh, avec un financement partiel attendu d'une entreprise maritime, en réponse à l'importance croissante des échanges avec l'Éthiopie.",
+  "titre": "Doraleh : expansion portuaire de 600 millions de dollars prévue",
+  "reprises": [
+   57,
+   53
+  ],
+  "sources": [
+   "ethiopianbusinessreview.net",
+   "allafrica.com",
+   "mereja.com",
+   "foodbusinessmea.com"
+  ],
+  "nb_sources": 4,
+  "statut": "partiel",
+  "poids": 0.0
+ },
+ {
+  "articles": [
+   101
+  ],
+  "categorie": "commerce_fret",
+  "contradiction": "",
+  "date": "2026-12-05",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "zone",
+  "requete_verification": "EDR seeks direct container storage Djibouti terminal",
+  "resume": "L'entreprise EDR souhaite installer un stockage direct de conteneurs au terminal de Djibouti afin de réduire les coûts des cargaisons pour l'Éthiopie.",
+  "titre": "EDR cherche un stockage direct de conteneurs au terminal de Djibouti",
+  "reprises": [],
+  "sources": [
+   "etbusinessview.com"
+  ],
+  "nb_sources": 1,
+  "statut": "non_confirme",
+  "poids": 0.0
+ },
+ {
+  "articles": [
+   89
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "",
+  "date": "2026-12-10",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "zone",
+  "requete_verification": "Ethiopia seeks talks Eritrea Red Sea port access",
+  "resume": "L'Éthiopie envisage de négocier avec l'Erythrée sur l'accès à un port du corridor de la Mer Rouge.",
+  "titre": "L'Éthiopie envisage des négociations avec l'Erythrée sur l'accès à un port",
+  "reprises": [],
+  "sources": [
+   "wisevoter.com"
+  ],
+  "nb_sources": 1,
+  "statut": "non_confirme",
+  "poids": 0.0
+ }
+]

@@ -1,0 +1,26 @@
+{
+ "debut": "2026-11-30T09:32:24+00:00",
+ "maj": "2026-11-30T09:32:51+00:00",
+ "options": {
+  "jours": 7,
+  "min_sources": 5,
+  "collecte_seule": false,
+  "sans_relance": false,
+  "sans_gdelt": true,
+  "fournisseur": "gemini",
+  "modele": "gemini-3.5-flash-lite"
+ },
+ "etapes": [
+  "Collecte des articles",
+  "Regroupement en événements (LLM)",
+  "Vérification : règle des sources",
+  "Score de risque",
+  "Synthèse et rapport"
+ ],
+ "etape": 2,
+ "total": 5,
+ "libelle": "Regroupement en événements (LLM)",
+ "etat": "erreur",
+ "message": "Clé Gemini absente : définissez GEMINI_API_KEY.",
+ "fin": "2026-11-30T09:32:51+00:00"
+}

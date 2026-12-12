@@ -1,0 +1,328 @@
+[
+ {
+  "articles": [
+   141,
+   151
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "",
+  "date": "2026-12-08",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "zone",
+  "requete_verification": "Red Sea corridor seafarers refusal 2026",
+  "resume": "Six Filipino seafarers refuse de naviguer dans les zones à risque du sud de la Mer Rouge, du détroit de Bab el-Mandeb et du golfe d'Aden, en raison de la situation de sécurité croissante.",
+  "titre": "Six seafarers refusent de naviguer dans le corridor rouge",
+  "reprises": [],
+  "sources": [
+   "astig.ph"
+  ],
+  "nb_sources": 1,
+  "statut": "non_confirme"
+ },
+ {
+  "articles": [
+   108
+  ],
+  "categorie": "securite_maritime",
+  "contradiction": "",
+  "date": "2026-12-05",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "zone",
+  "requete_verification": "Bab el-Mandeb ship traffic 2026",
+  "resume": "Le trafic maritime dans le détroit de Bab el-Mandeb atteint un niveau record depuis décembre 2023, indiquant une reprise de la circulation maritime dans cette zone.",
+  "titre": "Trafic maritime au détroit de Bab el-Mandeb à son niveau le plus élevé depuis 2023",
+  "reprises": [],
+  "sources": [
+   "middleeasteye.net"
+  ],
+  "nb_sources": 1,
+  "statut": "non_confirme"
+ },
+ {
+  "articles": [
+   58,
+   53,
+   11
+  ],
+  "categorie": "operations_portuaires",
+  "contradiction": "",
+  "date": "2026-12-08",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "port",
+  "requete_verification": "Damerjog port transshipment operations start 2026",
+  "resume": "Le port de Damerjog prévoit de commencer des opérations de transbordement entre navires à partir du mois de décembre.",
+  "titre": "Damerjog prévoit des opérations de transbordement entre navires",
+  "reprises": [],
+  "sources": [
+   "capitalethiopia.com",
+   "splash247.com",
+   "adi.dj"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel"
+ },
+ {
+  "articles": [
+   8,
+   89,
+   73,
+   90,
+   69
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "",
+  "date": "2026-12-04",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "regional",
+  "requete_verification": "Ethiopia-Djibouti energy partnership 2026",
+  "resume": "L'Éthiopie et le Djibouti renforcent leurs liens énergétiques régionaux, avec l'approbation d'un financement de 44,6 millions de dollars par l'AFDB pour la mise en place d'une liaison électrique.",
+  "titre": "Éthiopie et Djibouti renforcent les liens énergétiques régionaux",
+  "reprises": [],
+  "sources": [
+   "adi.dj",
+   "hornreview.org",
+   "ethiopiatoday.net",
+   "afdb.org",
+   "ethiopianbusinessreview.net"
+  ],
+  "nb_sources": 5,
+  "statut": "confirme"
+ },
+ {
+  "articles": [
+   56,
+   3,
+   55,
+   51,
+   83,
+   88
+  ],
+  "categorie": "operations_portuaires",
+  "contradiction": "",
+  "date": "2026-12-09",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "port",
+  "requete_verification": "Doraleh port expansion Djibouti 2026",
+  "resume": "Le Djibouti prévoit une expansion de 600 millions de dollars du terminal de conteneurs de Doraleh, avec un financement partiel attendu d'une entreprise maritime, et une utilisation croissante par l'Éthiopie.",
+  "titre": "Expansion de 600 millions de dollars du terminal de Doraleh à Djibouti",
+  "reprises": [
+   55,
+   51
+  ],
+  "sources": [
+   "ethiopianbusinessreview.net",
+   "allafrica.com",
+   "mereja.com",
+   "foodbusinessmea.com"
+  ],
+  "nb_sources": 4,
+  "statut": "partiel"
+ },
+ {
+  "articles": [
+   101
+  ],
+  "categorie": "commerce_fret",
+  "contradiction": "",
+  "date": "2026-12-05",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "zone",
+  "requete_verification": "EDR container storage Djibouti terminal 2026",
+  "resume": "L'entreprise EDR souhaite installer un stockage direct de conteneurs au terminal de Djibouti afin de réduire les coûts des cargaisons pour l'Éthiopie.",
+  "titre": "EDR cherche un stockage direct de conteneurs au terminal de Djibouti",
+  "reprises": [],
+  "sources": [
+   "etbusinessview.com"
+  ],
+  "nb_sources": 1,
+  "statut": "non_confirme"
+ },
+ {
+  "articles": [
+   87
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "",
+  "date": "2026-12-10",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "zone",
+  "requete_verification": "Ethiopia seeks port access Eritrea Red Sea 2026",
+  "resume": "L'Éthiopie rapporte des discussions prévues avec l'Eritre sur l'accès à un port du sud de la Mer Rouge.",
+  "titre": "L'Éthiopie envisage des négociations avec l'Eritre sur l'accès à un port du sud de la Mer Rouge",
+  "reprises": [],
+  "sources": [
+   "wisevoter.com"
+  ],
+  "nb_sources": 1,
+  "statut": "non_confirme"
+ },
+ {
+  "articles": [
+   16,
+   15,
+   109,
+   174,
+   177,
+   168
+  ],
+  "categorie": "securite_maritime",
+  "contradiction": "",
+  "date": "2026-12-09",
+  "effet": "risque",
+  "gravite": 2,
+  "proximite": "zone",
+  "requete_verification": "Houthi Bab el-Mandeb Djibouti 2026",
+  "resume": "Les rebelles houthis du Yémen s'emparent du détroit de Bab el-Mandeb, ce qui crée un risque pour les trafics maritimes dans la région, notamment dans les approches du port de Djibouti.",
+  "titre": "Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb",
+  "reprises": [],
+  "sources": [
+   "franceinfo.fr",
+   "kpler.com",
+   "shipandbunker.com",
+   "energynow.com"
+  ],
+  "nb_sources": 4,
+  "statut": "partiel"
+ },
+ {
+  "articles": [
+   7
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "",
+  "date": "2026-12-07",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "port",
+  "requete_verification": "reunion Sanaa conteneurs bloques Djibouti port",
+  "resume": "Une réunion à Sanaa examine les mécanismes de traitement des conteneurs commerciaux bloqués au port de Djibouti, soulignant une difficulté logistique.",
+  "titre": "Une réunion à Sanaa examine les mécanismes de traitement des conteneurs commerciaux bloqués au port de Djibouti",
+  "reprises": [],
+  "sources": [
+   "saba.ye"
+  ],
+  "nb_sources": 1,
+  "statut": "non_confirme"
+ },
+ {
+  "articles": [
+   84,
+   2,
+   50,
+   85
+  ],
+  "categorie": "operations_portuaires",
+  "contradiction": "",
+  "date": "2026-12-04",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "port",
+  "requete_verification": "Djibouti port expansion Dangote digital integration",
+  "resume": "Le port de Djibouti renforce ses capacités de sécurité et de traçabilité grâce à une intégration numérique, et prépare une entrée dans le marché des transports maritimes régionaux avec des partenariats industriels.",
+  "titre": "Djibouti renforce la sécurité des cargaisons grâce à une intégration numérique",
+  "reprises": [],
+  "sources": [
+   "etbusinessview.com",
+   "maritime-executive.com",
+   "theafricareport.com",
+   "billionaires.africa"
+  ],
+  "nb_sources": 4,
+  "statut": "partiel"
+ },
+ {
+  "articles": [
+   57
+  ],
+  "categorie": "corridor_ethiopien",
+  "contradiction": "",
+  "date": "2026-12-09",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "zone",
+  "requete_verification": "Doraleh port expansion Djibouti Ethiopia 2026",
+  "resume": "Djibouti prévoit une expansion de 600 millions de dollars du terminal Doraleh, avec une part de financement attendue d’un transporteur, pour renforcer son rôle de porte-avant de l’Éthiopie.",
+  "titre": "Djibouti planifie une expansion de 600 millions de dollars du terminal Doraleh",
+  "reprises": [],
+  "sources": [],
+  "nb_sources": 0,
+  "statut": "non_confirme"
+ },
+ {
+  "articles": [
+   153,
+   0,
+   42
+  ],
+  "categorie": "piraterie",
+  "contradiction": "",
+  "date": "2026-12-08",
+  "effet": "risque",
+  "gravite": 2,
+  "proximite": "zone",
+  "requete_verification": "piracy Gulf of Aden 2026",
+  "resume": "Des incidents de piraterie sont rapportés dans le golfe d'Aden et dans la région du golfe d'Aden, avec une tentative récente en décembre 2026.",
+  "titre": "Nouvelles tentatives de piraterie dans le golfe d'Aden",
+  "reprises": [],
+  "sources": [
+   "tradewindsnews.com",
+   "maritime-executive.com",
+   "meretmarine.com"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel"
+ },
+ {
+  "articles": [
+   154
+  ],
+  "categorie": "piraterie",
+  "contradiction": "",
+  "date": "2026-12-07",
+  "effet": "risque",
+  "gravite": 2,
+  "proximite": "zone",
+  "requete_verification": "piracy Red Sea Somalia 2026",
+  "resume": "Le bateau Marsa Virgo évite un hijacking dans le Red Sea, mettant en évidence une menace croissante de piraterie dans cette zone.",
+  "titre": "Éviction d'un hijacking dans le Red Sea par le personnel de Marsa Virgo",
+  "reprises": [],
+  "sources": [
+   "breakbulk.news"
+  ],
+  "nb_sources": 1,
+  "statut": "non_confirme"
+ },
+ {
+  "articles": [
+   106,
+   129,
+   183,
+   185,
+   112
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "Les Houthis ont pris le contrôle de la strait de Bab al-Mandeb, mais les sources ne précise pas si cette action a été directement liée à une attaque ou à une occupation stratégique.",
+  "date": "2026-12-07",
+  "effet": "risque",
+  "gravite": 3,
+  "proximite": "zone",
+  "requete_verification": "Houthis Bab al-Mandeb 2026",
+  "resume": "Les Houthis ont pris le contrôle d'une île stratégique à l'entrée de la strait de Bab al-Mandeb, ce qui perturbe les flux maritimes dans cette zone vitale.",
+  "titre": "Les Houthis occupent une île stratégique à l'entrée de la strait de Bab al-Mandeb",
+  "reprises": [],
+  "sources": [
+   "investing.com",
+   "substack.com",
+   "energynow.com"
+  ],
+  "nb_sources": 3,
+  "statut": "contradictoire"
+ }
+]

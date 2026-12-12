@@ -1,0 +1,24 @@
+{
+ "debut": "2026-11-29T21:50:48+00:00",
+ "maj": "2026-11-29T21:51:21+00:00",
+ "options": {
+  "jours": 7,
+  "min_sources": 5,
+  "collecte_seule": false,
+  "sans_relance": false,
+  "sans_gdelt": true
+ },
+ "etapes": [
+  "Collecte des articles",
+  "Regroupement en événements (Claude)",
+  "Vérification : règle des sources",
+  "Score de risque",
+  "Synthèse et rapport"
+ ],
+ "etape": 2,
+ "total": 5,
+ "libelle": "Regroupement en événements (Claude)",
+ "etat": "erreur",
+ "message": "Erreur de l'API (400) : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChXxbyDQoVicvhTgUt9Ux'}",
+ "fin": "2026-11-29T21:51:21+00:00"
+}

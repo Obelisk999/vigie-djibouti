@@ -1,0 +1,109 @@
+
+1/5 Collecte des articles
+  Google News [fr] Doraleh                                ERREUR : HTTPSConnectionPool(host='news.google.com', port=443): Read timed out. (read timeout=6)
+  Google News [fr] Djibouti Éthiopie corridor                0 articles
+  Google News [fr] Bab el-Mandeb                             5 articles
+  Google News [fr] golfe d'Aden piraterie                    0 articles
+  Google News [fr] mer Rouge Houthis navires                 0 articles
+  Google News [fr] port de Djibouti                          1 articles
+  Google News [en] Port of Djibouti                          2 articles
+  Google News [en] Doraleh port                              1 articles
+  Google News [en] Djibouti Ethiopia corridor                1 articles
+  Google News [en] Gulf of Aden piracy                      15 articles
+  Google News [en] Red Sea Houthi shipping                  27 articles
+  Google News [en] Bab el-Mandeb shipping                   28 articles
+  Google News [ar] جيبوتي إثيوبيا ميناء                      0 articles
+  Google News [ar] باب المندب سفن                           16 articles
+  Google News [ar] ميناء جيبوتي                              0 articles
+  Google News [ar] البحر الأحمر الحوثيون سفينة              14 articles
+  Google News [so] Badda Cas Xuutiyiinta                     1 articles
+  Google News [ar] قراصنة خليج عدن                           3 articles
+  Google News [so] Jabuuti dekedda                           0 articles
+  Google News [so] Jabuuti Itoobiya dekad                    0 articles
+  Google News [so] burcad badeed markab                      1 articles
+  Google News [so] Baab al-Mandab maraakiib                  0 articles
+  RSS gcaptain.com                                           0 articles
+  RSS maritime-executive.com                                 3 articles
+  RSS hellenicshippingnews.com                               1 articles
+  RSS splash247.com                                          0 articles
+  RSS allafrica.com                                          0 articles
+  RSS rtd.dj                                                 1 articles
+  RSS lanation.dj                                            0 articles
+  RSS almasdaronline.com                                     0 articles
+  RSS bbc.com (somali)                                       2 articles
+  RSS skynewsarabia.com                                      2 articles
+  RSS bbc.com                                                1 articles
+  RSS caasimada.net                                          4 articles
+  RSS radiomuqdisho.so                                       0 articles
+  RSS horseedmedia.net                                       7 articles
+  Nouvel essai [fr] Doraleh                                  0 articles
+  Nouvel essai [fr] Djibouti Éthiopie corridor               0 articles
+  Nouvel essai [fr] golfe d'Aden piraterie                   0 articles
+  Nouvel essai [fr] mer Rouge Houthis navires                0 articles
+  Nouvel essai [fr] Doraleh                                  0 articles
+  Nouvel essai [fr] Djibouti Éthiopie corridor               0 articles
+  Nouvel essai [fr] golfe d'Aden piraterie                   0 articles
+  Nouvel essai [fr] mer Rouge Houthis navires             ERREUR : HTTPSConnectionPool(host='news.google.com', port=443): Read timed out. (read timeout=6)
+  PortWatch  Port de Djibouti                    3,7 navires par jour, +8 % en un mois
+  PortWatch  Détroit de Bab el-Mandeb           indisponible (SSLError)
+  PortWatch  Canal de Suez                        48 navires par jour, +7 % en un mois
+  PortWatch  Cap de Bonne-Espérance               69 navires par jour, −6 % en un mois
+    117 articles uniques, 78 médias distincts, trafic PortWatch relevé
+
+2/5 Regroupement en événements (LLM)
+    Le Classeur a rattrapé 8 articles que les règles écartaient
+    55 articles utiles sur 117
+    27 événements
+
+3/5 Vérification : règle des sources
+
+  Relance (2 sources) : A Tanker Attacked in Gulf of Aden, Trump Invites Eisenkot to the White House, and More Mideast News
+  Relance Google News [en] Tanker Attacked Gulf Aden        25 articles
+    2 -> 4 sources, statut : confirme
+
+  Relance (1 sources) : How a Houthi Blockade in the Red Sea Tightens Iran’s Grip on Global Energy Supplies
+  Relance Google News [en] Houthi Blockade Tightens Iran     5 articles
+    1 -> 1 sources, statut : confirme
+
+  Relance (1 sources) : Red Sea War Insurance Costs Rise After Houthi Blockade, Sources Say
+  Relance Google News [en] Insurance Costs Rise Houthi       4 articles
+    1 -> 1 sources, statut : confirme
+
+  Relance (1 sources) : Greek tanker targeted in third piracy attempt in Gulf of Aden in two weeks
+  Relance Google News [en] Greek tanker targeted Aden     ERREUR : HTTPSConnectionPool(host='news.google.com', port=443): Read timed out. (read timeout=6)
+    aucun nouveau média trouvé
+
+  Relance (1 sources) : Shipping warned of pirate group in Gulf of Aden
+  Relance Google News [en] Shipping warned pirate Aden       2 articles
+    1 -> 1 sources, statut : confirme
+
+  Relance (1 sources) : Le porte-avions britannique HMS Prince of Wales a subi une attaque par drone lors de son récent passage en mer Rouge
+  Relance Google News [fr] porte avions britannique Prince    1 articles
+    aucun nouveau média trouvé
+
+  Relance (1 sources) : Why Iranian, Houthi Threats to Red Sea Shipping Matter More For Oil Now
+  Relance Google News [en] Iranian Houthi Threats Shipping   35 articles
+    1 -> 1 sources, statut : confirme
+
+  Relance (1 sources) : 49 حادثَ قرصنة هذا العام بعد إحباط هجوم ثانٍ خلال 72 ساعة قبالة اليمن
+  Relance Google News [ar] حادث قرصنة العام                  5 articles
+    1 -> 1 sources, statut : confirme
+
+  Relance (1 sources) : More Ships Change Course in the Red Sea After Houthi Threats, Shipping Data Shows
+  Relance Google News [en] More Change Course Houthi         6 articles
+    1 -> 1 sources, statut : confirme
+
+  Relance (3 sources) : هيئة بريطانية: تراجع عبور مضيق هرمز 80% و197 حادثاً بحرياً بالخليج منذ مطلع العام
+  Relance Google News [en] Strait Hormuz Shipping Traffic ERREUR : HTTPSConnectionPool(host='news.google.com', port=443): Read timed out. (read timeout=6)
+  Relance Google News [ar] هيئة بريطانية تراجع              32 articles
+    3 -> 3 sources, statut : confirme
+    7 faits encore en cours retrouvés dans la mémoire de l'agent
+    Confirmé : 27
+
+4/5 Score de risque
+    score global 91.4/100, niveau ROUGE, entre 85.2 et 94.6 selon les hypothèses : niveau solide
+
+5/5 Synthèse et rapport
+    Traduction refusée : Un pétrolier attaqué dans le golfe d'Aden, Trump invite Eisenkot au White House et d'autres actualités du Moyen-Orient
+
+Rapport : C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\rapports\2026-12-11_215127\rapport.html

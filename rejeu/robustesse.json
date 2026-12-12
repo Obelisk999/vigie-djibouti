@@ -1,0 +1,302 @@
+[
+ {
+  "jours": 1,
+  "medias": 1,
+  "articles": 90,
+  "score": 76.6,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 46.9,
+   "haut": 76.6,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 23
+ },
+ {
+  "jours": 1,
+  "medias": 3,
+  "articles": 90,
+  "score": 76.6,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 46.9,
+   "haut": 76.6,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 4
+ },
+ {
+  "jours": 1,
+  "medias": 5,
+  "articles": 90,
+  "score": 76.6,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 46.9,
+   "haut": 76.6,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 2
+ },
+ {
+  "jours": 1,
+  "medias": 10,
+  "articles": 90,
+  "score": 76.6,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 46.9,
+   "haut": 76.6,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 1
+ },
+ {
+  "jours": 3,
+  "medias": 1,
+  "articles": 213,
+  "score": 80.0,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 54.6,
+   "haut": 83.1,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 30
+ },
+ {
+  "jours": 3,
+  "medias": 3,
+  "articles": 213,
+  "score": 80.0,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 54.6,
+   "haut": 83.1,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 5
+ },
+ {
+  "jours": 3,
+  "medias": 5,
+  "articles": 213,
+  "score": 80.0,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 54.6,
+   "haut": 83.1,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 2
+ },
+ {
+  "jours": 3,
+  "medias": 10,
+  "articles": 213,
+  "score": 80.0,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 54.6,
+   "haut": 83.1,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 1
+ },
+ {
+  "jours": 7,
+  "medias": 1,
+  "articles": 360,
+  "score": 67.4,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 55.1,
+   "haut": 76.9,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 30
+ },
+ {
+  "jours": 7,
+  "medias": 3,
+  "articles": 360,
+  "score": 67.4,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 55.1,
+   "haut": 76.9,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 10
+ },
+ {
+  "jours": 7,
+  "medias": 5,
+  "articles": 360,
+  "score": 67.4,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 55.1,
+   "haut": 76.9,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 2
+ },
+ {
+  "jours": 7,
+  "medias": 10,
+  "articles": 360,
+  "score": 67.4,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 55.1,
+   "haut": 76.9,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 1
+ },
+ {
+  "jours": 14,
+  "medias": 1,
+  "articles": 451,
+  "score": 68.3,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 55.1,
+   "haut": 78.1,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 30
+ },
+ {
+  "jours": 14,
+  "medias": 3,
+  "articles": 451,
+  "score": 68.3,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 55.1,
+   "haut": 78.1,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 12
+ },
+ {
+  "jours": 14,
+  "medias": 5,
+  "articles": 451,
+  "score": 68.3,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 55.1,
+   "haut": 78.1,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 5
+ },
+ {
+  "jours": 14,
+  "medias": 10,
+  "articles": 451,
+  "score": 68.3,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 55.1,
+   "haut": 78.1,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 2
+ },
+ {
+  "jours": 30,
+  "medias": 1,
+  "articles": 704,
+  "score": 70.6,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 59.0,
+   "haut": 79.4,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 30
+ },
+ {
+  "jours": 30,
+  "medias": 3,
+  "articles": 704,
+  "score": 70.6,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 59.0,
+   "haut": 79.4,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 15
+ },
+ {
+  "jours": 30,
+  "medias": 5,
+  "articles": 704,
+  "score": 70.6,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 59.0,
+   "haut": 79.4,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 8
+ },
+ {
+  "jours": 30,
+  "medias": 10,
+  "articles": 704,
+  "score": 70.6,
+  "niveau": "rouge",
+  "fourchette": {
+   "bas": 59.0,
+   "haut": 79.4,
+   "solide": false,
+   "niveau_bas": "orange",
+   "niveau_haut": "rouge"
+  },
+  "confirmes": 2
+ }
+]

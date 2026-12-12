@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Point de situation, port de Djibouti, {{ date }}</title>
+{% load static %}<link rel="stylesheet" href="{% static 'suivi/css/fiche.css' %}"></head>
+<body class="{{ niveau.code }}">
+<nav class="ecran"><a href="{% url 'execution' ident %}">← Retour à l'analyse</a><button onclick="print()">Imprimer ou enregistrer en PDF</button></nav>
+<article>
+  <header><div><p>Point de situation</p><h1>Port de Djibouti</h1><p>{{ date }}</p></div>
+    <div class="niveau"><b>{{ scores.global|floatformat:"0" }}</b><span>sur 100<br>niveau {{ niveau.label|lower }}</span></div></header>
+  {% if synthese %}<p class="synthese">{{ synthese.synthese }}</p>{% endif %}
+  <div class="cols">
+    <section><h2>Faits à retenir</h2>
+      <ol>{% for ev in evenements %}<li class="{{ ev.effet }}"><span dir="auto">{{ ev.titre }}</span><small>{{ ev.statut_aff.label }}, {{ ev.nb_sources }} média{{ ev.nb_sources|pluralize }}{% if ev.sources %} : {{ ev.sources|slice:":4"|join:", " }}{% endif %}</small></li>{% empty %}<li>Aucun fait corroboré.</li>{% endfor %}</ol></section>
+    <section>
+      <h2>Risque par domaine</h2>
+      <table>{% for b in barres %}<tr><td>{{ b.libelle }}</td><td class="piste"><i style="width:{{ b.largeur }}%"></i></td><td>{{ b.score|floatformat:"0" }}</td></tr>{% endfor %}</table>
+      <h2>Mesuré sur place</h2>
+      <ul>{% for x in trafic.lieux %}<li><b>{{ x.recent_txt }}</b> {{ x.unite }} {{ x.ou }} <small>({{ x.constat }})</small></li>{% endfor %}
+      {% if capteurs.meteo %}<li><b>{{ capteurs.meteo.temperature }}°</b>, vent {{ capteurs.meteo.vent }} nœuds, rafales {{ capteurs.meteo.rafale }}{% if capteurs.mer %}, vagues {{ capteurs.mer.vague }} m au détroit{% endif %}</li>{% endif %}</ul>
+    </section>
+  </div>
+  {% if synthese.recommandations %}<section><h2>Mesures proposées</h2><ul class="mesures">{% for r in synthese.recommandations %}<li>{{ r }}</li>{% endfor %}</ul></section>{% endif %}
+  <footer>
+    <div class="visa">{% if signature %}<b class="tampon">Validé</b><p>par {{ signature.nom }}{% if signature.fonction %}, {{ signature.fonction }}{% endif %}<br>le {{ signature.le }}</p>{% else %}<b class="tampon attente">À valider</b><p>Nom, fonction et signature du responsable :</p>{% endif %}</div>
+    <p>{{ nb_articles }} articles de {{ nb_medias }} médias, règle des {{ min_sources }} sources. Projet universitaire de Master 2 : ce document n'engage ni le port de Djibouti ni ses exploitants. À comparer aux avis officiels (UKMTO, JMIC).</p>
+  </footer>
+</article></body></html>

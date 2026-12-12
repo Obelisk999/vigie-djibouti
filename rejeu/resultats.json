@@ -1,0 +1,1032 @@
+{
+ "lieu": "Bab el-Mandeb",
+ "semaines": [
+  {
+   "debut": "2023-10-02",
+   "fin": "2023-10-08",
+   "articles": 15,
+   "medias": 14,
+   "faits": 0,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 0.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 77.4,
+   "principaux": []
+  },
+  {
+   "debut": "2023-10-09",
+   "fin": "2023-10-15",
+   "articles": 16,
+   "medias": 14,
+   "faits": 4,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 0.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 79.0,
+   "principaux": [
+    {
+     "titre": "“Securing Red Sea access vital for Ethiopia’s survival,” Abiy Ahmed",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "Djibouti : le ministre des Finances plaide pour l’accélération de l’intégration régionale",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "opportunite",
+     "poids": 0.0
+    },
+    {
+     "titre": "A Marrakesh (Maroc), la délégation djiboutienne de haut niveau s'entretient avec le président du conseil d'administration et directeur général du…",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "How the United Nations, kids and corporations saved the Red Sea from an oil disaster",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "commerce_fret",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2023-10-16",
+   "fin": "2023-10-22",
+   "articles": 41,
+   "medias": 31,
+   "faits": 8,
+   "confirmes": 1,
+   "score": 8.6,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 24.4,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 82.6,
+   "principaux": [
+    {
+     "titre": "Yémen : un navire américain abat des missiles, « potentiellement » vers Israël",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.086
+    },
+    {
+     "titre": "Ces 3 pays rejettent la demande de l’Éthiopie d’accès à la mer Rouge",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 1,
+     "categorie": "corridor_ethiopien",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "La quête de l’Éthiopie pour retrouver un accès à la mer",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "Comment Djibouti a musclé son port",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2023-10-23",
+   "fin": "2023-10-29",
+   "articles": 19,
+   "medias": 17,
+   "faits": 4,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 17.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 74.4,
+   "principaux": [
+    {
+     "titre": "Drone blasts hit two Egyptian Red Sea towns, Israel points to Houthi",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.0
+    },
+    {
+     "titre": "Why a U.S. Destroyer Just Downed Drones and Cruise Missiles Over the Red Sea",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.0
+    },
+    {
+     "titre": "Ethiopia’s Abiy seeks to quell neighbors’ concerns over invasion regarding sea access",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 2,
+     "categorie": "corridor_ethiopien",
+     "effet": "risque",
+     "poids": 0.0
+    },
+    {
+     "titre": "Ethiopia's sea access ambitions leave neighbors uneasy",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "corridor_ethiopien",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2023-10-30",
+   "fin": "2023-11-05",
+   "articles": 29,
+   "medias": 24,
+   "faits": 9,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 10.3,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 79.6,
+   "principaux": [
+    {
+     "titre": "Who are the Houthis? The Yemen-based militants behind the Red Sea attacks",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.0
+    },
+    {
+     "titre": "Piraterie maritime : les cas particuliers du Golfe de Guinée et du Golfe d’Aden",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.0
+    },
+    {
+     "titre": "Une délégation éthiopienne visite le port de Djibouti et les activités du terminal",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "operations_portuaires",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "Djibouti et l’Ethiopie conviennent d'intensifier leurs efforts pour une intégration économique profonde",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2023-11-06",
+   "fin": "2023-11-12",
+   "articles": 24,
+   "medias": 21,
+   "faits": 6,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 12.8,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 74.3,
+   "principaux": [
+    {
+     "titre": "Israel Says Unidentified Drone Hits Red Sea City",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.0
+    },
+    {
+     "titre": "Selon les analystes, la demande de l’Éthiopie visant à obtenir un accès portuaire menace la stabilité de la Corne de l’Afrique",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "geopolitique",
+     "effet": "risque",
+     "poids": 0.0
+    },
+    {
+     "titre": "Ethiopia PM Abiy Ahmed eyes Red Sea port, inflaming tensions",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 2,
+     "categorie": "corridor_ethiopien",
+     "effet": "risque",
+     "poids": 0.0
+    },
+    {
+     "titre": "Ethiopia: Abiy stirs up region in his quest for a port",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "corridor_ethiopien",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2023-11-13",
+   "fin": "2023-11-19",
+   "articles": 43,
+   "medias": 39,
+   "faits": 14,
+   "confirmes": 1,
+   "score": 33.6,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 50.8,
+    "solide": false,
+    "niveau_bas": "vert",
+    "niveau_haut": "orange"
+   },
+   "navires": 76.4,
+   "principaux": [
+    {
+     "titre": "Yémen : les rebelles Houthis affirment s'être emparés d'un navire commercial en mer Rouge",
+     "nb_sources": 16,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.56
+    },
+    {
+     "titre": "Yémen : les rebelles Houthis affirment s'être emparés d'un navire israélien, ce que l'Etat hébreu dément",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "securite_maritime",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "L’Ethiopie veut un accès à la mer Rouge sans passer par la guerre",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "The IMSC warns of threats in Bab al-Mandab and the Red Sea",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2023-11-20",
+   "fin": "2023-11-26",
+   "articles": 64,
+   "medias": 51,
+   "faits": 24,
+   "confirmes": 2,
+   "score": 52.7,
+   "niveau": "orange",
+   "fourchette": {
+    "bas": 38.4,
+    "haut": 79.1,
+    "solide": false,
+    "niveau_bas": "orange",
+    "niveau_haut": "rouge"
+   },
+   "navires": 80.9,
+   "principaux": [
+    {
+     "titre": "Houthi rebels hijack Israeli-linked ship",
+     "nb_sources": 11,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.341
+    },
+    {
+     "titre": "Les rebelles houthistes du Yémen se sont emparés d’un navire commercial en mer Rouge",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.232
+    },
+    {
+     "titre": "Yet another shipping ‘chokepoint’ risk as Yemen rebels attack",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.094
+    },
+    {
+     "titre": "US warship cruising Red Sea shoots down attack drones fired from Yemen",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.078
+    }
+   ]
+  },
+  {
+   "debut": "2023-11-27",
+   "fin": "2023-12-03",
+   "articles": 52,
+   "medias": 45,
+   "faits": 17,
+   "confirmes": 1,
+   "score": 58.1,
+   "niveau": "orange",
+   "fourchette": {
+    "bas": 4.7,
+    "haut": 76.6,
+    "solide": false,
+    "niveau_bas": "vert",
+    "niveau_haut": "rouge"
+   },
+   "navires": 74.9,
+   "principaux": [
+    {
+     "titre": "Houthi Insurgents Attack US Warship, Commercial Vessels in Red Sea",
+     "nb_sources": 20,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.56
+    },
+    {
+     "titre": "Somalia is stepping up patrols amid fears of a resurgence of piracy.",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.078
+    },
+    {
+     "titre": "Yemen’s Houthis hijack a ship in the Red Sea. (Published 2023)",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 4,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.0
+    },
+    {
+     "titre": "Red Sea attacks on ships spark safety concerns for sailors",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2023-12-04",
+   "fin": "2023-12-10",
+   "articles": 75,
+   "medias": 56,
+   "faits": 29,
+   "confirmes": 2,
+   "score": 88.6,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 75.7,
+    "haut": 97.5,
+    "solide": true,
+    "niveau_bas": "rouge",
+    "niveau_haut": "rouge"
+   },
+   "navires": 74.6,
+   "principaux": [
+    {
+     "titre": "Guerre Israël-Hamas : pourquoi les rebelles houthistes attaquent des navires dans la mer Rouge",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.377
+    },
+    {
+     "titre": "Un destroyer américain abat des drones après l'attaque de navires en mer Rouge",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.377
+    },
+    {
+     "titre": "Une frégate française abat en mer Rouge deux drones venant du Yémen",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.315
+    },
+    {
+     "titre": "L'Arabie Saoudite appelle les États-Unis à la retenue alors que les Houthis attaquent des navires en mer Rouge",
+     "nb_sources": 3,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.208
+    }
+   ]
+  },
+  {
+   "debut": "2023-12-11",
+   "fin": "2023-12-17",
+   "articles": 106,
+   "medias": 65,
+   "faits": 30,
+   "confirmes": 5,
+   "score": 98.1,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 95.0,
+    "haut": 99.7,
+    "solide": true,
+    "niveau_bas": "rouge",
+    "niveau_haut": "rouge"
+   },
+   "navires": 73.6,
+   "principaux": [
+    {
+     "titre": "Attaques des Houthis en mer Rouge: le géant Maersk suspend le passage de ses navires",
+     "nb_sources": 17,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.56
+    },
+    {
+     "titre": "Yémen : Qui sont les Houthis, ces rebelles qui multiplient les attaques en mer Rouge ?",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.507
+    },
+    {
+     "titre": "US, UK say they shot down 15 drones from Yemen’s Houthis over Red Sea",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.38
+    },
+    {
+     "titre": "Norwegian Tanker Struck By Yemeni Rebel Missile In The Red Sea",
+     "nb_sources": 7,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.377
+    }
+   ]
+  },
+  {
+   "debut": "2023-12-18",
+   "fin": "2023-12-24",
+   "articles": 156,
+   "medias": 94,
+   "faits": 30,
+   "confirmes": 5,
+   "score": 98.0,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 92.4,
+    "haut": 99.7,
+    "solide": true,
+    "niveau_bas": "rouge",
+    "niveau_haut": "rouge"
+   },
+   "navires": 56.1,
+   "principaux": [
+    {
+     "titre": "Attaques des Houthis en mer Rouge : quelle marge de manœuvre pour la coalition internationale",
+     "nb_sources": 20,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.416
+    },
+    {
+     "titre": "Israel shipping costs rising as lines pull out and Red Sea attacks worsen",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.377
+    },
+    {
+     "titre": "Major Shipping Firms Halt Red Sea Routes Following Houthi Attacks",
+     "nb_sources": 12,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.341
+    },
+    {
+     "titre": "U.S. Announces Task Force to Counter Houthi Shipping Attacks",
+     "nb_sources": 8,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.341
+    }
+   ]
+  },
+  {
+   "debut": "2023-12-25",
+   "fin": "2023-12-31",
+   "articles": 121,
+   "medias": 83,
+   "faits": 30,
+   "confirmes": 3,
+   "score": 96.2,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 90.5,
+    "haut": 99.5,
+    "solide": true,
+    "niveau_bas": "rouge",
+    "niveau_haut": "rouge"
+   },
+   "navires": 52.9,
+   "principaux": [
+    {
+     "titre": "U.S. Navy Helo Crews Kill Houthi Assault Boat Teams After Red Sea Attack",
+     "nb_sources": 19,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.56
+    },
+    {
+     "titre": "US shoots down Houthi drone, ballistic missile in Red Sea",
+     "nb_sources": 8,
+     "statut": "confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.42
+    },
+    {
+     "titre": "Yémen : les rebelles Houthis revendiquent deux attaques en mer Rouge et en direction d’Israël",
+     "nb_sources": 8,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.377
+    },
+    {
+     "titre": "Shipping giant Maersk schedules return to Red Sea despite Houthi attacks",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.283
+    }
+   ]
+  },
+  {
+   "debut": "2024-01-01",
+   "fin": "2024-01-07",
+   "articles": 163,
+   "medias": 106,
+   "faits": 30,
+   "confirmes": 6,
+   "score": 97.4,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 92.7,
+    "haut": 99.4,
+    "solide": true,
+    "niveau_bas": "rouge",
+    "niveau_haut": "rouge"
+   },
+   "navires": 45.1,
+   "principaux": [
+    {
+     "titre": "What Houthi attacks in the Red Sea mean for global shipping — and conflict",
+     "nb_sources": 5,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.56
+    },
+    {
+     "titre": "Attaques contre des navires marchands en mer Rouge: les transporteurs maritimes augmentent leurs tarifs",
+     "nb_sources": 12,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.459
+    },
+    {
+     "titre": "US-led coalition warns Houthis of ‘consequences’ after Red Sea attacks",
+     "nb_sources": 8,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.416
+    },
+    {
+     "titre": "Attaques en mer Rouge : un navire de guerre iranien est entré dans la zone",
+     "nb_sources": 8,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.341
+    }
+   ]
+  },
+  {
+   "debut": "2024-01-08",
+   "fin": "2024-01-14",
+   "articles": 147,
+   "medias": 93,
+   "faits": 30,
+   "confirmes": 5,
+   "score": 98.7,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 96.8,
+    "haut": 99.7,
+    "solide": true,
+    "niveau_bas": "rouge",
+    "niveau_haut": "rouge"
+   },
+   "navires": 43.9,
+   "principaux": [
+    {
+     "titre": "Pourquoi des rebelles Houthis attaquent des bateaux en mer Rouge et quelles en sont les conséquences",
+     "nb_sources": 11,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.56
+    },
+    {
+     "titre": "US and Britain strike Yemen in reprisal for Houthi attacks on shipping",
+     "nb_sources": 8,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.507
+    },
+    {
+     "titre": "How Houthi Attacks in the Red Sea Threaten Global Shipping",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.507
+    },
+    {
+     "titre": "UN Security Council demands Houthis stop Red Sea attacks",
+     "nb_sources": 7,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.416
+    }
+   ]
+  },
+  {
+   "debut": "2024-01-15",
+   "fin": "2024-01-21",
+   "articles": 160,
+   "medias": 106,
+   "faits": 30,
+   "confirmes": 3,
+   "score": 95.1,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 86.7,
+    "haut": 99.4,
+    "solide": true,
+    "niveau_bas": "rouge",
+    "niveau_haut": "rouge"
+   },
+   "navires": 37.1,
+   "principaux": [
+    {
+     "titre": "Yémen : qui est Abdul-Malik al-Houthi, le chef insaisissable du groupe rebelle qui attaque les navires en mer Rouge",
+     "nb_sources": 7,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.459
+    },
+    {
+     "titre": "Un cargo américain touché par un missile des Houthis au large du Yémen",
+     "nb_sources": 13,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.377
+    },
+    {
+     "titre": "Video Allegedly Shows Anti-Ship Missile Hit on Bulk Carrier in Red Sea",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.345
+    },
+    {
+     "titre": "Red Sea crisis: US launches fourth round of strikes on Houthis in Yemen",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.312
+    }
+   ]
+  },
+  {
+   "debut": "2024-01-22",
+   "fin": "2024-01-28",
+   "articles": 131,
+   "medias": 89,
+   "faits": 30,
+   "confirmes": 2,
+   "score": 96.3,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 85.3,
+    "haut": 99.6,
+    "solide": true,
+    "niveau_bas": "rouge",
+    "niveau_haut": "rouge"
+   },
+   "navires": 33.9,
+   "principaux": [
+    {
+     "titre": "US military destroys Houthi antiship missile after oil tanker attack",
+     "nb_sources": 5,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.507
+    },
+    {
+     "titre": "Les Houthis ont tiré trois missiles contre deux navires dans la mer Rouge",
+     "nb_sources": 5,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.416
+    },
+    {
+     "titre": "Red Sea attacks disrupt grain shipping",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.38
+    },
+    {
+     "titre": "Qui sont les rebelles houthis du Yémen qui attaquent les navires en mer Rouge ?",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.345
+    }
+   ]
+  },
+  {
+   "debut": "2024-01-29",
+   "fin": "2024-02-04",
+   "articles": 146,
+   "medias": 105,
+   "faits": 30,
+   "confirmes": 3,
+   "score": 87.5,
+   "niveau": "rouge",
+   "fourchette": {
+    "bas": 67.6,
+    "haut": 98.3,
+    "solide": true,
+    "niveau_bas": "rouge",
+    "niveau_haut": "rouge"
+   },
+   "navires": 32.6,
+   "principaux": [
+    {
+     "titre": "US Shoots Down Houthi Anti-Ship Missile in Latest Red Sea Attack",
+     "nb_sources": 6,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.416
+    },
+    {
+     "titre": "Red Sea conflict impacting shipping lanes, costs rising",
+     "nb_sources": 5,
+     "statut": "confirme",
+     "gravite": 3,
+     "categorie": "commerce_fret",
+     "effet": "risque",
+     "poids": 0.345
+    },
+    {
+     "titre": "Houthis claim to have hit US merchant ship in Red Sea",
+     "nb_sources": 3,
+     "statut": "partiel",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.23
+    },
+    {
+     "titre": "La marine indienne secourt un bateau de pêche iranien détourné par des pirates somaliens",
+     "nb_sources": 8,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.215
+    }
+   ]
+  },
+  {
+   "debut": "2024-02-05",
+   "fin": "2024-02-11",
+   "articles": 92,
+   "medias": 72,
+   "faits": 30,
+   "confirmes": 1,
+   "score": 45.1,
+   "niveau": "orange",
+   "fourchette": {
+    "bas": 12.0,
+    "haut": 80.2,
+    "solide": false,
+    "niveau_bas": "vert",
+    "niveau_haut": "rouge"
+   },
+   "navires": 34.9,
+   "principaux": [
+    {
+     "titre": "Houthis say they fired at two ships in Red Sea, damaging both",
+     "nb_sources": 12,
+     "statut": "confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.377
+    },
+    {
+     "titre": "CARTES. Comment les tensions en mer Rouge déstabilisent le commerce mondial",
+     "nb_sources": 4,
+     "statut": "partiel",
+     "gravite": 3,
+     "categorie": "commerce_fret",
+     "effet": "risque",
+     "poids": 0.234
+    },
+    {
+     "titre": "HMS Richmond takes over shipping protection duties in ‘fraught’ Red Sea",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 4,
+     "categorie": "commerce_fret",
+     "effet": "risque",
+     "poids": 0.085
+    },
+    {
+     "titre": "Houthi attacks on ships in the Red Sea add to Egypt’s economic troubles",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 4,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.0
+    }
+   ]
+  }
+ ]
+}

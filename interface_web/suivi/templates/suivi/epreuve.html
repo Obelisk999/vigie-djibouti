@@ -1,0 +1,62 @@
+{% extends "suivi/base.html" %}
+{% load static %}
+{% block titre %}L'agent à l'épreuve, Vigie Djibouti{% endblock %}
+{% block nav %}<a href="{% url 'accueil' %}">Accueil</a><a href="#rejeu">Crise de 2023</a><a href="#reglages">Réglages</a><a href="#modeles">Modèles</a>{% endblock %}
+{% block contenu %}
+<section class="scene scene--rejeu" id="rejeu" data-scene data-mer="vert">
+  {% include "suivi/_ciel.html" %}
+  <div class="vague v1"></div><div class="vague v2 inverse"></div><div class="pluie"></div>
+  <div class="rejeu-texte">
+    <h1>Et s'il avait été là en 2023 ?</h1>
+    <p>Fin 2023, la crise de la mer Rouge vide le détroit. Nous avons rendu à l'agent la presse de l'époque, une semaine à la fois, sans lui dire la suite.</p>
+  </div>
+  <div class="rejeu-etat" id="rejeu-etat"><b id="r-jour"></b><span class="pastille" id="r-niveau"></span><p id="r-fait" dir="auto"></p><p class="rejeu-nombres"><span><strong id="r-score">0</strong> de risque</span><span><strong id="r-navires">0</strong> navires par jour</span></p></div>
+  <div class="vague v3"></div>
+  <div class="rejeu-flotte" id="rejeu-flotte" aria-hidden="true"></div>
+  <div class="vague v4 inverse"></div>
+</section>
+<section class="contenu rejeu-suite">
+  <div class="largeur">
+    <div class="rejeu-commande"><button type="button" class="bouton" id="r-jouer">▶ Rejouer la crise</button><input type="range" id="r-curseur" min="0" max="{{ rejeu|length|add:-1 }}" value="0" aria-label="Semaine"></div>
+    <div class="carte frise" data-entre>
+      <h3>Le risque annoncé par l'agent</h3>
+      <div class="frise-barres" role="img" aria-label="Score de risque par semaine, d'octobre 2023 à février 2024">
+        <i class="seuil" style="bottom:35%"><span>orange, 35</span></i><i class="seuil" style="bottom:65%"><span>rouge, 65</span></i>
+        {% for s in rejeu %}<button type="button" class="barre-sem {{ s.niveau }}" data-k="{{ s.k }}" style="--h:{{ s.hauteur }}%" data-tip="Semaine du {{ s.jour }} : {{ s.score }} sur 100, niveau {{ s.niveau }}, {{ s.articles }} articles" aria-label="Semaine du {{ s.jour }}, score {{ s.score }}"></button>{% endfor %}
+      </div>
+      <h3 class="deuxieme">Les navires qui passent vraiment à Bab el-Mandeb</h3>
+      <div class="frise-navires"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="trait" d="{{ chemin }}"/><line id="r-trait" x1="0" x2="0" y1="0" y2="100"/></svg>
+        {% for s in rejeu %}<span style="left:{{ s.x }}%;top:{{ s.y }}%" data-tip="Semaine du {{ s.jour }} : {{ s.navires_txt }} navires par jour"></span>{% endfor %}</div>
+      <div class="frise-dates">{% for s in rejeu %}<span>{% if forloop.counter0|divisibleby:3 %}{{ s.jour }}{% endif %}</span>{% endfor %}</div>
+    </div>
+    <div class="trois-faits">
+      <div data-entre><strong>26 nov.</strong><p>L'agent passe à l'<b>orange</b> : un navire vient d'être capturé. Le trafic est normal.</p></div>
+      <div data-entre style="--i:1"><strong>10 déc.</strong><p>L'agent passe au <b>rouge</b>. Le trafic est toujours normal.</p></div>
+      <div data-entre style="--i:2"><strong>24 déc.</strong><p>Le trafic chute de 26 %. L'alerte rouge avait <b>deux semaines d'avance</b>.</p></div>
+    </div>
+    <p class="note-carte">Les seuils n'ont pas été changés pour ce test. Limite : la presse de 2023 a été retrouvée en 2026, et Google remonte plus facilement les articles de crise. PortWatch n'a pas été montré à l'agent.</p>
+  </div>
+</section>
+
+<section class="contenu detroit" id="reglages">
+  <div class="largeur">
+    <h2 class="grand" data-entre>Même presse,<br>même niveau</h2>
+    <p class="chapeau" data-entre>Demander plus de jours ou plus de médias faisait passer le niveau du rouge au vert. C'était une erreur de calcul, corrigée. Chaque case est un réglage, avec son score sur 100.</p>
+    <div class="deux">
+      <div class="carte damier" data-entre><h3>Avant</h3>{% include "suivi/_damier.html" with lignes=avant %}</div>
+      <div class="carte damier" data-entre style="--i:1"><h3>Maintenant</h3>{% include "suivi/_damier.html" with lignes=apres %}</div>
+    </div>
+  </div>
+</section>
+
+{% if mesures %}
+<section class="contenu" id="modeles">
+  <div class="largeur">
+    <h2 class="grand" data-entre>Ce que valent les modèles</h2>
+    <div class="mesures">{% for m in mesures %}<div class="carte" data-entre style="--i:{{ forloop.counter0 }}"><h3>{{ m.nom }}</h3><p>{{ m.role }}</p><p class="mesure"><strong>{{ m.valeur }}</strong><span>{{ m.unite }}</span></p><p class="muet">{{ m.detail }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{{ rejeu|json_script:"donnees-frise" }}
+{% endblock %}
+{% block script %}<script src="{% static 'suivi/js/epreuve.js' %}" defer></script>{% endblock %}

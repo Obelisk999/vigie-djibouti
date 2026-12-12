@@ -1,0 +1,186 @@
+{% extends "suivi/base.html" %}
+{% load static %}
+{% block titre %}Analyse du {{ date }}, Vigie Djibouti{% endblock %}
+
+{% block contenu %}
+{# ------------------------------------------------------- Le quai : les agents au travail #}
+<section class="scene scene--quai" id="quai" data-scene>
+  {% include "suivi/_ciel.html" %}
+  <div class="vague v1"></div><div class="vague v2 inverse"></div>
+  <div class="pluie"></div>
+  <div class="entete-run">
+    <div>
+      <h1>Analyse du {{ date }}</h1>
+      <p>{% if prog.options.modele and not prog.options.collecte_seule %}{{ prog.options.modele }}, {% endif %}{% if prog.options.jours %}{{ prog.options.jours }} jour{{ prog.options.jours|pluralize }} d'actualité, {% endif %}{{ min_sources }} médias pour confirmer un fait{% if prog.options.collecte_seule %}, collecte seule{% endif %}</p>
+    </div>
+    <div class="actions">
+      {% if prog.etat != "en_cours" and journal %}<button type="button" class="bouton petit" id="rejouer">▶ Rejouer</button>{% endif %}
+      {% if evenements %}<a class="bouton petit" href="{% url 'briefing' ident %}">Mode présentation</a>{% endif %}
+      {% if rapport_html %}<a class="bouton petit" href="{% url 'rapport_html' ident %}" target="_blank" rel="noopener">Rapport HTML</a>{% endif %}
+      {% if scores %}<a class="bouton petit" href="{% url 'fiche' ident %}">Fiche A4</a>{% endif %}
+      {% if arretable %}<form method="post" action="{% url 'arreter' ident %}">{% csrf_token %}<button type="submit" class="bouton petit">■ Arrêter</button></form>{% endif %}
+    </div>
+  </div>
+  <div class="quai">
+    <ol class="equipe" id="equipe">
+      {% for e in etapes %}
+      <li class="poste" data-etat="{{ e.etat }}" data-nom="{{ e.nom }}" style="--d:-{{ forloop.counter0 }}.4s">
+        {% include "suivi/_agent.html" with role=e.role etat=e.etat_agent %}
+        <div class="plaque"><b>{{ e.nom }}</b><span>{{ e.tache }}</span></div>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="ponton" id="ponton"></div>
+  </div>
+  <div class="vague v4"></div>
+</section>
+
+<div class="suivi" id="bandeau"><div class="largeur">
+  <div>
+    <b id="d-titre">{% if prog.etat == "en_cours" %}Étape {{ prog.etape }} sur {{ prog.total }} : {{ prog.libelle }}{% elif prog.etat == "termine" %}{% if niveau %}{{ meteo.nom }}, niveau {{ niveau.label|lower }}{% else %}Collecte terminée{% endif %}{% else %}Analyse {{ etat_aff.label|lower }}{% endif %}</b>
+    <p id="d-message">{{ prog.message }}</p>
+  </div>
+  <p id="d-ecoule" class="mono"></p>
+</div></div>
+
+<div class="contenu detail"><div class="largeur" id="vif">
+  {% for a in avertissements %}<p class="alerte">{{ a }} Le score ne tient pas compte de ces articles.</p>{% endfor %}
+  {% if prog.etat == "erreur" or prog.etat == "interrompu" %}<p class="alerte erreur">Cette analyse s'est arrêtée avant la fin. Le détail est dans l'onglet Journal.</p>{% endif %}
+  {% if avertissements or prog.etat == "erreur" or prog.etat == "interrompu" %}<div style="height:1.4rem"></div>{% endif %}
+
+  <nav class="onglets" role="tablist" aria-label="Détail de l'analyse">
+    <button role="tab" data-onglet="vue">Vue d'ensemble</button>
+    <button role="tab" data-onglet="evenements">Événements ({{ nb_evenements }})</button>
+    {% if scores %}<button role="tab" data-onglet="validation">Validation{% if validation.signature %} ✓{% endif %}</button>{% endif %}
+    {% if bulletin %}<button role="tab" data-onglet="bulletin">Bulletin radio</button>{% endif %}
+    <button role="tab" data-onglet="appels">Dans la tête du modèle ({{ nb_appels }})</button>
+    <button role="tab" data-onglet="articles">Articles ({{ nb_articles }})</button>
+    <button role="tab" data-onglet="journal">Journal</button>
+  </nav>
+
+  {# --------------------------------------------------------------- Vue d'ensemble #}
+  <section class="panneau colonne" id="p-vue">
+    {% if synthese %}
+    <div class="carte synthese">
+      <h2>Synthèse du Capitaine</h2>
+      <p>{{ synthese.synthese }}</p>
+      <div class="deux">
+        <div><h3>Points de vigilance</h3><ul>{% for v in synthese.vigilance %}<li>{{ v }}</li>{% endfor %}</ul></div>
+        <div><h3>Recommandations</h3><ul>{% for r in synthese.recommandations %}<li>{{ r }}</li>{% endfor %}</ul></div>
+      </div>
+    </div>
+    {% endif %}
+    <div class="deux">
+      <div class="carte">
+        {% if niveau %}
+        <div class="tuile"><div class="valeur">{{ scores.global|floatformat:"-1" }}<small> /100</small></div>
+          {% if incomplet %}<span class="pastille warning"><span class="icone">!</span>Score incomplet</span>{% else %}<span class="pastille {{ niveau.classe }}"><span class="icone">{{ niveau.icone }}</span>Niveau {{ niveau.label|lower }}</span>{% endif %}</div>
+        {% if fourchette %}<p class="muet" style="margin-top:.8rem">{% if fourchette.solide %}Niveau solide : le score reste entre {{ fourchette.bas|floatformat:"0" }} et {{ fourchette.haut|floatformat:"0" }} même si l'agent se trompe un peu.{% else %}Niveau à confirmer : entre {{ fourchette.bas|floatformat:"0" }} ({{ fourchette.niveau_bas }}) et {{ fourchette.haut|floatformat:"0" }} ({{ fourchette.niveau_haut }}) selon les hypothèses.{% endif %}</p>{% endif %}
+        {% else %}<p class="muet">Le score de risque arrive à l'étape 4.</p>{% endif %}
+        <div class="chiffres">
+          <div><strong>{{ nb_articles }}</strong><span>articles collectés</span></div>
+          <div><strong>{{ nb_medias }}</strong><span>médias distincts</span></div>
+          <div><strong>{{ nb_evenements }}</strong><span>événements formés</span></div>
+          {% if nb_ignores is not None %}<div><strong>{{ nb_ignores }}</strong><span>articles non retenus</span></div>{% endif %}
+          {% for label, n in comptes_statut.items %}<div><strong>{{ n }}</strong><span>{{ label|lower }}{{ n|pluralize }}</span></div>{% endfor %}
+          <div><strong>{{ nb_appels }}</strong><span>appels au modèle</span></div>
+          <div><strong>{{ tokens_entree }}</strong><span>tokens lus</span></div>
+          <div><strong>{{ tokens_sortie }}</strong><span>tokens écrits</span></div>
+          <div><strong>{{ duree_modele }} s</strong><span>de calcul du modèle</span></div>
+        </div>
+      </div>
+      <div class="carte">
+        <h3 style="margin-bottom:.7rem">Score par catégorie</h3>
+        {% if barres %}{% include "suivi/_barres.html" %}{% else %}<p class="muet">Disponible après l'étape 4.</p>{% endif %}
+      </div>
+    </div>
+    {% if evenements %}<div>{% include "suivi/_carte.html" with lien="" %}</div>{% endif %}
+  </section>
+
+  {# --------------------------------------------------------------- Événements #}
+  <section class="panneau" id="p-evenements" hidden>
+    {% if evenements %}
+    <div class="filtres" id="filtres">
+      <button data-filtre="" aria-pressed="true">Tous</button>
+      <button data-filtre="confirme" aria-pressed="false">Confirmés</button>
+      <button data-filtre="partiel" aria-pressed="false">Partiels</button>
+      <button data-filtre="contradictoire" aria-pressed="false">Contradictoires</button>
+      <button data-filtre="non_confirme" aria-pressed="false">Non confirmés</button>
+    </div>
+    {% for ev in evenements %}
+    <details class="evt" id="evt-{{ ev.numero }}" data-statut="{{ ev.statut }}">
+      <summary class="boite {{ ev.effet }}">{% include "suivi/_boite.html" %}</summary>
+      <div class="dedans">
+        <p class="muet">{{ ev.date }}, {{ ev.categorie_label }}, gravité {{ ev.gravite }} sur 5, {{ ev.proximite_label }}{% if ev.poids %}, poids dans le score {{ ev.poids }}{% endif %}</p>
+        {% if ev.ecarte %}<p class="alerte">{{ ev.ecarte }}</p>{% endif %}
+        {% if ev.titre_original %}<p class="titre-origine" dir="auto">{{ ev.titre_original }}</p>{% endif %}
+        <p class="resume">{{ ev.resume }}</p>
+        {% if ev.sources_memoire %}<p class="muet">L'agent suit ce fait depuis le {{ ev.depuis }}. Il a retrouvé dans sa mémoire {{ ev.sources_memoire|length }} médias qui l'ont rapporté.</p>{% endif %}
+        {% if ev.trafic %}<p class="alerte"><strong>Navires comptés par PortWatch :</strong> {{ ev.trafic.texte }}</p>{% endif %}
+        {% if ev.contradiction %}<p class="alerte erreur">Désaccord entre sources : {{ ev.contradiction }}</p>{% endif %}
+        {% if ev.liens_sources %}<p><strong>Médias indépendants comptés :</strong> {% for dom, url in ev.liens_sources %}<a href="{{ url }}" target="_blank" rel="noopener">{{ dom }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        {% if ev.relance %}<p class="muet">Recherche de sources : « {{ ev.relance.requete }} », {{ ev.relance.candidats }} candidat{{ ev.relance.candidats|pluralize }}, {{ ev.relance.ajouts|length }} retenu{{ ev.relance.ajouts|length|pluralize }} par le modèle.</p>{% endif %}
+        <div class="defile"><table class="liste">
+          <thead><tr><th>Date</th><th>Média</th><th>Article</th></tr></thead>
+          <tbody>{% for a in ev.liste_articles %}<tr><td style="white-space:nowrap">{{ a.date_courte }}</td><td>{{ a.domaine }}</td><td><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.titre }}</a>{% for n in a.notes %}<br><span class="note">{{ n }}</span>{% endfor %}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+    </details>
+    {% endfor %}
+    {% if souvenirs %}<div class="souvenirs"><h3>Ce dont l'agent se souvient</h3><p class="muet">Vérifiés lors d'analyses passées, ces faits comptent encore un peu dans le score.</p><ul>{% for f in souvenirs %}<li><span dir="auto">{{ f.titre }}</span> <span class="muet">({{ f.nb_sources }} médias, vu le {{ f.vu_le }})</span></li>{% endfor %}</ul></div>{% endif %}
+    {% else %}<p class="muet">{% if prog.options.collecte_seule %}Collecte seule : le modèle n'a pas été appelé.{% else %}Les événements apparaîtront à la fin de l'étape 2.{% endif %}</p>{% endif %}
+  </section>
+
+  {% if scores %}{% include "suivi/_validation.html" %}{% endif %}
+  {% include "suivi/_bulletin.html" %}
+
+  {# --------------------------------------------------------------- Appels au modèle #}
+  <section class="panneau colonne" id="p-appels" hidden>
+    <p class="muet">Chaque appel montre ce que le modèle a reçu et ce qu'il a répondu.</p>
+    {% for a in appels %}
+    <article class="carte appel">
+      <div class="tete">
+        <strong>{{ a.numero }}. {{ a.etape }}</strong><span>{{ a.heure }} UTC</span><span>{{ a.duree_s }} s</span>
+        {% if a.tokens_entree %}<span>{{ a.tokens_entree }} tokens lus, {{ a.tokens_sortie }} écrits</span>{% endif %}
+        <code>{{ a.modele_servi|default:a.modele }}</code>
+        {% if a.repli %}<span class="pastille warning"><span class="icone">!</span>modèle de repli</span>{% endif %}
+        {% if a.erreur %}<span class="pastille critical"><span class="icone">✕</span>erreur</span>{% endif %}
+      </div>
+      {% if a.erreur %}<p class="alerte erreur" style="margin-top:.7rem">{{ a.erreur }}</p>{% endif %}
+      {% if a.raisonnement %}<details open><summary>Raisonnement</summary>{% for r in a.raisonnement %}<div class="raisonnement">{{ r }}</div>{% endfor %}</details>{% endif %}
+      <details><summary>Consigne</summary><pre>{{ a.systeme }}</pre></details>
+      <details><summary>Données envoyées</summary><pre>{{ a.entree }}</pre></details>
+      {% if a.sortie_json %}<details><summary>Réponse</summary><pre>{{ a.sortie_json }}</pre></details>{% endif %}
+    </article>
+    {% empty %}<p class="muet">Aucun appel au modèle pour l'instant.</p>{% endfor %}
+  </section>
+
+  {# --------------------------------------------------------------- Articles #}
+  <section class="panneau" id="p-articles" hidden>
+    <div class="outils">
+      <input type="search" id="recherche" placeholder="Titre ou média" aria-label="Filtrer les articles">
+      {% if nb_ignores is not None %}<label><input type="checkbox" id="ignores"> Seulement les {{ nb_ignores }} articles non retenus</label>{% endif %}
+    </div>
+    <div class="defile carte"><table class="liste" id="table-articles">
+      <thead><tr><th>Date (UTC)</th><th>Média</th><th>Titre</th><th>Origine</th><th>Événement</th></tr></thead>
+      <tbody>
+      {% for a in articles %}
+        <tr data-ignore="{% if a.evenement %}0{% else %}1{% endif %}">
+          <td style="white-space:nowrap">{{ a.date_courte }}</td><td>{{ a.domaine }}</td><td dir="auto"><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.titre }}</a></td>
+          <td>{{ a.origine }}{% if a.langue %}, {{ a.langue }}{% endif %}</td>
+          <td>{% if a.evenement %}<a href="#evt-{{ a.evenement }}">n° {{ a.evenement }}</a>{% else %}<span class="muet">—</span>{% endif %}</td>
+        </tr>
+      {% empty %}<tr><td colspan="5" class="muet">Aucun article pour l'instant.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+
+  {# --------------------------------------------------------------- Journal #}
+  <section class="panneau" id="p-journal" hidden>
+    <pre id="journal" style="max-height:600px">{{ journal|default:"Pas de journal : exécution lancée hors de l'interface." }}</pre>
+  </section>
+</div></div>
+{{ rejeu|json_script:"donnees-rejeu" }}
+<div id="config" hidden data-etat="{{ prog.etat }}" data-etape="{{ prog.etape }}" data-appels="{{ nb_appels }}" data-evenements="{{ nb_evenements }}" data-statut="{% url 'statut' ident %}" data-message="{{ prog.message }}"></div>
+{% endblock %}
+{% block script %}<script src="{% static 'suivi/js/execution.js' %}" defer></script>{% endblock %}

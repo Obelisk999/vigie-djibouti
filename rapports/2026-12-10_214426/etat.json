@@ -1,0 +1,535 @@
+{
+ "meta": {
+  "port": "Port de Djibouti",
+  "genere_le": "2026-12-10 21:44",
+  "jours": 7,
+  "min_sources": 5,
+  "nb_articles": 220,
+  "nb_medias": 140,
+  "modele": "qwen3:4b-instruct",
+  "fournisseur": "local",
+  "mode": "rapide",
+  "avertissements": []
+ },
+ "scores": {
+  "global": 49.4,
+  "niveau": "orange",
+  "categories": {
+   "securite_maritime": {
+    "libelle": "Sécurité maritime (mer Rouge, Bab el-Mandeb)",
+    "poids": 0.25,
+    "score": 65.2,
+    "niveau": "rouge"
+   },
+   "corridor_ethiopien": {
+    "libelle": "Corridor éthiopien",
+    "poids": 0.25,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "piraterie": {
+    "libelle": "Piraterie (golfe d'Aden, bassin somalien)",
+    "poids": 0.15,
+    "score": 23.0,
+    "niveau": "vert"
+   },
+   "operations_portuaires": {
+    "libelle": "Opérations portuaires",
+    "poids": 0.15,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "commerce_fret": {
+    "libelle": "Commerce et fret",
+    "poids": 0.1,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "geopolitique": {
+    "libelle": "Géopolitique et diplomatie",
+    "poids": 0.05,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "environnement": {
+    "libelle": "Environnement et météo",
+    "poids": 0.05,
+    "score": 0.0,
+    "niveau": "vert"
+   }
+  }
+ },
+ "synthese": {
+  "synthese": "Les rebelles houthis s'emparent du détroit de Bab el-Mandeb. La guerre iranienne s'étend à la mer Rouge et à la mer Caspienne. Une nouvelle tentative de piraterie se produit dans le golfe d'Aden. Une frappe houthie touche le port saoudien de Farasan. Le score de risque est de 49,4 sur 100. Sur 14 faits relevés, 3 faits sont confirmés par au moins 5 médias indépendants. Selon les mesures de PortWatch (FMI), 30 navires passent par jour à Bab el-Mandeb (au 6 décembre) et 3,7 navires accostent par jour au port de Djibouti (au 4 décembre). Le trafic ne chute pas par rapport au mois d'avant.",
+  "vigilance": [
+   "Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb (en partie confirmé, 3 médias)",
+   "La guerre iranienne s'étend à la mer Rouge et à la mer Caspienne, le Golfe reste calme alors que les États-Unis renoncent aux frappes (en partie confirmé, 3 médias)",
+   "Nouvelle tentative de piraterie dans le golfe d’Aden (en partie confirmé, 4 médias)",
+   "Frappe houthie sur le port saoudien de Farasan : ce que l’on sait (en partie confirmé, 4 médias)"
+  ],
+  "recommandations": [
+   "Capitainerie : Transmettre aux navires attendus les avis UKMTO et JMIC du jour, et leur demander leur route prévue.",
+   "Sûreté portuaire : Vérifier le niveau ISPS en vigueur avec l'autorité désignée et préparer le passage au niveau supérieur.",
+   "Capitainerie : Rappeler aux navires en partance pour le golfe d'Aden l'enregistrement volontaire et les bonnes pratiques BMP.",
+   "Sûreté portuaire : Renforcer la surveillance du mouillage et le contrôle des embarcations qui s'en approchent.",
+   "Exploitation : Préparer deux plans d'accostage : arrivées groupées et escales annulées.",
+   "Direction commerciale : Appeler les armateurs des escales à venir : déroutements, surprimes de guerre, besoins de transbordement."
+  ]
+ },
+ "evenements": [
+  {
+   "titre": "Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb",
+   "resume": "Fait rapporté par 3 articles du 07/12 au 10/12.",
+   "categorie": "securite_maritime",
+   "gravite": 5,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-07",
+   "articles": [
+    17,
+    185,
+    62
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Houthis Mocha Yemen Mandab",
+   "requete_fr": "rebelles houthis Yémen Mandeb",
+   "sources": [
+    "franceinfo.fr",
+    "substack.com",
+    "dropsitenews.com"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Houthis Mocha Yemen Mandab",
+    "candidats": 10,
+    "ajouts": []
+   },
+   "trafic": {
+    "cle": "bab",
+    "nom": "Détroit de Bab el-Mandeb",
+    "verdict": "attente",
+    "texte": "30 navires passent par jour à Bab el-Mandeb, contre 37 il y a un an. Le comptage s'arrête au 6 décembre, avant ce fait."
+   },
+   "poids": 0.26
+  },
+  {
+   "titre": "La guerre iranienne s'étend à la mer Rouge et à la mer Caspienne, le Golfe reste calme alors que les États-Unis renoncent aux frappes",
+   "resume": "Fait rapporté par 5 articles du 09/12 au 10/12.",
+   "categorie": "securite_maritime",
+   "gravite": 4,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-09",
+   "articles": [
+    16,
+    107,
+    118,
+    180,
+    202
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Tells Houthi Iran Global",
+   "requete_fr": "instrument stratégique pression Mandeb",
+   "sources": [
+    "franceinfo.fr",
+    "energynow.com",
+    "guardian.ng"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Tells Houthi Iran Global",
+    "candidats": 12,
+    "ajouts": []
+   },
+   "poids": 0.254,
+   "titre_original": "Iran War Spreads to Red Sea and Caspian, Gulf Quiet as US Forgoes Strikes"
+  },
+  {
+   "titre": "Nouvelle tentative de piraterie dans le golfe d’Aden",
+   "resume": "Fait rapporté par 3 articles le 08/12.",
+   "categorie": "piraterie",
+   "gravite": 4,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-08",
+   "articles": [
+    0,
+    156,
+    43,
+    238
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Armed Bulker Pirates Yemen",
+   "requete_fr": "Nouvelle tentative piraterie Aden",
+   "sources": [
+    "maritime-executive.com",
+    "tradewindsnews.com",
+    "meretmarine.com",
+    "dataportuaria.com"
+   ],
+   "nb_sources": 4,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Armed Bulker Pirates Yemen",
+    "candidats": 3,
+    "ajouts": [
+     238
+    ]
+   },
+   "poids": 0.23
+  },
+  {
+   "titre": "Frappe houthie sur le port saoudien de Farasan : ce que l’on sait",
+   "resume": "Fait rapporté par 3 articles du 05/12 au 06/12.",
+   "categorie": "securite_maritime",
+   "gravite": 4,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-05",
+   "articles": [
+    31,
+    142,
+    50,
+    242
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Farasan pier Riyadh bound",
+   "requete_fr": "Frappe houthie saoudien Farasan",
+   "sources": [
+    "aroundprague.cz",
+    "mlq.ai",
+    "tvanouvelles.ca",
+    "echoroukonline.com"
+   ],
+   "nb_sources": 4,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Farasan pier Riyadh bound",
+    "candidats": 5,
+    "ajouts": [
+     242
+    ]
+   },
+   "poids": 0.171
+  },
+  {
+   "titre": "Un vraquier repousse une attaque au large de la côte du Yémen",
+   "resume": "Fait rapporté par 3 articles du 08/12 au 10/12.",
+   "categorie": "securite_maritime",
+   "gravite": 3,
+   "proximite": "regional",
+   "effet": "risque",
+   "date": "2026-12-08",
+   "articles": [
+    87,
+    161,
+    162
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "cargo repels attack Yemen",
+   "requete_fr": "",
+   "sources": [
+    "mereja.com",
+    "safety4sea.com",
+    "jns.org"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "cargo repels attack Yemen",
+    "candidats": 4,
+    "ajouts": []
+   },
+   "poids": 0.098,
+   "titre_original": "Cargo ship repels attack off Yemen’s coast"
+  },
+  {
+   "titre": "Djibouti prévoit une extension de son terminal de conteneurs Doraleh pour 600 millions de dollars en juin 2027",
+   "resume": "Fait rapporté par 9 articles du 05/12 au 10/12.",
+   "categorie": "operations_portuaires",
+   "gravite": 1,
+   "proximite": "port",
+   "effet": "opportunite",
+   "date": "2026-12-05",
+   "articles": [
+    3,
+    55,
+    57,
+    52,
+    56,
+    53,
+    84,
+    54,
+    89
+   ],
+   "reprises": [
+    55,
+    52
+   ],
+   "contradiction": "",
+   "requete_verification": "Djibouti Plans Doraleh Expansion",
+   "requete_fr": "",
+   "sources": [
+    "allafrica.com",
+    "ethiopianbusinessreview.net",
+    "businessinsider.com",
+    "mereja.com",
+    "splash247.com",
+    "foodbusinessmea.com"
+   ],
+   "nb_sources": 6,
+   "statut": "confirme",
+   "poids": 0.0,
+   "titre_original": "Djibouti plans US$600M Doraleh container terminal expansion in June 2027"
+  },
+  {
+   "titre": "Canal de Suez : le trafic maritime bondit de 80",
+   "resume": "Fait rapporté par 4 articles du 07/12 au 10/12.",
+   "categorie": "commerce_fret",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "opportunite",
+   "date": "2026-12-07",
+   "articles": [
+    127,
+    212,
+    145,
+    44,
+    265
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Suez Canal Aden Jeddah",
+   "requete_fr": "Canal Suez trafic maritime",
+   "sources": [
+    "container-mag.com",
+    "wisevoter.com",
+    "dailyvoa.com",
+    "coface.fr",
+    "elestrechodigital.com"
+   ],
+   "nb_sources": 5,
+   "statut": "confirme",
+   "relance": {
+    "requete": "Suez Canal Aden Jeddah",
+    "candidats": 8,
+    "ajouts": [
+     265
+    ]
+   },
+   "trafic": {
+    "cle": "suez",
+    "nom": "Canal de Suez",
+    "verdict": "attente",
+    "texte": "48 navires passent par jour au canal de Suez, contre 42 il y a un an. Le comptage s'arrête au 6 décembre, avant ce fait."
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Le porte-avions britannique HMS Prince of Wales a été visé par un drone d’attaque lors de son dernier passage en mer Rouge",
+   "resume": "Fait rapporté par 7 articles du 07/12 au 08/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-07",
+   "articles": [
+    29,
+    1,
+    192,
+    208,
+    190,
+    195,
+    215
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Prince down Wales Drone",
+   "requete_fr": "porte avions britannique Prince",
+   "sources": [
+    "opex360.com",
+    "maritime-executive.com",
+    "navylookout.com",
+    "worldisraelnews.com",
+    "plataformamedia.com",
+    "airdatanews.com",
+    "ssbcrack.com"
+   ],
+   "nb_sources": 7,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Marsa Virgo Crew Foils Hijacking as Somali Piracy Threatens Red Sea Shipping Recovery",
+   "resume": "Fait rapporté par 2 articles du 07/12 au 08/12.",
+   "categorie": "piraterie",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-07",
+   "articles": [
+    157,
+    154
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Marsa Virgo Rises Piracy",
+   "requete_fr": "",
+   "sources": [
+    "breakbulk.news",
+    "wisevoter.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "relance": {
+    "requete": "Marsa Virgo Rises Piracy",
+    "candidats": 0,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Comment les drones à bas prix ont changé la guerre maritime en Yémen, en Iran et en Ukraine",
+   "resume": "Fait rapporté par 2 articles du 07/12 au 08/12.",
+   "categorie": "securite_maritime",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-07",
+   "articles": [
+    191,
+    189,
+    254
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Warship Cheap Drone Yemen",
+   "requete_fr": "",
+   "sources": [
+    "diplomacyandlaw.com",
+    "juancole.com",
+    "aa.com.tr"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Warship Cheap Drone Yemen",
+    "candidats": 12,
+    "ajouts": [
+     254
+    ]
+   },
+   "poids": 0.156,
+   "titre_original": "How Cheap Drones Changed Maritime War in Yemen, Iran and Ukraine"
+  },
+  {
+   "titre": "Le terminal pétrolier de Damerjog prêt à transborder ses premières cargaisons",
+   "resume": "Fait rapporté par 2 articles le 08/12.",
+   "categorie": "operations_portuaires",
+   "gravite": 1,
+   "proximite": "port",
+   "effet": "opportunite",
+   "date": "2026-12-08",
+   "articles": [
+    12,
+    58
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Damerjog begin transshipment operations",
+   "requete_fr": "terminal pétrolier Damerjog prêt",
+   "sources": [
+    "adi.dj",
+    "capitalethiopia.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "The Ethiopia-Djibouti Energy Partnership and Regional Economic Integration",
+   "resume": "Fait rapporté par 2 articles du 04/12 au 07/12.",
+   "categorie": "corridor_ethiopien",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "opportunite",
+   "date": "2026-12-04",
+   "articles": [
+    90,
+    75
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Ethiopia Quest Djibouti Energy",
+   "requete_fr": "",
+   "sources": [
+    "hornreview.org",
+    "borkena.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "African Development Fund approves $44.6 million to complete Djibouti leg of Ethiopia power link",
+   "resume": "Fait rapporté par 2 articles du 09/12 au 10/12.",
+   "categorie": "corridor_ethiopien",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "opportunite",
+   "date": "2026-12-09",
+   "articles": [
+    73,
+    71
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "African Development Fund Djibouti",
+   "requete_fr": "",
+   "sources": [
+    "ethiopianbusinessreview.net",
+    "ethiopiatoday.net"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Ministère des Transports et des Travaux publics : 1 100 navires commerciaux ont franchi le détroit de Bab el-Mandeb en novembre dernier",
+   "resume": "Fait rapporté par 2 articles du 05/12 au 07/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "opportunite",
+   "date": "2026-12-05",
+   "articles": [
+    22,
+    110
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Mandab traffic hits highest",
+   "requete_fr": "Ministère Transports Travaux Mandeb",
+   "sources": [
+    "saba.ye",
+    "middleeasteye.net"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "trafic": {
+    "cle": "bab",
+    "nom": "Détroit de Bab el-Mandeb",
+    "verdict": "stable",
+    "texte": "30 navires passent par jour à Bab el-Mandeb, contre 26 le mois d'avant : pas de changement net."
+   },
+   "poids": 0.0
+  }
+ ]
+}

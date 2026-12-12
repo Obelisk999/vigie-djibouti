@@ -1,0 +1,24 @@
+
+1/5 Collecte des articles
+  Google News [fr] port de Djibouti                         13 articles
+  Google News [fr] Doraleh                                   3 articles
+  Google News [fr] Djibouti Éthiopie corridor                4 articles
+  Google News [fr] Bab el-Mandeb                            33 articles
+  Google News [fr] golfe d'Aden piraterie                    9 articles
+  Google News [fr] mer Rouge Houthis navires                22 articles
+  Google News [en] Port of Djibouti                         19 articles
+  Google News [en] Doraleh port                              5 articles
+  Google News [en] Djibouti Ethiopia corridor               24 articles
+  Google News [en] Bab el-Mandeb shipping                   47 articles
+  Google News [en] Gulf of Aden piracy                      37 articles
+  Google News [en] Red Sea Houthi shipping                  51 articles
+  RSS gcaptain.com                                           1 articles
+  RSS maritime-executive.com                                 2 articles
+  RSS splash247.com                                          0 articles
+  RSS hellenicshippingnews.com                               0 articles
+  RSS allafrica.com                                          5 articles
+    238 articles uniques, 158 médias distincts
+
+2/5 Regroupement en événements (Claude)
+
+ERREUR : Erreur de l'API (400) : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChXxbyDQoVicvhTgUt9Ux'}

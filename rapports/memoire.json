@@ -1,0 +1,604 @@
+{
+ "faits": [
+  {
+   "cle": "2026-12-11_113926-8",
+   "analyse": "2026-12-11_113926",
+   "titre": "L'agence britannique UKMTO : tirs d'un petit bateau sur un pétrolier au golfe d'Aden",
+   "categorie": "piraterie",
+   "proximite": "zone",
+   "effet": "risque",
+   "gravite": 4,
+   "contradiction": "",
+   "date": "2026-12-11",
+   "vu_le": "2026-12-11",
+   "sources": [
+    "almamlakatv.com",
+    "royanews.tv",
+    "shams.tv",
+    "sarmad.com",
+    "alarabiya.net",
+    "sana.sy"
+   ],
+   "titres": [
+    "هيئة بحرية بريطانية: إطلاق نار من زورق صغير على ناقلة في خليج عدن",
+    "هيئة عمليات التجارة البحرية البريطانية تعلن تعرض ناقلة لهجوم بزورق مسلح في خليج عدن",
+    "هيئة بحرية: زورق يطلق أعيرة نارية على ناقلة النفط أثناء عبورها خليج عدن",
+    "هيئة بريطانية: إطلاق نار على ناقلة نفط في خليج عدن",
+    "«هيئة بحرية»: ناقلة نفط تعرّضت لإطلاق نار من زورق صغير قرب خليج عدن",
+    "إطلاق نار على ناقلة في خليج عدن وأنباء عن انفجارات بمضيق هرمز"
+   ]
+  },
+  {
+   "cle": "2026-12-11_082741-4",
+   "analyse": "2026-12-11_215127",
+   "titre": "Les Houthis du Yémen menacent les tours de la capitale saoudite, le port de Djeddah",
+   "categorie": "securite_maritime",
+   "proximite": "regional",
+   "effet": "risque",
+   "gravite": 4,
+   "contradiction": "",
+   "date": "2026-11-24",
+   "vu_le": "2026-12-11",
+   "sources": [
+    "egyptian-gazette.com",
+    "internazionale.it",
+    "haberler.com",
+    "firstpost.com",
+    "france24.com",
+    "shafaq.com",
+    "telanganatoday.com",
+    "dailynewsegypt.com",
+    "reuters.com",
+    "jpost.com",
+    "thearabweekly.com",
+    "marineinsight.com",
+    "moderndiplomacy.eu",
+    "arise.tv",
+    "aninews.in",
+    "nacionale.com"
+   ],
+   "titres": [
+    "Yemen's Houthis threaten Saudi capital's towers, Jeddah port",
+    "Les Houthis appellent à évacuer le quartier financier de Riyad et le port de Jeddah",
+    "Houthis threaten Saudi port of Jeddah, Riyadh financial district with fresh attacks",
+    "Houthis warn of attacks on Jeddah port, Riyadh financial district",
+    "Yemen’s Houthis threaten Saudi capital's towers, Jeddah port",
+    "Yemen’s Houthis threaten Saudi capital’s towers, Jeddah port",
+    "Houthis threaten Jeddah port, urge evacuation",
+    "Threat from the Houthis to Saudi Arabia! Evacuation call for Jeddah Port"
+   ]
+  },
+  {
+   "cle": "2026-12-11_215127-0",
+   "analyse": "2026-12-11_215127",
+   "titre": "A Tanker Attacked in Gulf of Aden, Trump Invites Eisenkot to the White House, and More Mideast News",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "risque",
+   "gravite": 4,
+   "contradiction": "",
+   "date": "2026-12-11",
+   "vu_le": "2026-12-11",
+   "sources": [
+    "wsav.com",
+    "usnews.com",
+    "siasat.com",
+    "ukrmedia.news"
+   ],
+   "titres": [
+    "A Tanker Attacked in Gulf of Aden, Trump Invites Eisenkot to the White House, and More Mideast News",
+    "Tanker hit in Gulf of Aden, Houthis say strikes killed 8 in Sanaa",
+    "A tanker attacked in Gulf of Aden, Trump invites Eisenkot to the White House, and more Mideast news",
+    "Tanker attacked in Gulf of Aden, Trump invites Eisenkot to the White House, and more Mideast news",
+    "Tanker attacked in Gulf of Aden, leaders congratulate Israel’s new PM, and more Mideast news",
+    "Tanker attacked in Gulf of Aden: What is known about new maritime route strike"
+   ]
+  },
+  {
+   "cle": "2026-12-11_215127-1",
+   "analyse": "2026-12-11_215127",
+   "titre": "Un pétrolier victime d'un tir provenant d'une embarcation dans le golfe d'Aden — Agence Anadolu",
+   "categorie": "commerce_fret",
+   "proximite": "zone",
+   "effet": "risque",
+   "gravite": 4,
+   "contradiction": "",
+   "date": "2026-12-11",
+   "vu_le": "2026-12-11",
+   "sources": [
+    "fox2now.com",
+    "royanews.tv",
+    "akhbarhayat.com",
+    "usmuslims.com",
+    "operativmm.az",
+    "ua.news",
+    "arabictrader.com",
+    "news.az",
+    "arabnews.pk",
+    "ahram.org.eg"
+   ],
+   "titres": [
+    "Tanker fired on from small boat in Gulf of Aden — Anadolu Agency",
+    "Tanker targeted by small boat in Gulf of Aden: UK maritime agency",
+    "Tanker targeted by small boat in Gulf of Aden, UKMTO says",
+    "Tanker shot at in Gulf of Aden",
+    "Tanker comes under fire from small boat off Yemen's coast: UK maritime monitor - Region - World",
+    "Tanker comes under fire from small boat off Yemen, UK agency says",
+    "Tanker shot at in Gulf of Aden, Eisenkot congratulated as new Israeli leader, and other Mideast news",
+    "هجوم جديد يثير مخاوف أمن الملاحة في خليج عدن.. وتحذير للسفن التجارية"
+   ]
+  },
+  {
+   "cle": "2026-12-11_215127-3",
+   "analyse": "2026-12-11_215127",
+   "titre": "هيئة بريطانية: تراجع عبور مضيق هرمز 80% و197 حادثاً بحرياً بالخليج منذ مطلع العام",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "neutre",
+   "gravite": 1,
+   "contradiction": "",
+   "date": "2026-12-11",
+   "vu_le": "2026-12-11",
+   "sources": [
+    "emirates24.net",
+    "kuwaitpost.net",
+    "arabtimesonline.com"
+   ],
+   "titres": [
+    "هيئة بريطانية: تراجع عبور مضيق هرمز 80% و197 حادثاً بحرياً بالخليج منذ مطلع العام",
+    "Strait of Hormuz Shipping Traffic Plunges 80% From Pre-War Levels",
+    "هيئة بريطانية: تراجع حاد في عبور مضيق هرمز و197 حادثاً بحرياً منذ بداية العام"
+   ]
+  },
+  {
+   "cle": "2026-12-11_215127-4",
+   "analyse": "2026-12-11_215127",
+   "titre": "تداول 14 ألف طن و754 شاحنة بضائع متنوعة بموانئ البحر الأحمر",
+   "categorie": "commerce_fret",
+   "proximite": "zone",
+   "effet": "neutre",
+   "gravite": 1,
+   "contradiction": "",
+   "date": "2026-12-11",
+   "vu_le": "2026-12-11",
+   "sources": [
+    "akhbarelyom.com",
+    "darelhilal.com",
+    "ahram.org.eg"
+   ],
+   "titres": [
+    "تداول 14 ألف طن و754 شاحنة بضائع متنوعة بموانئ البحر الأحمر",
+    "تداول 14 ألف طن بضائع و754 شاحنة بموانئ البحر الأحمر",
+    "تداول 14 ألف طن و754 شاحنة بضائع بموانئ البحر الأحمر",
+    "تداول 14 ألف طن بضائع عامة ومتنوعة بموانئ البحر الأحمر"
+   ]
+  },
+  {
+   "cle": "2026-12-11_082741-6",
+   "analyse": "2026-12-11_113926",
+   "titre": "Djibouti prévoit une extension de 600 millions de dollars du port de Doraleh, alors que l'Éthiopie représente 97 % de ses échanges internationaux",
+   "categorie": "operations_portuaires",
+   "proximite": "port",
+   "effet": "opportunite",
+   "gravite": 1,
+   "contradiction": "",
+   "date": "2026-12-05",
+   "vu_le": "2026-12-10",
+   "sources": [
+    "foodbusinessmea.com",
+    "businessinsider.com",
+    "addisstandard.com"
+   ],
+   "titres": [
+    "Djibouti Plans $600 Million Doraleh Port Expansion As Ethiopia Accounts for 97% of Its International Trade",
+    "#Video_News:- #Djibouti plans $600 million Doraleh port expansion as #Ethiopia accounts for 97% of its international trade\n\nwatch",
+    "News: Djibouti plans $600 million Doraleh port expansion as Ethiopia accounts for 97% of its international trade",
+    "News: #Djibouti plans $600 million Doraleh port expansion as #Ethiopia accounts for 97% of its international trade\n\nAddis Abeba — Djibouti is planning a $600 million expansion of its #Doraleh Container Terminal, with a shipping company expected to finance 40% of the project under a proposed investment arrangement, as the country seeks to strengthen its position as a regional maritime hub and sustain its role as Ethiopia’s principal trade gateway.\n\nConstruction of the second phase is expected to begin in June 2027 and be completed by 2030. Under the proposed arrangement, the unidentified shipping company would contribute $240 million, although its identity and the commercial terms of the investment have not been disclosed.\n\nhttps://addisstandard.com/?p=61873",
+    "Doraleh expansion: Djibouti’s $600 million port plan raises questions over funder and capacity",
+    "East African nation handling 97% of Ethiopia’s international trade plans $600 million port expansion under first-of-its-kind financing deal",
+    "Djibouti plans US$600M Doraleh container terminal expansion in June 2027"
+   ]
+  },
+  {
+   "cle": "2026-12-11_113926-2",
+   "analyse": "2026-12-11_113926",
+   "titre": "Énergie : Djibouti obtient 41 millions d’euros de plus pour développer sa connexion électrique avec l’Éthiopie",
+   "categorie": "corridor_ethiopien",
+   "proximite": "zone",
+   "effet": "opportunite",
+   "gravite": 1,
+   "contradiction": "",
+   "date": "2026-12-09",
+   "vu_le": "2026-12-10",
+   "sources": [
+    "ethiopiatoday.net",
+    "latribune.fr",
+    "billionaires.africa",
+    "ethiopianbusinessreview.net"
+   ],
+   "titres": [
+    "Énergie : Djibouti obtient 41 millions d’euros de plus pour développer sa connexion électrique avec l’Éthiopie",
+    "African Development Fund approves $44.6 million to complete Djibouti leg of Ethiopia power link",
+    "Ethiopia and Djibouti Strengthen Regional Energy Ties as African Development Fund Approves $44.6 Million for Power Interconnection",
+    "Nigerian billionaire Aliko Dangote sets aside $3.6 billion for cement, eyes Djibouti"
+   ]
+  },
+  {
+   "cle": "2026-12-11_082741-7",
+   "analyse": "2026-12-11_113926",
+   "titre": "Le terminal pétrolier de Damerjog prêt à transborder ses premières cargaisons",
+   "categorie": "operations_portuaires",
+   "proximite": "port",
+   "effet": "opportunite",
+   "gravite": 1,
+   "contradiction": "",
+   "date": "2026-12-08",
+   "vu_le": "2026-12-09",
+   "sources": [
+    "capitalethiopia.com",
+    "adi.dj",
+    "splash247.com"
+   ],
+   "titres": [
+    "Le terminal pétrolier de Damerjog prêt à transborder ses premières cargaisons",
+    "Djibouti’s Damerjog port to begin transhipment operations",
+    "Damerjog port set to begin ship-to-ship transshipment operations by December"
+   ]
+  },
+  {
+   "cle": "2026-12-11_113926-4",
+   "analyse": "2026-12-11_113926",
+   "titre": "RAF shoots down drone heading towards britain’s largest aircraft carrier in Red Sea",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "neutre",
+   "gravite": 1,
+   "contradiction": "",
+   "date": "2026-12-07",
+   "vu_le": "2026-12-08",
+   "sources": [
+    "airdatanews.com",
+    "plataformamedia.com",
+    "worldisraelnews.com"
+   ],
+   "titres": [
+    "RAF shoots down drone heading towards britain’s largest aircraft carrier in Red Sea",
+    "RAF Typhoon shot down drone approaching British aircraft carrier in Red Sea",
+    "RAF shot down drone near British aircraft carrier in Red Sea, documentary reveals"
+   ]
+  },
+  {
+   "cle": "2026-12-11_113926-5",
+   "analyse": "2026-12-11_113926",
+   "titre": "La Grèce et Bahreïn lancent à l’ONU un groupe pour la liberté de navigation en mer Rouge",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "neutre",
+   "gravite": 1,
+   "contradiction": "",
+   "date": "2026-12-07",
+   "vu_le": "2026-12-08",
+   "sources": [
+    "timesofisrael.com",
+    "egypttelegraph.com",
+    "breitbart.com",
+    "alyemenalghad.com"
+   ],
+   "titres": [
+    "La Grèce et Bahreïn lancent à l’ONU un groupe pour la liberté de navigation en mer Rouge",
+    "Greece and Bahrain Establish 20-Nation ‘Group of Friends’ for Red Sea Safety",
+    "البحرين واليونان تطلقان مجموعة أممية لحماية حرية الملاحة من البحر الأحمر إلى هرمز",
+    "اليونان والبحرين تقودان تحالفًا دوليًا لتعزيز أمن الملاحة من البحر الأحمر إلى هرمز"
+   ]
+  },
+  {
+   "cle": "2026-12-11_082741-8",
+   "analyse": "2026-12-11_215127",
+   "titre": "Le porte-avions britannique HMS Prince of Wales a subi une attaque par drone lors de son récent passage en mer Rouge",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "risque",
+   "gravite": 3,
+   "contradiction": "",
+   "date": "2026-12-07",
+   "vu_le": "2026-12-07",
+   "sources": [
+    "armees.com",
+    "navylookout.com",
+    "maritime-executive.com",
+    "opex360.com"
+   ],
+   "titres": [
+    "Le porte-avions britannique HMS Prince of Wales a subi une attaque par drone lors de son récent passage en mer Rouge",
+    "Le porte-avions britannique HMS Prince of Wales a été visé par un drone d’attaque lors de son dernier passage en mer Rouge",
+    "HMS Prince of Wales was targeted by Houthi attack drones during Red Sea transit last year",
+    "HMS Prince of Wales Sailed Through Houthi Drone Attack"
+   ]
+  },
+  {
+   "cle": "2026-12-11_113926-6",
+   "analyse": "2026-12-11_113926",
+   "titre": "Ministère des Transports et des Travaux publics : 1 100 navires commerciaux ont franchi le détroit de Bab el-Mandeb en novembre dernier",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "neutre",
+   "gravite": 1,
+   "contradiction": "",
+   "date": "2026-12-06",
+   "vu_le": "2026-12-07",
+   "sources": [
+    "26sep.net",
+    "khlaasa.net",
+    "althawrah.ye",
+    "masirahtv.net",
+    "saba.ye",
+    "alalam.ir"
+   ],
+   "titres": [
+    "Ministère des Transports et des Travaux publics : 1 100 navires commerciaux ont franchi le détroit de Bab el-Mandeb en novembre dernier",
+    "1100 سفينة تجارية دولية عبرت مضيق باب المندب خلال نوفمبر",
+    "1100 سفينة عبرت باب المندب في نوفمبر",
+    "وزارة النقل: عبور 1100 سفينة تجارية مضيق باب المندب خلال نوفمبر الماضي",
+    "النقل: عبور 1100 سفينة تجارية دولية مضيق باب المندب خلال نوفمبر وحركة الملاحة آمنة ومنتظمة",
+    "لا مخاوف على الملاحة..عبور 1380 سفينة من باب المندب في نوفمبر"
+   ]
+  },
+  {
+   "cle": "2026-12-11_113926-7",
+   "analyse": "2026-12-11_113926",
+   "titre": "خارجية اليمن: حصار تعز يستحق الاهتمام الدولي ذاته بالملاحة في البحر الأحمر",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "neutre",
+   "gravite": 1,
+   "contradiction": "",
+   "date": "2026-12-07",
+   "vu_le": "2026-12-07",
+   "sources": [
+    "tihama24.com",
+    "shorouknews.com",
+    "alarabiya.net"
+   ],
+   "titres": [
+    "خارجية اليمن: حصار تعز يستحق الاهتمام الدولي ذاته بالملاحة في البحر الأحمر",
+    "وزيرة خارجية اليمن: حصار تعز يستحق اهتماما دوليا مماثلا لحرية الملاحة في البحر الأحمر",
+    "وزيرة الخارجية: حرية تنقل أبناء تعز تستحق اهتماماً دولياً مماثلاً لحرية الملاحة في البحر الأحمر"
+   ]
+  },
+  {
+   "cle": "2026-12-11_113926-10",
+   "analyse": "2026-12-11_113926",
+   "titre": "Arabie saoudite : un port en mer Rouge visé par un missile houthi, selon la coalition",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "risque",
+   "gravite": 4,
+   "contradiction": "",
+   "date": "2026-12-05",
+   "vu_le": "2026-12-05",
+   "sources": [
+    "rfi.fr",
+    "bluewin.ch",
+    "alsahil.net"
+   ],
+   "titres": [
+    "Arabie saoudite : un port en mer Rouge visé par un missile houthi, selon la coalition",
+    "إدانات واسعة للهجوم الحوثي على السفينة السعودية في البحر الأحمر.. وتحذيرات من تهديد خطير للملاحة وأمن الطاقة",
+    "Arabie saoudite: un port en mer Rouge a été visé par un missile houthi, selon la coalition",
+    "Arabie saoudite : un port en mer Rouge visé par un missile houthi"
+   ]
+  },
+  {
+   "cle": "2026-12-11_082741-1",
+   "analyse": "2026-12-11_082741",
+   "titre": "Des pirates somaliens ont brièvement détourné un navire des Emirats",
+   "categorie": "piraterie",
+   "proximite": "zone",
+   "effet": "risque",
+   "gravite": 4,
+   "contradiction": "",
+   "date": "2026-11-28",
+   "vu_le": "2026-12-01",
+   "sources": [
+    "thehindu.com",
+    "7sur7.be",
+    "indiatoday.in",
+    "lalibre.be",
+    "apnews.com",
+    "indiatimes.com",
+    "aa.com.tr",
+    "royanews.tv",
+    "bluewin.ch",
+    "see.news",
+    "ftlsomalia.com",
+    "timesnownews.com",
+    "mountkenyatimes.co.ke",
+    "tradewindsnews.com",
+    "malawi24.com",
+    "sun.mv",
+    "somaliguardian.com",
+    "meretmarine.com",
+    "thedefensepost.com",
+    "defenceweb.co.za",
+    "nationalsecuritynews.com"
+   ],
+   "titres": [
+    "Des pirates somaliens ont brièvement détourné un navire des Emirats",
+    "Somali pirates hijack UAE ship from Yemen",
+    "Ship hijacked by Somali pirates disguised as Yemeni fishermen",
+    "Suspected Somali pirates hijack UAE-owned cargo ship off Yemen coast",
+    "Somali pirates hijack UAE vessel off Yemen in alarming new tactic",
+    "Somali pirates hijack UAE ship from Yemen, say security officials",
+    "Somali pirates hijack UAE ship off Yemen coast: security officials",
+    "Somali pirates hijack UAE ship from Yemen: security officials"
+   ]
+  },
+  {
+   "cle": "2026-12-11_082741-2",
+   "analyse": "2026-12-11_082741",
+   "titre": "Armed individuals vacate hijacked cargo ship off Yemen with crew safe",
+   "categorie": "piraterie",
+   "proximite": "zone",
+   "effet": "risque",
+   "gravite": 4,
+   "contradiction": "",
+   "date": "2026-11-28",
+   "vu_le": "2026-11-30",
+   "sources": [
+    "gulfnews.com",
+    "dailynewsegypt.com",
+    "garoweonline.com",
+    "maritime-executive.com",
+    "splash247.com",
+    "bairdmaritime.com"
+   ],
+   "titres": [
+    "Armed individuals vacate hijacked cargo ship off Yemen with crew safe",
+    "Somali pirates abandon hijacked boxship off Yemen",
+    "Armed men leave hijacked cargo ship off Yemen, crew safe",
+    "Gulf of Aden hijack off Yemen ends as armed men leave UAE-owned ship",
+    "Somali Pirates Release UAE-Owned Cargo Ship in Gulf of Aden, Crew Safe",
+    "Somali Pirates Abort Attempted Hijacking off Yemen's Southern Coast"
+   ]
+  },
+  {
+   "cle": "2026-12-11_082741-3",
+   "analyse": "2026-12-11_082741",
+   "titre": "Houthis threaten Saudi ports after attack on Ras Issa",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "risque",
+   "gravite": 4,
+   "contradiction": "",
+   "date": "2026-11-29",
+   "vu_le": "2026-11-29",
+   "sources": [
+    "france24.com",
+    "rte.ie",
+    "straitstimes.com",
+    "vreme.com",
+    "aninews.in",
+    "tradersunion.com",
+    "vietnam.vn"
+   ],
+   "titres": [
+    "Houthis threaten Saudi ports after attack on Ras Issa",
+    "L’Arabie saoudite a lancé une attaque surprise contre un port yéménite contrôlé par les Houthis, ce qui a incité le Pakistan à envoyer des troupes en renfort.",
+    "Pakistan sends troops to Saudi Arabia as Yemen's Houthis threaten Red Sea ports",
+    "Houthis threaten Saudi ports as coalition mounts response",
+    "Houthis threaten Saudi Red Sea ports as Ras Isa attack fuels new escalation",
+    "Houthis warn of strikes on Saudi Red Sea Ports after Riyadh attacked Yemen's Ras Isa Port",
+    "Saudi-led coalition strikes Houthi targets as Red Sea port threats raise energy supply risks"
+   ]
+  },
+  {
+   "cle": "2026-12-11_082741-5",
+   "analyse": "2026-12-11_082741",
+   "titre": "les Houthis menacent de viser les ports saoudiens",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "risque",
+   "gravite": 3,
+   "contradiction": "",
+   "date": "2026-11-20",
+   "vu_le": "2026-11-20",
+   "sources": [
+    "boursorama.com",
+    "marinelink.com",
+    "royanews.tv",
+    "nessma.tv",
+    "maghrebemergent.news",
+    "maritime-executive.com",
+    "reuters.com"
+   ],
+   "titres": [
+    "les Houthis menacent de viser les ports saoudiens",
+    "Les Houthis menacent de frapper les ports saoudiens en mer Rouge",
+    "Houthis Warn Of Attacks On Saudi Red Sea Ports",
+    "Houthis threaten Saudi Red Sea ports in response to Coalition’s warning",
+    "Yémen : les Houthis menacent de riposter en attaquant des ports saoudiens",
+    "Houthis Threaten the Port City of Aden",
+    "Saudi-led forces strike Yemen port as Houthis warn airlines off the kingdom"
+   ]
+  },
+  {
+   "cle": "2026-12-11_082741-9",
+   "analyse": "2026-12-11_082741",
+   "titre": "Two Indian sailors rescued after cargo vessel sinks near Bab el-Mandeb; one missing",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "neutre",
+   "gravite": 1,
+   "contradiction": "",
+   "date": "2026-11-18",
+   "vu_le": "2026-11-19",
+   "sources": [
+    "eastleighvoice.co.ke",
+    "millenniumpost.in",
+    "deccanherald.com",
+    "indiatimes.com",
+    "aninews.in"
+   ],
+   "titres": [
+    "Two Indian sailors rescued after cargo vessel sinks near Bab el-Mandeb; one missing",
+    "India facilitates repatriation of 2 rescued sailors after cargo vessel sinks near Bab el-Mandeb Strait",
+    "India moves to repatriate two sailors rescued after cargo ship sank near Bab el-Mandeb Strait",
+    "Two Indian sailors rescued, one missing as cargo ship sinks near Bab el-Mandab",
+    "Two Indian sailors rescued from sunken cargo ship near Bab el-Mandeb, third missing"
+   ]
+  },
+  {
+   "cle": "2026-12-11_082741-0",
+   "analyse": "2026-12-11_113926",
+   "titre": "Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb",
+   "categorie": "securite_maritime",
+   "proximite": "zone",
+   "effet": "risque",
+   "gravite": 5,
+   "contradiction": "",
+   "date": "2026-11-15",
+   "vu_le": "2026-11-16",
+   "sources": [
+    "franceinfo.fr",
+    "lorientlejour.com",
+    "ukrmedia.news",
+    "maritime-executive.com",
+    "nbcnews.com",
+    "businesstimes-bd.com",
+    "themedialine.org",
+    "firstpost.com",
+    "jpost.com",
+    "addisstandard.com",
+    "indiatimes.com",
+    "odishabytes.com",
+    "timesnownews.com",
+    "ilpoliticoweb.it",
+    "ynetnews.com",
+    "saba.ye",
+    "nhk.or.jp",
+    "enderi.fr",
+    "lapresse.it",
+    "jeune-independant.net",
+    "koha.net",
+    "lanouvelletribune.info",
+    "arise.tv",
+    "legrandcontinent.eu",
+    "africanmanager.com",
+    "safety4sea.com",
+    "israeldefense.co.il",
+    "nilepost.co.ug"
+   ],
+   "titres": [
+    "Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb",
+    "\"Un instrument stratégique de pression supplémentaire\" : pourquoi les rebelles houthis servent les intérêts de l'Iran en s'emparant du détroit de Bab el-Mandeb",
+    "Bab el-Mandeb : les Houthis prennent le contrôle après un retrait saoudien",
+    "Les Houthis reprennent le contrôle du détroit de Bab el-Mandeb",
+    "Houthis : « Nous avons pris le contrôle du détroit de Bab el-Mandeb »",
+    "Les houthis prennent le contrôle d'une zone surplombant le détroit de Bab el-Mandeb",
+    "The Houthis have seized an area near the Bab el-Mandeb Strait",
+    "Yémen : Les Houthis reprennent les abords de Bab el-Mandeb"
+   ]
+  }
+ ],
+ "refuses": []
+}

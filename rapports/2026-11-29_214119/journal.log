@@ -1,0 +1,78 @@
+
+1/5 Collecte des articles
+  Google News [fr] port de Djibouti                         13 articles
+  Google News [fr] Doraleh                                   3 articles
+  Google News [fr] Djibouti Éthiopie corridor                4 articles
+  Google News [fr] Bab el-Mandeb                            25 articles
+  Google News [fr] golfe d'Aden piraterie                    9 articles
+  Google News [fr] mer Rouge Houthis navires                22 articles
+  Google News [en] Port of Djibouti                         24 articles
+  Google News [en] Doraleh port                              5 articles
+  Google News [en] Djibouti Ethiopia corridor               27 articles
+  Google News [en] Bab el-Mandeb shipping                   47 articles
+  Google News [en] Gulf of Aden piracy                      36 articles
+  Google News [en] Red Sea Houthi shipping                  51 articles
+  RSS gcaptain.com                                           1 articles
+  RSS maritime-executive.com                                 2 articles
+  RSS splash247.com                                          0 articles
+  RSS hellenicshippingnews.com                               0 articles
+  RSS allafrica.com                                          5 articles
+    234 articles uniques, 158 médias distincts
+
+2/5 Regroupement en événements (Claude)
+Traceback (most recent call last):
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\main.py", line 170, in main
+    return executer(args, dossier, horodatage, suivi)
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\main.py", line 99, in executer
+    evenements = analyse.extraire_evenements(articles)
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\analyse.py", line 156, in extraire_evenements
+    donnees = _appel_json(
+        "Regroupement en événements",
+    ...<3 lines>...
+        config.EFFORT_ANALYSE,
+    )
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\analyse.py", line 46, in _appel_json
+    reponse = _cli().beta.messages.create(
+        model=config.MODELE,
+    ...<6 lines>...
+        messages=[{"role": "user", "content": contenu}],
+    )
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\.venv\Lib\site-packages\anthropic\_utils\_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\.venv\Lib\site-packages\anthropic\resources\beta\messages\messages.py", line 1532, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<38 lines>...
+        stream_cls=Stream[BetaRawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\.venv\Lib\site-packages\anthropic\_base_client.py", line 1696, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\.venv\Lib\site-packages\anthropic\_base_client.py", line 1247, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\.venv\Lib\site-packages\anthropic\_base_client.py", line 1281, in _request
+    response, prepared = self._attempt_request(
+                         ~~~~~~~~~~~~~~~~~~~~~^
+        model_copy(input_options), stream=stream, retries_taken=retries_taken, call=call
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\.venv\Lib\site-packages\anthropic\_base_client.py", line 1436, in _attempt_request
+    request = self._build_request(options, retries_taken=retries_taken)
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\.venv\Lib\site-packages\anthropic\_base_client.py", line 630, in _build_request
+    headers = self._build_headers(options, retries_taken=retries_taken)
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\.venv\Lib\site-packages\anthropic\_base_client.py", line 575, in _build_headers
+    self._validate_headers(headers, omitted)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\.venv\Lib\site-packages\anthropic\_client.py", line 424, in _validate_headers
+    raise TypeError(
+        '"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted"'
+    )
+TypeError: "Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted"
+
+ERREUR : TypeError : "Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted"

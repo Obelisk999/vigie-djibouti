@@ -1,0 +1,80 @@
+{
+ "meteo": {
+  "heure": "10:45",
+  "temperature": 30,
+  "vent": 10,
+  "rafale": 20,
+  "cap": 96,
+  "direction": "est",
+  "humidite": 57,
+  "visibilite": 24,
+  "ciel": "Peu nuageux",
+  "icone": "soleil-nuage",
+  "jour": true,
+  "prevision": [
+   {
+    "date": "2026-12-12",
+    "ciel": "Peu nuageux",
+    "icone": "soleil-nuage",
+    "temperature": 30,
+    "rafale": 22
+   },
+   {
+    "date": "2026-12-13",
+    "ciel": "Peu nuageux",
+    "icone": "soleil-nuage",
+    "temperature": 31,
+    "rafale": 22
+   },
+   {
+    "date": "2026-12-14",
+    "ciel": "Peu nuageux",
+    "icone": "soleil-nuage",
+    "temperature": 30,
+    "rafale": 18
+   },
+   {
+    "date": "2026-12-15",
+    "ciel": "Peu nuageux",
+    "icone": "soleil-nuage",
+    "temperature": 30,
+    "rafale": 23
+   },
+   {
+    "date": "2026-12-16",
+    "ciel": "Couvert",
+    "icone": "nuage",
+    "temperature": 30,
+    "rafale": 22
+   }
+  ]
+ },
+ "mer": {
+  "vague": 0.88,
+  "periode": 3.7,
+  "prevue": [
+   0.98,
+   1.04,
+   0.92,
+   0.72,
+   0.96
+  ]
+ },
+ "air": {
+  "poussiere": 108
+ },
+ "seismes": [],
+ "alertes": [],
+ "pannes": [],
+ "satellite": {
+  "fichier": "satellite_2026-12-11.jpg",
+  "date": "2026-12-11",
+  "bbox": [
+   10.5,
+   41.5,
+   14.0,
+   45.5
+  ]
+ },
+ "releve_le": "2026-12-12T07:47:12+00:00"
+}

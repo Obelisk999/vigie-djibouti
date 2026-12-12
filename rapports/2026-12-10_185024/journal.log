@@ -1,0 +1,46 @@
+
+1/5 Collecte des articles
+  Google News [fr] port de Djibouti                         11 articles
+  Google News [fr] Doraleh                                   1 articles
+  Google News [fr] Djibouti Éthiopie corridor                6 articles
+  Google News [fr] Bab el-Mandeb                            27 articles
+  Google News [fr] golfe d'Aden piraterie                    1 articles
+  Google News [fr] mer Rouge Houthis navires                 9 articles
+  Google News [en] Port of Djibouti                         39 articles
+  Google News [en] Doraleh port                              8 articles
+  Google News [en] Djibouti Ethiopia corridor               26 articles
+  Google News [en] Bab el-Mandeb shipping                   52 articles
+  Google News [en] Gulf of Aden piracy                      20 articles
+  Google News [en] Red Sea Houthi shipping                  62 articles
+  RSS gcaptain.com                                           0 articles
+  RSS maritime-executive.com                                 3 articles
+  RSS splash247.com                                          0 articles
+  RSS hellenicshippingnews.com                               0 articles
+  RSS allafrica.com                                          1 articles
+    215 articles uniques, 139 médias distincts
+
+2/5 Regroupement en événements (LLM)
+    60 articles pertinents sur 215, en 3 lot(s)
+    Lot 1/3 : 20 articles
+    7 événements jusqu'ici
+    Lot 2/3 : 20 articles
+    12 événements jusqu'ici
+    Lot 3/3 : 20 articles
+    17 événements jusqu'ici
+    14 événements
+
+3/5 Vérification : règle des sources
+
+  Relance (3 sources) : Les Houthis occupent une île stratégique à l'entrée de la strait de Bab al-Mandeb
+  Relance Google News [en] Houthis Bab al-Mandeb 2026       51 articles
+  Relance Google News [fr] Houthis Bab al-Mandeb 2026       14 articles
+    3 -> 4 sources, statut : contradictoire
+
+  Relance (4 sources) : Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb
+  Relance Google News [en] Houthi Bab el-Mandeb Djibouti 2026    9 articles
+  Relance Google News [fr] Houthi Bab el-Mandeb Djibouti 2026    1 articles
+    4 -> 5 sources, statut : confirme
+
+  Relance (3 sources) : Nouvelles tentatives de piraterie dans le golfe d'Aden
+  Relance Google News [en] piracy Gulf of Aden 2026         21 articles
+  Relance Google News [fr] piracy Gulf of Aden 2026          0 articles

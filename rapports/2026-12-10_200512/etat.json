@@ -1,0 +1,523 @@
+{
+ "meta": {
+  "port": "Port de Djibouti",
+  "genere_le": "2026-12-10 20:05",
+  "jours": 10,
+  "min_sources": 10,
+  "nb_articles": 255,
+  "nb_medias": 161,
+  "modele": "qwen3:4b-instruct",
+  "fournisseur": "local",
+  "avertissements": []
+ },
+ "scores": {
+  "global": 9.9,
+  "niveau": "vert",
+  "categories": {
+   "securite_maritime": {
+    "libelle": "Sécurité maritime (mer Rouge, Bab el-Mandeb)",
+    "poids": 0.25,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "corridor_ethiopien": {
+    "libelle": "Corridor éthiopien",
+    "poids": 0.25,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "piraterie": {
+    "libelle": "Piraterie (golfe d'Aden, bassin somalien)",
+    "poids": 0.15,
+    "score": 11.5,
+    "niveau": "vert"
+   },
+   "operations_portuaires": {
+    "libelle": "Opérations portuaires",
+    "poids": 0.15,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "commerce_fret": {
+    "libelle": "Commerce et fret",
+    "poids": 0.1,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "geopolitique": {
+    "libelle": "Géopolitique et diplomatie",
+    "poids": 0.05,
+    "score": 5.2,
+    "niveau": "vert"
+   },
+   "environnement": {
+    "libelle": "Environnement et météo",
+    "poids": 0.05,
+    "score": 0.0,
+    "niveau": "vert"
+   }
+  }
+ },
+ "synthese": {
+  "recommandations": [
+   "Vigiler les mouvements des houthis dans le détroit de Bab el-Mandeb.",
+   "Renforcer la sécurité des navires en transit dans le golfe d'Aden.",
+   "Attendre les confirmations officielles des projets portuaires avant d’agir.",
+   "Maintenir une communication avec les autorités éthiopiennes sur les liens énergétiques.",
+   "Ne pas anticiper les opérations de transbordement ou d’expansion sans validation."
+  ],
+  "synthese": "Les événements signalés sont tous partiaux. Aucun risque n'est confirmé. La piraterie dans le golfe d'Aden est documentée, mais les menaces géopolitiques restent hypothétiques. Les projets portuaires sont annoncés, mais non validés. Le risque global est faible, mais la situation évolue. Aucune menace immédiate n'est confirmée.",
+  "vigilance": [
+   "Piraterie dans le golfe d'Aden : attaques réelles, avec confrontations.",
+   "Menace géopolitique : les houthis pourraient prendre le détroit de Bab el-Mandeb.",
+   "Projets portuaires annoncés, mais non confirmés, risque de retard."
+  ]
+ },
+ "evenements": [
+  {
+   "articles": [
+    125,
+    126
+   ],
+   "categorie": "securite_maritime",
+   "contradiction": "",
+   "date": "2026-12-07",
+   "effet": "neutre",
+   "gravite": 1,
+   "proximite": "zone",
+   "requete_verification": "ship traffic Bab el-Mandeb Strait December 2026",
+   "resume": "Le trafic maritime dans le détroit de Bab el-Mandeb atteint un niveau élevé depuis décembre 2023, selon des rapports de décembre 2026.",
+   "titre": "Trafic maritime au détroit de Bab el-Mandeb en forte hausse",
+   "reprises": [],
+   "sources": [
+    "decrypt.co",
+    "middleeasteye.net"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "relance": {
+    "requete": "ship traffic Bab el-Mandeb Strait December 2026",
+    "candidats": 12,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    71,
+    66,
+    14
+   ],
+   "categorie": "operations_portuaires",
+   "contradiction": "",
+   "date": "2026-12-08",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "port",
+   "requete_verification": "Damerjog port transshipment operations Djibouti 2026",
+   "resume": "Le port de Damerjog prévoit de commencer des opérations de transbordement entre navires à partir du mois de décembre 2026.",
+   "titre": "Damerjog va commencer des opérations de transbordement entre navires",
+   "reprises": [],
+   "sources": [
+    "capitalethiopia.com",
+    "splash247.com",
+    "adi.dj"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Damerjog port transshipment operations Djibouti 2026",
+    "candidats": 1,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    10,
+    118
+   ],
+   "categorie": "corridor_ethiopien",
+   "contradiction": "",
+   "date": "2026-12-04",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "regional",
+   "requete_verification": "Djibouti Ethiopia rail sea shipment 2026",
+   "resume": "Le premier transport de fleurs éthiopiennes par chemin de fer et mer via le port de Djibouti a été effectué, renforçant le corridor Djibouti-Éthiopie.",
+   "titre": "Premier transport de fleurs éthiopiennes par rail et mer via Djibouti",
+   "reprises": [],
+   "sources": [
+    "adi.dj",
+    "mereja.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    72,
+    84,
+    86,
+    106,
+    5
+   ],
+   "categorie": "geopolitique",
+   "contradiction": "",
+   "date": "2026-12-10",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "regional",
+   "requete_verification": "Ethiopia Djibouti power link African Development Fund 2026",
+   "resume": "L'Éthiopie et le Djibouti renforcent leurs liens énergétiques, avec l'approbation d'un financement de 44,6 millions de dollars par le Fonds africain de développement pour la mise en œuvre de la liaison énergétique.",
+   "titre": "Éthiopie et Djibouti renforcent les liens énergétiques avec un financement de 44,6 M$",
+   "reprises": [],
+   "sources": [
+    "saba.ye",
+    "ethiopiatoday.net",
+    "ethiopianbusinessreview.net",
+    "afdb.org",
+    "lemonde.fr"
+   ],
+   "nb_sources": 5,
+   "statut": "partiel",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    69,
+    3,
+    68,
+    64,
+    104
+   ],
+   "categorie": "operations_portuaires",
+   "contradiction": "",
+   "date": "2026-12-09",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "port",
+   "requete_verification": "Doraleh port expansion Djibouti 2026",
+   "resume": "Le Djibouti prévoit une expansion de 600 millions de dollars du terminal de conteneurs de Doraleh, avec une participation financière attendue d'une entreprise maritime, et une mise en service prévue en juin 2027.",
+   "titre": "Expansion de 600 millions de dollars du terminal de Doraleh à Djibouti",
+   "reprises": [
+    68,
+    64
+   ],
+   "sources": [
+    "ethiopianbusinessreview.net",
+    "allafrica.com",
+    "foodbusinessmea.com"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    11
+   ],
+   "categorie": "commerce_fret",
+   "contradiction": "",
+   "date": "2026-12-10",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "port",
+   "requete_verification": "Djibouti Anvers Bruges green hydrogen maritime 2026",
+   "resume": "Le Djibouti et le port d'Anvers-Bruges avancent vers la création d'une filière maritime d'hydrogène vert.",
+   "titre": "Djibouti et Anvers-Bruges avancent vers une filière d'hydrogène vert",
+   "reprises": [],
+   "sources": [
+    "adi.dj"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    73
+   ],
+   "categorie": "geopolitique",
+   "contradiction": "",
+   "date": "2026-12-08",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "zone",
+   "requete_verification": "Djibouti Japan geothermal Obock port 2026",
+   "resume": "Le Djibouti et le Japon annoncent la lancement de projets de géothermie et de développement du port d'Obock.",
+   "titre": "Djibouti et le Japon lancent des projets de géothermie et de port d'Obock",
+   "reprises": [],
+   "sources": [
+    "dawan.africa"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    117
+   ],
+   "categorie": "commerce_fret",
+   "contradiction": "",
+   "date": "2026-12-05",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "port",
+   "requete_verification": "EDR container storage Djibouti Ethiopia cargo costs",
+   "resume": "EDR souhaite entreposer directement des conteneurs au terminal de Djibouti pour réduire les coûts des cargaisons vers l'Éthiopie.",
+   "titre": "EDR cherche un stockage direct de conteneurs au terminal de Djibouti",
+   "reprises": [],
+   "sources": [
+    "etbusinessview.com"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    169
+   ],
+   "categorie": "geopolitique",
+   "contradiction": "",
+   "date": "2026-12-06",
+   "effet": "neutre",
+   "gravite": 1,
+   "proximite": "zone",
+   "requete_verification": "Saudi Arabia Djibouti ties Yemen war",
+   "resume": "Les États-Unis renforcent leurs relations avec Djibouti dans le contexte de la guerre en Yemen.",
+   "titre": "Les États-Unis renforcent leurs relations avec Djibouti",
+   "reprises": [],
+   "sources": [
+    "wisevoter.com"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    237
+   ],
+   "categorie": "securite_maritime",
+   "contradiction": "",
+   "date": "2026-12-03",
+   "effet": "risque",
+   "gravite": 1,
+   "proximite": "zone",
+   "requete_verification": "French Reaper drone Djibouti Red Sea patrol",
+   "resume": "Un drone Reaper français commence à patrouiller dans la Mer Rouge à partir de Djibouti.",
+   "titre": "Un drone Reaper français commence à patrouiller dans la Mer Rouge à partir de Djibouti",
+   "reprises": [],
+   "sources": [
+    "defence-blog.com"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    4
+   ],
+   "categorie": "operations_portuaires",
+   "contradiction": "",
+   "date": "2026-12-02",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "port",
+   "requete_verification": "UAE Djibouti economic cooperation foreign ministers",
+   "resume": "Les ministres des affaires étrangères de l'UAE et de Djibouti discutent d'une coopération économique renforcée à Abu Dhabi.",
+   "titre": "Les ministres des affaires étrangères de l'UAE et de Djibouti discutent d'une coopération économique",
+   "reprises": [],
+   "sources": [
+    "allafrica.com"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    116
+   ],
+   "categorie": "operations_portuaires",
+   "contradiction": "",
+   "date": "2026-12-03",
+   "effet": "neutre",
+   "gravite": 1,
+   "proximite": "port",
+   "requete_verification": "fuel storage project UCIG Energi Holding Djibouti",
+   "resume": "UCIG et Energi Holding étudient un projet de stockage de carburant de 150 000 cbm au port de Djibouti.",
+   "titre": "UCIG et Energi Holding étudient un projet de stockage de carburant au port de Djibouti",
+   "reprises": [],
+   "sources": [
+    "etbusinessview.com"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    2
+   ],
+   "categorie": "commerce_fret",
+   "contradiction": "",
+   "date": "2026-12-06",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "zone",
+   "requete_verification": "Djibouti role East African feeder shipping market",
+   "resume": "Les infrastructures avancées du port de Djibouti jouent un rôle central dans le marché du fret de la Corne de l’Afrique et de la Mer Rouge.",
+   "titre": "Djibouti joue un rôle central dans le marché du fret de la Corne de l’Afrique",
+   "reprises": [],
+   "sources": [
+    "maritime-executive.com"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    63
+   ],
+   "categorie": "commerce_fret",
+   "contradiction": "",
+   "date": "2026-12-04",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "port",
+   "requete_verification": "Djibouti ports refining Dangote deal",
+   "resume": "Les ports de Djibouti s'apprêtent à entrer dans le jeu international avec des projets de transport, de raffinage et un accord avec Dangote.",
+   "titre": "Les ports de Djibouti s'apprêtent à entrer dans le jeu international",
+   "reprises": [],
+   "sources": [
+    "theafricareport.com"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    100
+   ],
+   "categorie": "commerce_fret",
+   "contradiction": "",
+   "date": "2026-12-10",
+   "effet": "opportunite",
+   "gravite": 1,
+   "proximite": "zone",
+   "requete_verification": "Aliko Dangote Djibouti cement investment",
+   "resume": "Le milliardaire nigérián Aliko Dangote réserve 3,6 milliards de dollars pour du ciment et envisage de s'impliquer dans Djibouti.",
+   "titre": "Aliko Dangote réserve 3,6 milliards de dollars pour du ciment et envisage de s'impliquer en Djibouti",
+   "reprises": [],
+   "sources": [
+    "billionaires.africa"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    8
+   ],
+   "categorie": "securite_maritime",
+   "contradiction": "",
+   "date": "2026-12-09",
+   "effet": "risque",
+   "gravite": 1,
+   "proximite": "zone",
+   "requete_verification": "Red Sea crisis benefits Djibouti ports",
+   "resume": "La crise maritime en Mer Rouge profite aux ports de Djibouti.",
+   "titre": "La crise maritime en Mer Rouge profite aux ports de Djibouti",
+   "reprises": [],
+   "sources": [
+    "lsi-africa.com"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "articles": [
+    128,
+    127,
+    20,
+    18,
+    222,
+    220
+   ],
+   "categorie": "geopolitique",
+   "contradiction": "",
+   "date": "2026-12-07",
+   "effet": "risque",
+   "gravite": 1,
+   "proximite": "zone",
+   "requete_verification": "Houthi takeover Bab el-Mandeb 2026",
+   "resume": "Les rebelles houthis du Yémen s'empareraient du détroit de Bab el-Mandeb, un passage stratégique, en 2026, selon plusieurs sources, ce qui soulève des inquiétudes sur la sécurité maritime dans la région.",
+   "titre": "Les rebelles houthis du Yémen s'emparent du détroit de Bab el-Mandeb",
+   "reprises": [],
+   "sources": [
+    "8am.media",
+    "kpler.com",
+    "franceinfo.fr",
+    "substack.com",
+    "geopoliticalmonitor.com"
+   ],
+   "nb_sources": 5,
+   "statut": "partiel",
+   "poids": 0.052
+  },
+  {
+   "articles": [
+    178,
+    175,
+    0,
+    171,
+    139,
+    77,
+    164,
+    259,
+    262
+   ],
+   "categorie": "piraterie",
+   "contradiction": "",
+   "date": "2026-12-08",
+   "effet": "risque",
+   "gravite": 2,
+   "proximite": "zone",
+   "requete_verification": "piracy Gulf of Aden Yemen 2026",
+   "resume": "Des attaques de pirates sont enregistrées dans le golfe d'Aden et les eaux adjacentes, notamment contre des navires émaillés de l'UAE, avec des incidents de frappe ou de confrontation entre gardes armés et pirates.",
+   "titre": "Piraterie dans le golfe d'Aden : attaques et réponses",
+   "reprises": [],
+   "sources": [
+    "breakbulk.news",
+    "nationalsecuritynews.com",
+    "maritime-executive.com",
+    "wisevoter.com",
+    "shipandbunker.com",
+    "ipdefenseforum.com",
+    "combinedmaritimeforces.com",
+    "defenceweb.co.za"
+   ],
+   "nb_sources": 8,
+   "statut": "partiel",
+   "relance": {
+    "requete": "piracy Gulf of Aden Yemen 2026",
+    "candidats": 12,
+    "ajouts": [
+     259,
+     262
+    ]
+   },
+   "poids": 0.115
+  }
+ ]
+}

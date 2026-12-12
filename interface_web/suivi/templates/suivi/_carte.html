@@ -1,0 +1,44 @@
+{# Carte marine du détroit ; reperes : événements placés, lien : base de l'adresse vers le détail. Second volet : navires en direct (VesselFinder) #}
+<div class="carte-double" data-carte>
+<div class="volets" role="group" aria-label="Contenu de la carte">
+  <button type="button" class="volet" data-volet="crise" aria-pressed="true">La crise</button>
+  <button type="button" class="volet" data-volet="port" aria-pressed="false"><i class="direct" aria-hidden="true"></i><span data-compte>Les navires au port</span></button>
+  <button type="button" class="volet" data-volet="direct" aria-pressed="false">Positions en direct</button>
+  <button type="button" class="volet" data-volet="satellite" aria-pressed="false">Vue du ciel</button>
+</div>
+<div data-panneau="crise">
+<svg class="marine" viewBox="0 0 {{ carte.LARGEUR }} {{ carte.HAUTEUR }}" role="img" aria-label="Carte du détroit de Bab el-Mandeb, du port de Djibouti et du corridor éthiopien avec les événements détectés" data-scene>
+  <rect width="100%" height="100%" fill="var(--eau)"/>
+  <path d="{{ carte.TERRES }}{{ carte.DJIBOUTI }}" class="haut-fond"/>
+  <path d="{{ carte.TERRES }}" class="terre"/><path d="{{ carte.DJIBOUTI }}" class="djibouti"/>
+  <path class="rail" d="{{ carte.RAIL }}"/><path class="route" d="{{ carte.ROUTE }}"/><path class="route" d="{{ carte.ESCALE }}"/>
+  <g class="noms"><text x="306" y="112" transform="rotate(53 306 112)" class="mer">Mer Rouge</text><text x="800" y="500" class="mer">Golfe d'Aden</text>
+    <text x="180" y="650">Éthiopie</text><text x="770" y="240">Yémen</text><text x="110" y="330">Érythrée</text><text x="880" y="740">Somalie</text></g>
+  <g class="rose" transform="translate(1235 190)"><circle r="74"/><circle r="60" stroke-dasharray="2 7.400"/><path d="M0-92L11 0 0 92-11 0zM-92 0L0-11 92 0 0 11z"/><text y="-100">N</text></g>
+  <g class="bateau"><path d="M-13-6H9L17 0 9 6H-13z"><animateMotion dur="34s" repeatCount="indefinite" rotate="auto" path="{{ carte.ROUTE }}"/></path></g>
+  <g class="bateau b2"><path d="M-13-6H9L17 0 9 6H-13z"><animateMotion dur="41s" begin="-17s" repeatCount="indefinite" rotate="auto-reverse" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="{{ carte.ROUTE }}"/></path></g>
+  <g class="train"><rect x="-14" y="-5" width="28" height="10" rx="3"><animateMotion dur="26s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="{{ carte.RAIL }}"/></rect></g>
+  <g class="port"><circle cx="502" cy="501" r="10" class="onde"/><circle cx="502" cy="501" r="10"/></g>
+  {% for r in reperes %}
+  <a href="{{ lien }}#evt-{{ r.numero }}" class="repere {{ r.effet }}" data-tip="{{ r.titre }} ({{ r.effet_label|lower }}, {{ r.nb_sources|default:0 }} média{{ r.nb_sources|pluralize }})" aria-label="Événement {{ r.numero }} : {{ r.titre }}">
+    <g transform="translate({{ r.x }} {{ r.y }})"><circle r="23" class="onde" style="animation-delay:{{ forloop.counter0 }}00ms"/><circle r="23"/><text y="9">{{ r.numero }}</text></g>
+  </a>
+  {% endfor %}
+</svg>
+<p class="legende-carte"><span class="cle risque"></span>Risque <span class="cle opportunite"></span>Opportunité <span class="cle neutre"></span>Neutre <span class="cle trait"></span>Route maritime et rail (schématiques). Position des événements estimée d'après leur texte.</p>
+</div>
+<div data-panneau="port" data-adresse="{% url 'navires' %}" hidden><p class="direct-attente seul">Recherche des navires…</p></div>
+<div data-panneau="satellite" hidden>
+  <div class="satellite" data-image="{% url 'satellite' %}"><span class="ici" style="left:41%;top:67.500%">Djibouti</span><span style="left:51%;top:38%">Bab el-Mandeb</span><span style="left:26%;top:22%">Mer Rouge</span><span style="left:80%;top:53%">Golfe d'Aden</span></div>
+  <p class="note-carte">La région vue par le satellite NOAA-20 de la NASA, dernière image disponible.</p>
+</div>
+<div data-panneau="direct" hidden>
+  <div class="direct-cadre"><p class="direct-attente">Recherche des navires…</p></div>
+  <div class="volets vues" role="group" aria-label="Zone affichée">
+    <button type="button" class="volet petit" data-vue="11.606,43.125,13" aria-pressed="true">Port de Djibouti</button>
+    <button type="button" class="volet petit" data-vue="11.65,43.1,10" aria-pressed="false">Golfe de Tadjourah</button>
+    <button type="button" class="volet petit" data-vue="12.55,43.35,8" aria-pressed="false">Bab el-Mandeb</button>
+  </div>
+  <p class="note-carte">Positions AIS en direct de <a href="https://www.vesselfinder.com/ports/DJJIB001" target="_blank" rel="noopener">VesselFinder</a>. Touchez un navire pour voir son nom et sa route. Un navire qui éteint son signal n'apparaît pas.</p>
+</div>
+</div>

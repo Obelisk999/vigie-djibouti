@@ -1,0 +1,36 @@
+{
+ "debut": "2026-12-10T21:15:42+00:00",
+ "maj": "2026-12-10T21:17:41+00:00",
+ "options": {
+  "jours": 7,
+  "min_sources": 5,
+  "collecte_seule": false,
+  "sans_relance": false,
+  "sans_gdelt": true,
+  "fournisseur": "local",
+  "mode": "rapide",
+  "modele": "qwen3:4b-instruct"
+ },
+ "etapes": [
+  "Collecte des articles",
+  "Regroupement en événements (LLM)",
+  "Vérification : règle des sources",
+  "Score de risque",
+  "Synthèse et rapport"
+ ],
+ "pid": 8228,
+ "durees": {
+  "1": 21,
+  "2": 13,
+  "3": 15,
+  "4": 0,
+  "5": 70
+ },
+ "avertissements": [],
+ "etape": 5,
+ "total": 5,
+ "libelle": "Synthèse et rapport",
+ "etat": "termine",
+ "message": "Niveau ORANGE, score 44.9/100",
+ "fin": "2026-12-10T21:17:41+00:00"
+}

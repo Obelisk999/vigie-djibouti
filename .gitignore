@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.sqlite3
+interface_web/staticfiles/
+.ipynb_checkpoints/
+desktop.ini
+Thumbs.db
+~$*

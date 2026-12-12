@@ -1,0 +1,206 @@
+[
+ {
+  "articles": [
+   0,
+   19
+  ],
+  "categorie": "operations_portuaires",
+  "contradiction": "",
+  "date": "2026-12-10",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "port",
+  "requete_verification": "Djibouti Doraleh port expansion $600 million",
+  "resume": "Djibouti planifie une expansion de 600 millions de dollars du terminal de conteneurs de Doraleh, avec un partenariat attendu d'une entreprise de transport pour financer 40 % du projet.",
+  "titre": "Djibouti prévoit une expansion de 600 millions de dollars de son port de Doraleh",
+  "reprises": [],
+  "sources": [
+   "allafrica.com",
+   "mereja.com"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "relance": {
+   "requete": "Djibouti Doraleh port expansion $600 million",
+   "candidats": 1,
+   "ajouts": []
+  },
+  "poids": 0.0
+ },
+ {
+  "articles": [
+   2,
+   16
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "",
+  "date": "2026-12-10",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "regional",
+  "requete_verification": "Djibouti Ethiopia power link funding 41 million euros",
+  "resume": "Djibouti reçoit 41 millions d'euros supplémentaires pour développer sa connexion électrique avec l'Éthiopie, avec l'appui du Fonds africain de développement.",
+  "titre": "Djibouti obtient 41 millions d'euros pour la connexion électrique avec l'Éthiopie",
+  "reprises": [],
+  "sources": [
+   "latribune.fr",
+   "ethiopianbusinessreview.net"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "relance": {
+   "requete": "Djibouti Ethiopia power link funding 41 million euros",
+   "candidats": 0,
+   "ajouts": []
+  },
+  "poids": 0.0
+ },
+ {
+  "articles": [
+   3,
+   80,
+   84,
+   85,
+   87
+  ],
+  "categorie": "securite_maritime",
+  "contradiction": "",
+  "date": "2026-12-10",
+  "effet": "risque",
+  "gravite": 2,
+  "proximite": "zone",
+  "requete_verification": "Houthis take control Bab el-Mandeb strait",
+  "resume": "Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb, une zone critique pour le transit maritime en Afrique du Sud.",
+  "titre": "Les rebelles houthis s'emparent du détroit de Bab el-Mandeb",
+  "reprises": [],
+  "sources": [
+   "franceinfo.fr",
+   "energynow.com",
+   "usmuslims.com",
+   "ddnews.gov.in"
+  ],
+  "nb_sources": 4,
+  "statut": "confirme",
+  "relance": {
+   "requete": "Houthis take control Bab el-Mandeb strait",
+   "candidats": 9,
+   "ajouts": [
+    80,
+    84,
+    85,
+    87
+   ]
+  },
+  "poids": 0.28
+ },
+ {
+  "articles": [
+   73,
+   65,
+   53,
+   51,
+   39,
+   33,
+   59,
+   66,
+   30,
+   28,
+   29,
+   57,
+   63
+  ],
+  "categorie": "piraterie",
+  "contradiction": "",
+  "date": "2026-12-10",
+  "effet": "risque",
+  "gravite": 1,
+  "proximite": "zone",
+  "requete_verification": "Houthi attacks Red Sea 2026",
+  "resume": "Des attaques houthiennes sont rapportées dans la région du Golfe du Sud, notamment contre des installations économiques saoudiennes et des navires dans la mer Rouge, avec des menaces sur les routes d'exportation saoudiennes.",
+  "titre": "Attacks by Houthis in the Red Sea and Gulf of Aden",
+  "reprises": [],
+  "sources": [
+   "limapagi.id",
+   "thecommonsense.co.za",
+   "bolnews.com",
+   "bilyonaryo.com",
+   "energynow.com",
+   "aljazeera.com",
+   "shipandbunker.com",
+   "dawan.africa",
+   "zona-militar.com"
+  ],
+  "nb_sources": 9,
+  "statut": "confirme",
+  "poids": 0.14
+ },
+ {
+  "articles": [
+   18
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "",
+  "date": "2026-12-10",
+  "effet": "opportunite",
+  "gravite": 1,
+  "proximite": "regional",
+  "requete_verification": "Aliko Dangote Djibouti investment 2026",
+  "resume": "Le milliardaire nigérian Aliko Dangote annonce un investissement de 3,6 milliards de dollars dans la production de ciment, avec une attention particulière à Djibouti.",
+  "titre": "Nigerian Billionaire Aliko Dangote Eyes Djibouti Investment",
+  "reprises": [],
+  "sources": [
+   "billionaires.africa"
+  ],
+  "nb_sources": 1,
+  "statut": "non_confirme",
+  "poids": 0.0
+ },
+ {
+  "articles": [
+   11,
+   12
+  ],
+  "categorie": "commerce_fret",
+  "contradiction": "",
+  "date": "2026-12-10",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "regional",
+  "requete_verification": "Egypt port Ain Sokhna inauguration 2026",
+  "resume": "L'Égypte inaugure un port agrandi à Ain Sokhna, dans la mer Rouge, avec un terminal à conteneurs.",
+  "titre": "Egypt inaugurates expanded Ain Sokhna port",
+  "reprises": [],
+  "sources": [
+   "indexbox.io",
+   "coface.fr"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "poids": 0.0
+ },
+ {
+  "articles": [
+   62,
+   64,
+   1
+  ],
+  "categorie": "geopolitique",
+  "contradiction": "",
+  "date": "2026-12-09",
+  "effet": "neutre",
+  "gravite": 1,
+  "proximite": "regional",
+  "requete_verification": "Houthis Mocha Red Sea connectivity",
+  "resume": "Des articles abordent la situation géopolitique dans la région du golfe d'Aden et du bassin somalien, en lien avec l'ascension des Houthis et la menace sur les connexions internet dans la mer Rouge.",
+  "titre": "Menace géopolitique dans la mer Rouge",
+  "reprises": [],
+  "sources": [
+   "ynetnews.com",
+   "lrb.co.uk",
+   "adi.dj"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "poids": 0.0
+ }
+]

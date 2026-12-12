@@ -1,0 +1,349 @@
+{
+ "lieu": "Bab el-Mandeb",
+ "semaines": [
+  {
+   "debut": "2022-10-03",
+   "fin": "2022-10-09",
+   "articles": 10,
+   "medias": 9,
+   "faits": 2,
+   "confirmes": 0,
+   "score": 9.5,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 19.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 69.0,
+   "principaux": [
+    {
+     "titre": "Sept soldats tués dans l'attaque de leur caserne à Djibouti",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "securite_maritime",
+     "effet": "risque",
+     "poids": 0.095
+    },
+    {
+     "titre": "25 Crewmembers Rescued From Burning Container Ship in Red Sea",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "commerce_fret",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2022-10-10",
+   "fin": "2022-10-16",
+   "articles": 13,
+   "medias": 11,
+   "faits": 1,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 0.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 70.1,
+   "principaux": [
+    {
+     "titre": "New Strategy Earmarks Eastern Ethiopia For Green Hydrogen Investment Corridor",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "corridor_ethiopien",
+     "effet": "opportunite",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2022-10-17",
+   "fin": "2022-10-23",
+   "articles": 15,
+   "medias": 12,
+   "faits": 3,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 0.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 70.9,
+   "principaux": [
+    {
+     "titre": "Drones Catch Pirates—and Smugglers",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "piraterie",
+     "effet": "risque",
+     "poids": 0.0
+    },
+    {
+     "titre": "Somali President inaugurates Gara'ad Port in Puntland’s Mudug region",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "opportunite",
+     "poids": 0.0
+    },
+    {
+     "titre": "Djibouti, révélations sur la très secrète base militaire chinoise qui inquiète les Occidentaux",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2022-10-24",
+   "fin": "2022-10-30",
+   "articles": 11,
+   "medias": 9,
+   "faits": 2,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 0.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 73.3,
+   "principaux": [
+    {
+     "titre": "Ethio-Djibouti Relation Based on Shared Vision: Djibouti Ambassador to Ethiopia",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "16th Ethio-Djibouti Joint Ministerial Meeting Kicks Off in Addis Ababa",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2022-10-31",
+   "fin": "2022-11-06",
+   "articles": 10,
+   "medias": 8,
+   "faits": 1,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 0.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 75.4,
+   "principaux": [
+    {
+     "titre": "Comment Djibouti veut devenir un épicentre du tourisme vert",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2022-11-07",
+   "fin": "2022-11-13",
+   "articles": 11,
+   "medias": 9,
+   "faits": 3,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 0.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 74.1,
+   "principaux": [
+    {
+     "titre": "Chambre de Commerce : réunion entre opérateurs économiques djiboutiens du secteur privé et une délégation de la région éthiopienne d'Oromia",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "commerce_fret",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "Damaged Roads In Djibouti Troubles Ethiopian Cross-border Freight Trucks",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "corridor_ethiopien",
+     "effet": "neutre",
+     "poids": 0.0
+    },
+    {
+     "titre": "Ethio-Djibouti Railways To Begin Transporting Perishable Goods",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "corridor_ethiopien",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2022-11-14",
+   "fin": "2022-11-20",
+   "articles": 12,
+   "medias": 12,
+   "faits": 1,
+   "confirmes": 0,
+   "score": 1.4,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 2.8,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 68.7,
+   "principaux": [
+    {
+     "titre": "L’économie djiboutienne ralentit sous l’effet des crises mondiales et d’une grave sécheresse",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 3,
+     "categorie": "environnement",
+     "effet": "risque",
+     "poids": 0.071
+    }
+   ]
+  },
+  {
+   "debut": "2022-11-21",
+   "fin": "2022-11-27",
+   "articles": 9,
+   "medias": 7,
+   "faits": 1,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 0.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 75.0,
+   "principaux": [
+    {
+     "titre": "Cooperation between Shanxi Construction Investment and Ethiopia Railway--Seetao",
+     "nb_sources": 1,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "corridor_ethiopien",
+     "effet": "opportunite",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2022-11-28",
+   "fin": "2022-12-04",
+   "articles": 9,
+   "medias": 9,
+   "faits": 1,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 0.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 67.6,
+   "principaux": [
+    {
+     "titre": "Santé : Lancement de la campagne de vaccination anti-covid au profit des camionneurs actifs sur le corridor Djibouto-ethiopien",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "corridor_ethiopien",
+     "effet": "opportunite",
+     "poids": 0.0
+    }
+   ]
+  },
+  {
+   "debut": "2022-12-05",
+   "fin": "2022-12-11",
+   "articles": 14,
+   "medias": 11,
+   "faits": 1,
+   "confirmes": 0,
+   "score": 0.0,
+   "niveau": "vert",
+   "fourchette": {
+    "bas": 0.0,
+    "haut": 0.0,
+    "solide": true,
+    "niveau_bas": "vert",
+    "niveau_haut": "vert"
+   },
+   "navires": 72.0,
+   "principaux": [
+    {
+     "titre": "Le Président Xi Jinping s'est entretenu avec le Président djiboutien Ismaïl Omar Guelleh",
+     "nb_sources": 2,
+     "statut": "non_confirme",
+     "gravite": 1,
+     "categorie": "geopolitique",
+     "effet": "neutre",
+     "poids": 0.0
+    }
+   ]
+  }
+ ]
+}

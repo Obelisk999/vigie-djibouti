@@ -1,0 +1,48 @@
+{
+ "global": 31.9,
+ "niveau": "vert",
+ "categories": {
+  "securite_maritime": {
+   "libelle": "Sécurité maritime (mer Rouge, Bab el-Mandeb)",
+   "poids": 0.25,
+   "score": 43.2,
+   "niveau": "orange"
+  },
+  "corridor_ethiopien": {
+   "libelle": "Corridor éthiopien",
+   "poids": 0.25,
+   "score": 0.0,
+   "niveau": "vert"
+  },
+  "piraterie": {
+   "libelle": "Piraterie (golfe d'Aden, bassin somalien)",
+   "poids": 0.15,
+   "score": 13.1,
+   "niveau": "vert"
+  },
+  "operations_portuaires": {
+   "libelle": "Opérations portuaires",
+   "poids": 0.15,
+   "score": 0.0,
+   "niveau": "vert"
+  },
+  "commerce_fret": {
+   "libelle": "Commerce et fret",
+   "poids": 0.1,
+   "score": 0.0,
+   "niveau": "vert"
+  },
+  "geopolitique": {
+   "libelle": "Géopolitique et diplomatie",
+   "poids": 0.05,
+   "score": 0.0,
+   "niveau": "vert"
+  },
+  "environnement": {
+   "libelle": "Environnement et météo",
+   "poids": 0.05,
+   "score": 0.0,
+   "niveau": "vert"
+  }
+ }
+}

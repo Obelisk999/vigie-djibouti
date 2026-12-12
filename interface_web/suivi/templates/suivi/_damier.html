@@ -1,0 +1,2 @@
+<table class="damier-table"><thead><tr><th></th>{% for m in medias %}<th>{{ m }} média{{ m|pluralize }}</th>{% endfor %}</tr></thead>
+<tbody>{% for l in lignes %}<tr><th>{{ l.jours }} jour{{ l.jours|pluralize }}</th>{% for c in l.cases %}<td class="{{ c.niveau }}" data-tip="{{ c.jours }} jours, {{ c.medias }} médias : niveau {{ c.niveau }}"><span aria-hidden="true">{{ c.aff.icone }}</span> {{ c.score|floatformat:"0" }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>

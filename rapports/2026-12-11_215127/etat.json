@@ -1,0 +1,1041 @@
+{
+ "meta": {
+  "port": "Port de Djibouti",
+  "genere_le": "2026-12-11 21:51",
+  "jours": 1,
+  "min_sources": 1,
+  "nb_articles": 129,
+  "nb_medias": 88,
+  "langues": {
+   "en": 81,
+   "fr": 7,
+   "ar": 34,
+   "so": 7
+  },
+  "modele": "qwen3:4b-instruct",
+  "fournisseur": "local",
+  "mode": "rapide",
+  "avertissements": [
+   "Google News n'a rien renvoyé pour 4 recherches sur 22 : la collecte est peut-être incomplète."
+  ]
+ },
+ "scores": {
+  "global": 91.4,
+  "niveau": "rouge",
+  "categories": {
+   "securite_maritime": {
+    "libelle": "Sécurité maritime (mer Rouge, Bab el-Mandeb)",
+    "poids": 0.25,
+    "score": 80.6,
+    "niveau": "rouge"
+   },
+   "corridor_ethiopien": {
+    "libelle": "Corridor éthiopien",
+    "poids": 0.25,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "piraterie": {
+    "libelle": "Piraterie (golfe d'Aden, bassin somalien)",
+    "poids": 0.15,
+    "score": 71.7,
+    "niveau": "rouge"
+   },
+   "operations_portuaires": {
+    "libelle": "Opérations portuaires",
+    "poids": 0.15,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "commerce_fret": {
+    "libelle": "Commerce et fret",
+    "poids": 0.1,
+    "score": 56.0,
+    "niveau": "orange"
+   },
+   "geopolitique": {
+    "libelle": "Géopolitique et diplomatie",
+    "poids": 0.05,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "environnement": {
+    "libelle": "Environnement et météo",
+    "poids": 0.05,
+    "score": 0.0,
+    "niveau": "vert"
+   }
+  },
+  "fourchette": {
+   "bas": 85.2,
+   "haut": 94.6,
+   "solide": true,
+   "niveau_bas": "rouge",
+   "niveau_haut": "rouge"
+  },
+  "formule": 2
+ },
+ "synthese": {
+  "synthese": "Un pétrolier a été victime d'un tir dans le golfe d'Aden. Les Houthis menacent les tours de Djeddah. Le porte-avions britannique a été attaqué par drone en mer Rouge. Un pétrolier grec a été ciblé dans le golfe d'Aden. Les coûts d'assurance augmentent en mer Rouge. La navigation est mise en garde contre des pirates dans le golfe d'Aden. Le score de risque est de 91,4 sur 100. Sur 27 faits relevés, 27 faits sont confirmés par au moins 1 médias indépendants. Selon les mesures de PortWatch (FMI), 3,7 navires accostent par jour au port de Djibouti (au 4 décembre). Le trafic ne chute pas par rapport au mois d'avant.",
+  "vigilance": [
+   "Un pétrolier victime d'un tir provenant d'une embarcation dans le golfe d'Aden — Agence Anadolu (confirmé, 10 médias)",
+   "A Tanker Attacked in Gulf of Aden, Trump Invites Eisenkot to the White House, and More Mideast News (confirmé, 4 médias)",
+   "Les Houthis du Yémen menacent les tours de la capitale saoudite, le port de Djeddah (confirmé, 16 médias)",
+   "Le porte-avions britannique HMS Prince of Wales a subi une attaque par drone lors de son récent passage en mer Rouge (confirmé, 4 médias)"
+  ],
+  "recommandations": [
+   "Capitainerie : Transmettre aux navires attendus les avis UKMTO et JMIC du jour, et leur demander leur route prévue.",
+   "Sûreté portuaire : Vérifier le niveau ISPS en vigueur avec l'autorité désignée et préparer le passage au niveau supérieur.",
+   "Capitainerie : Rappeler aux navires en partance pour le golfe d'Aden l'enregistrement volontaire et les bonnes pratiques BMP.",
+   "Sûreté portuaire : Renforcer la surveillance du mouillage et le contrôle des embarcations qui s'en approchent.",
+   "Exploitation : Préparer deux plans d'accostage : arrivées groupées et escales annulées.",
+   "Direction commerciale : Appeler les armateurs des escales à venir : déroutements, surprimes de guerre, besoins de transbordement."
+  ]
+ },
+ "evenements": [
+  {
+   "titre": "A Tanker Attacked in Gulf of Aden, Trump Invites Eisenkot to the White House, and More Mideast News",
+   "resume": "Fait rapporté par 3 articles le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 4,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-11",
+   "articles": [
+    65,
+    61,
+    70,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128
+   ],
+   "reprises": [
+    124,
+    119,
+    122,
+    125,
+    117,
+    127,
+    128,
+    118,
+    120,
+    123,
+    70
+   ],
+   "contradiction": "",
+   "requete_verification": "Tanker Attacked Gulf Aden",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "wsav.com",
+    "usnews.com",
+    "siasat.com",
+    "ukrmedia.news"
+   ],
+   "nb_sources": 4,
+   "statut": "confirme",
+   "relance": {
+    "requete": "Tanker Attacked Gulf Aden",
+    "candidats": 12,
+    "ajouts": [
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128
+    ]
+   },
+   "poids": 0.42
+  },
+  {
+   "titre": "Un pétrolier victime d'un tir provenant d'une embarcation dans le golfe d'Aden — Agence Anadolu",
+   "resume": "Fait rapporté par 12 articles le 11/12.",
+   "categorie": "commerce_fret",
+   "gravite": 4,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-11",
+   "articles": [
+    41,
+    66,
+    47,
+    62,
+    63,
+    50,
+    54,
+    59,
+    75,
+    86,
+    110,
+    108
+   ],
+   "reprises": [
+    59,
+    63
+   ],
+   "contradiction": "",
+   "requete_verification": "Tanker small Gulf Aden",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "هيئة خليج ناقلة"
+   },
+   "langues": [
+    "ar",
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "fox2now.com",
+    "royanews.tv",
+    "akhbarhayat.com",
+    "usmuslims.com",
+    "operativmm.az",
+    "ua.news",
+    "arabictrader.com",
+    "news.az",
+    "arabnews.pk",
+    "ahram.org.eg"
+   ],
+   "nb_sources": 10,
+   "statut": "confirme",
+   "poids": 0.56,
+   "titre_original": "Tanker fired on from small boat in Gulf of Aden — Anadolu Agency"
+  },
+  {
+   "titre": "Les Houthis du Yémen menacent les tours de la capitale saoudite, le port de Djeddah",
+   "resume": "Fait rapporté par 10 articles le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 4,
+   "proximite": "regional",
+   "effet": "risque",
+   "date": "2026-12-11",
+   "articles": [
+    22,
+    53,
+    82,
+    40,
+    49,
+    77,
+    46,
+    80,
+    69,
+    72
+   ],
+   "reprises": [
+    49,
+    40
+   ],
+   "contradiction": "",
+   "requete_verification": "Houthis threaten Saudi Jeddah",
+   "requete_fr": "Houthis appellent évacuer Jeddah",
+   "requetes_autres": {},
+   "langues": [
+    "en",
+    "fr"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "egyptian-gazette.com",
+    "internazionale.it",
+    "haberler.com",
+    "firstpost.com",
+    "france24.com",
+    "shafaq.com",
+    "telanganatoday.com",
+    "dailynewsegypt.com",
+    "reuters.com",
+    "jpost.com",
+    "thearabweekly.com",
+    "marineinsight.com",
+    "moderndiplomacy.eu",
+    "arise.tv",
+    "aninews.in",
+    "nacionale.com"
+   ],
+   "nb_sources": 16,
+   "statut": "confirme",
+   "en_memoire": "2026-12-11_082741-4",
+   "sources_memoire": [
+    "reuters.com",
+    "jpost.com",
+    "thearabweekly.com",
+    "marineinsight.com",
+    "moderndiplomacy.eu",
+    "arise.tv",
+    "aninews.in",
+    "nacionale.com"
+   ],
+   "vu_memoire": "2026-11-25",
+   "depuis": "2026-11-24",
+   "poids": 0.32,
+   "titre_original": "Yemen's Houthis threaten Saudi capital's towers, Jeddah port"
+  },
+  {
+   "titre": "هيئة بريطانية: تراجع عبور مضيق هرمز 80% و197 حادثاً بحرياً بالخليج منذ مطلع العام",
+   "resume": "Fait rapporté par 3 articles le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    52,
+    94,
+    95
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Strait Hormuz Shipping Traffic",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "هيئة بريطانية تراجع"
+   },
+   "langues": [
+    "ar",
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "emirates24.net",
+    "kuwaitpost.net",
+    "arabtimesonline.com"
+   ],
+   "nb_sources": 3,
+   "statut": "confirme",
+   "relance": {
+    "requete": "Strait Hormuz Shipping Traffic",
+    "candidats": 12,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "تداول 14 ألف طن و754 شاحنة بضائع متنوعة بموانئ البحر الأحمر",
+   "resume": "Fait rapporté par 4 articles le 11/12.",
+   "categorie": "commerce_fret",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    102,
+    106,
+    103,
+    111
+   ],
+   "reprises": [
+    106
+   ],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "تداول بضائع بموانئ"
+   },
+   "langues": [
+    "ar"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "akhbarelyom.com",
+    "darelhilal.com",
+    "ahram.org.eg"
+   ],
+   "nb_sources": 3,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Comment un blocus houthi dans la mer Rouge renforce la présence iranienne sur les approvisionnements mondiaux",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 4,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-11",
+   "articles": [
+    35
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Houthi Blockade Tightens Iran",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "energynow.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "relance": {
+    "requete": "Houthi Blockade Tightens Iran",
+    "candidats": 3,
+    "ajouts": []
+   },
+   "poids": 0.0,
+   "titre_original": "How a Houthi Blockade in the Red Sea Tightens Iran’s Grip on Global Energy Supplies"
+  },
+  {
+   "titre": "Les coûts d'assurance de la guerre en mer Rouge augmentent après le blocus houthi, selon des sources",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 4,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-11",
+   "articles": [
+    67
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Insurance Costs Rise Houthi",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "energynow.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "relance": {
+    "requete": "Insurance Costs Rise Houthi",
+    "candidats": 1,
+    "ajouts": []
+   },
+   "poids": 0.0,
+   "titre_original": "Red Sea War Insurance Costs Rise After Houthi Blockade, Sources Say"
+  },
+  {
+   "titre": "Un pétrolier grec ciblé dans la troisième tentative de piraterie dans le golfe d'Aden en deux semaines",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "piraterie",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-11",
+   "articles": [
+    57
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Greek tanker targeted Aden",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "tradewindsnews.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "relance": {
+    "requete": "Greek tanker targeted Aden",
+    "candidats": 0,
+    "ajouts": []
+   },
+   "poids": 0.0,
+   "titre_original": "Greek tanker targeted in third piracy attempt in Gulf of Aden in two weeks"
+  },
+  {
+   "titre": "La navigation est mise en garde face à un groupe de pirates dans le golfe d'Aden",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "piraterie",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-11",
+   "articles": [
+    58
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Shipping warned pirate Aden",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "lloydslist.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "relance": {
+    "requete": "Shipping warned pirate Aden",
+    "candidats": 1,
+    "ajouts": []
+   },
+   "poids": 0.0,
+   "titre_original": "Shipping warned of pirate group in Gulf of Aden"
+  },
+  {
+   "titre": "Le porte-avions britannique HMS Prince of Wales a subi une attaque par drone lors de son récent passage en mer Rouge",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-11",
+   "articles": [
+    26
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "porte avions britannique Prince",
+   "requetes_autres": {},
+   "langues": [
+    "fr"
+   ],
+   "vu_le": "2026-12-07",
+   "sources": [
+    "armees.com",
+    "navylookout.com",
+    "maritime-executive.com",
+    "opex360.com"
+   ],
+   "nb_sources": 4,
+   "statut": "confirme",
+   "relance": {
+    "requete": "",
+    "candidats": 0,
+    "ajouts": []
+   },
+   "en_memoire": "2026-12-11_082741-8",
+   "sources_memoire": [
+    "navylookout.com",
+    "maritime-executive.com",
+    "opex360.com",
+    "armees.com"
+   ],
+   "vu_memoire": "2026-12-07",
+   "depuis": "2026-12-07",
+   "poids": 0.212
+  },
+  {
+   "titre": "Why Iranian, Houthi Threats to Red Sea Shipping Matter More For Oil Now",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-11",
+   "articles": [
+    33
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Iranian Houthi Threats Shipping",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "energynow.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "relance": {
+    "requete": "Iranian Houthi Threats Shipping",
+    "candidats": 12,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "49 حادثَ قرصنة هذا العام بعد إحباط هجوم ثانٍ خلال 72 ساعة قبالة اليمن",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "piraterie",
+   "gravite": 3,
+   "proximite": "regional",
+   "effet": "risque",
+   "date": "2026-12-11",
+   "articles": [
+    113
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "حادث قرصنة العام"
+   },
+   "langues": [
+    "ar"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "alquds.co.uk"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "relance": {
+    "requete": "",
+    "candidats": 4,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "More Ships Change Course in the Red Sea After Houthi Threats, Shipping Data Shows",
+   "resume": "Fait rapporté par 1 article le 10/12.",
+   "categorie": "securite_maritime",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-10",
+   "articles": [
+    74
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "More Change Course Houthi",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-10",
+   "sources": [
+    "energynow.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "relance": {
+    "requete": "More Change Course Houthi",
+    "candidats": 5,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Russian Cargo Fleet Exits the Mediterranean Through the Suez Canal",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "commerce_fret",
+   "gravite": 1,
+   "proximite": "regional",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    0
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Russian Cargo Fleet Suez",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "maritime-executive.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "trafic": {
+    "cle": "suez",
+    "nom": "Canal de Suez",
+    "verdict": "attente",
+    "texte": "48 navires passent par jour au canal de Suez, contre 42 il y a un an. Le comptage s'arrête au 6 décembre, avant ce fait."
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Western Powers Were Unable to Secure Shipping in the Red Sea. Hormuz Will Be Harder",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "commerce_fret",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    30
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Western Powers Unable Secure",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "energynow.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Qatar resumes occasional Red Sea LNG transits as cargoes head to Europe",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "commerce_fret",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    37
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Qatar resumes occasional transits",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "rivieramm.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Aramco Explores Oil Exports Via Red Sea to Avoid Hormuz",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "commerce_fret",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    76
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Aramco Explores Exports Avoid",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "energynow.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Houthis tell Saudi Arabia to clear Jeddah port, and the Red Sea's last open door is on the line",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    83
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Houthis tell Saudi Jeddah",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "ilpoliticoweb.it"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "ولي العهد السعودي يتغيّب عن قمة مجموعة العشرين، والحوثيون يدعون إلى إخلاء ميناء جدة ومباني في الرياض",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "regional",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    5
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "العهد السعودي يتغي"
+   },
+   "langues": [
+    "ar"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "bbc.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Qatar, Egypt and Türkiye Step Up Efforts to Revive Somalia’s Political Dialogue",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "geopolitique",
+   "gravite": 1,
+   "proximite": "regional",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    17
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Qatar Egypt Türkiye Step",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "horseedmedia.net"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Which Gulf Arab Rival Wins from Abiy Ahmed’s Erdoğan-Style Presidency?",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "geopolitique",
+   "gravite": 1,
+   "proximite": "regional",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    27
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Which Gulf Arab Rival",
+   "requete_fr": "",
+   "requetes_autres": {},
+   "langues": [
+    "en"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "meforum.org"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "رفض مصري لمقترح حوثي بشأن باب المندب.. القاهرة ترفض منح المليشيا اعترافاً ضمنياً",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    85
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "مصري لمقترح حوثي"
+   },
+   "langues": [
+    "ar"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "alsahil.net"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "آخر أخبار مضيق هرمز.. إيران تتخذ قرارا بشأن السفن المرتبطة بإسرائيل",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    87
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "أخبار مضيق هرمز"
+   },
+   "langues": [
+    "ar"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "elwatannews.com"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "واشنطن تحث شركات الشحن على زيادة نقل النفط عبر مضيق هرمز",
+   "resume": "Fait rapporté par 1 article le 11/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-11",
+   "articles": [
+    100
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "واشنطن شركات الشحن"
+   },
+   "langues": [
+    "ar"
+   ],
+   "vu_le": "2026-12-11",
+   "sources": [
+    "dostor.org"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "الملاحة في باب المندب تتراجع إلى مستويات قياسية مع تصعيد الحوثيين",
+   "resume": "Fait rapporté par 1 article le 10/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-10",
+   "articles": [
+    90
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "الملاحة المندب تتراجع"
+   },
+   "langues": [
+    "ar"
+   ],
+   "vu_le": "2026-12-10",
+   "sources": [
+    "alsahil.net"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "مجلس الأمن الدولي يدين تصعيد الحوثيين في الساحل الغربي وباب المندب",
+   "resume": "Fait rapporté par 1 article le 10/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-10",
+   "articles": [
+    97
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "مجلس الأمن الدولي"
+   },
+   "langues": [
+    "ar"
+   ],
+   "vu_le": "2026-12-10",
+   "sources": [
+    "alsahil.net"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "الحوثي ليس سوى قفاز مستعار: يد إيران غير الخفية بين هرمز وباب المندب",
+   "resume": "Fait rapporté par 1 article le 10/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-10",
+   "articles": [
+    98
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "",
+   "requetes_autres": {
+    "ar": "الحوثي قفاز مستعار"
+   },
+   "langues": [
+    "ar"
+   ],
+   "vu_le": "2026-12-10",
+   "sources": [
+    "alsahil.net"
+   ],
+   "nb_sources": 1,
+   "statut": "confirme",
+   "poids": 0.0
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+{# Un bateau par navire qui passait chaque jour avant la crise ; en jaune, ceux qui passent encore #}
+<div class="flotte" data-vu role="img" aria-label="{{ trafic.bab.recent_txt }} navires par jour à Bab el-Mandeb, contre {{ trafic.bab.avant_txt }} avant la crise">{% for la in trafic.flotte %}<i{% if la %} class="la"{% endif %} style="--i:{{ forloop.counter0 }}"></i>{% endfor %}</div>

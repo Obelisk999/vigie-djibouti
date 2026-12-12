@@ -1,0 +1,585 @@
+{
+ "meta": {
+  "port": "Port de Djibouti",
+  "genere_le": "2026-12-11 08:27",
+  "jours": 30,
+  "min_sources": 10,
+  "nb_articles": 454,
+  "nb_medias": 244,
+  "modele": "qwen3:4b-instruct",
+  "fournisseur": "local",
+  "mode": "rapide",
+  "avertissements": []
+ },
+ "scores": {
+  "global": 9.1,
+  "niveau": "vert",
+  "categories": {
+   "securite_maritime": {
+    "libelle": "Sécurité maritime (mer Rouge, Bab el-Mandeb)",
+    "poids": 0.25,
+    "score": 5.3,
+    "niveau": "vert"
+   },
+   "corridor_ethiopien": {
+    "libelle": "Corridor éthiopien",
+    "poids": 0.25,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "piraterie": {
+    "libelle": "Piraterie (golfe d'Aden, bassin somalien)",
+    "poids": 0.15,
+    "score": 15.5,
+    "niveau": "vert"
+   },
+   "operations_portuaires": {
+    "libelle": "Opérations portuaires",
+    "poids": 0.15,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "commerce_fret": {
+    "libelle": "Commerce et fret",
+    "poids": 0.1,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "geopolitique": {
+    "libelle": "Géopolitique et diplomatie",
+    "poids": 0.05,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "environnement": {
+    "libelle": "Environnement et météo",
+    "poids": 0.05,
+    "score": 0.0,
+    "niveau": "vert"
+   }
+  }
+ },
+ "synthese": {
+  "synthese": "Des pirates somaliens détournent un navire de l'UAE à partir du Yémen. Les Houthis reprennent le contrôle du détroit de Bab el-Mandeb. Deux marins indiens sont sauvés après un accident près de Bab el-Mandeb ; un marin disparu. Le score de risque est de 9,1 sur 100. Sur 14 faits relevés, 2 faits sont confirmés par au moins 10 médias indépendants. Selon les mesures de PortWatch (FMI), 30 navires passent par jour à Bab el-Mandeb (au 6 décembre) et 3,7 navires accostent par jour au port de Djibouti (au 4 décembre). Le trafic ne chute pas par rapport au mois d'avant.",
+  "vigilance": [
+   "Des pirates somaliens détournent un navire de l'UAE à partir du Yémen (confirmé, 13 médias)",
+   "Les Houthis reprennent le contrôle du détroit de Bab el-Mandeb (confirmé, 21 médias)"
+  ],
+  "recommandations": [
+   "Capitainerie : Transmettre aux navires attendus les avis UKMTO et JMIC du jour, et leur demander leur route prévue.",
+   "Sûreté portuaire : Vérifier le niveau ISPS en vigueur avec l'autorité désignée et préparer le passage au niveau supérieur.",
+   "Capitainerie : Rappeler aux navires en partance pour le golfe d'Aden l'enregistrement volontaire et les bonnes pratiques BMP.",
+   "Sûreté portuaire : Renforcer la surveillance du mouillage et le contrôle des embarcations qui s'en approchent.",
+   "Exploitation : Préparer deux plans d'accostage : arrivées groupées et escales annulées.",
+   "Direction commerciale : Appeler les armateurs des escales à venir : déroutements, surprimes de guerre, besoins de transbordement."
+  ]
+ },
+ "evenements": [
+  {
+   "titre": "Les Houthis reprennent le contrôle du détroit de Bab el-Mandeb",
+   "resume": "Fait rapporté par 22 articles du 15/11 au 16/11.",
+   "categorie": "securite_maritime",
+   "gravite": 5,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-11-15",
+   "articles": [
+    52,
+    55,
+    101,
+    69,
+    62,
+    103,
+    414,
+    266,
+    403,
+    273,
+    290,
+    308,
+    295,
+    313,
+    299,
+    282,
+    314,
+    311,
+    263,
+    57,
+    271,
+    303
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Yemeni Forces Houthis Mandeb",
+   "requete_fr": "houthistes contrôle détroit Mandeb",
+   "sources": [
+    "lexpress.fr",
+    "enderi.fr",
+    "koha.net",
+    "lapresse.it",
+    "jeune-independant.net",
+    "lanouvelletribune.info",
+    "arise.tv",
+    "nbcnews.com",
+    "jpost.com",
+    "themedialine.org",
+    "indiatimes.com",
+    "firstpost.com",
+    "nhk.or.jp",
+    "ilpoliticoweb.it",
+    "addisstandard.com",
+    "ukrmedia.news",
+    "odishabytes.com",
+    "timesnownews.com",
+    "maritime-executive.com",
+    "lorientlejour.com",
+    "ceo.com.pl"
+   ],
+   "nb_sources": 21,
+   "statut": "confirme",
+   "trafic": {
+    "cle": "bab",
+    "nom": "Détroit de Bab el-Mandeb",
+    "verdict": "stable",
+    "texte": "30 navires passent par jour à Bab el-Mandeb, contre 26 le mois d'avant : pas de changement net."
+   },
+   "poids": 0.053
+  },
+  {
+   "titre": "Des pirates somaliens détournent un navire de l'UAE à partir du Yémen",
+   "resume": "Fait rapporté par 13 articles du 28/11 au 01/12.",
+   "categorie": "piraterie",
+   "gravite": 4,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-11-28",
+   "articles": [
+    345,
+    116,
+    327,
+    372,
+    333,
+    369,
+    330,
+    319,
+    365,
+    337,
+    341,
+    343,
+    331
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Somali Pirates hijack Yemen",
+   "requete_fr": "Golfe Aden petit porte",
+   "sources": [
+    "dailyasianage.com",
+    "meretmarine.com",
+    "nationalsecuritynews.com",
+    "malawi24.com",
+    "somaliguardian.com",
+    "mountkenyatimes.co.ke",
+    "garoweonline.com",
+    "thedefensepost.com",
+    "timesnownews.com",
+    "splash247.com",
+    "tradewindsnews.com",
+    "bairdmaritime.com",
+    "dailynewsegypt.com"
+   ],
+   "nb_sources": 13,
+   "statut": "confirme",
+   "poids": 0.155,
+   "titre_original": "Somali pirates hijack UAE ship from Yemen"
+  },
+  {
+   "titre": "Le Fonds de développement africain approuve 44,6 millions de dollars pour achever le tronçon djiboutien de la liaison électrique éthiopienne",
+   "resume": "Fait rapporté par 3 articles du 09/12 au 11/12.",
+   "categorie": "corridor_ethiopien",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "opportunite",
+   "date": "2026-12-09",
+   "articles": [
+    185,
+    190,
+    195,
+    445
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "African Million Djibouti Ethiopia",
+   "requete_fr": "",
+   "sources": [
+    "hornobserver.com",
+    "ethiopianbusinessreview.net",
+    "ethiopiatoday.net",
+    "afdb.org"
+   ],
+   "nb_sources": 4,
+   "statut": "partiel",
+   "relance": {
+    "requete": "African Million Djibouti Ethiopia",
+    "candidats": 12,
+    "ajouts": [
+     445
+    ]
+   },
+   "poids": 0.0,
+   "titre_original": "African Development Fund approves $44.6 million to complete Djibouti leg of Ethiopia power link"
+  },
+  {
+   "titre": "EU Commits €20 Million to Green and Digital Trade Across Ethiopia, Djibouti, and Somalia",
+   "resume": "Fait rapporté par 3 articles du 24/11 au 25/11.",
+   "categorie": "corridor_ethiopien",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-11-24",
+   "articles": [
+    239,
+    236,
+    231
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Trade Ethiopia Djibouti Somalia",
+   "requete_fr": "",
+   "sources": [
+    "birrmetrics.com",
+    "capitalethiopia.com",
+    "theafrotimes.com"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Trade Ethiopia Djibouti Somalia",
+    "candidats": 12,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Deux marins indiens sauvés après que le navire de marchandises s'écrase près de Bab el-Mandeb ; un disparu",
+   "resume": "Fait rapporté par 6 articles du 18/11 au 19/11.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-11-18",
+   "articles": [
+    305,
+    302,
+    312,
+    298,
+    310,
+    269,
+    468,
+    469,
+    470
+   ],
+   "reprises": [
+    298,
+    310
+   ],
+   "contradiction": "",
+   "requete_verification": "rescued sailors cargo Mandeb",
+   "requete_fr": "",
+   "sources": [
+    "aninews.in",
+    "eastleighvoice.co.ke",
+    "economictimes.com",
+    "indiatimes.com",
+    "millenniumpost.in",
+    "deccanherald.com",
+    "thesamaja.com"
+   ],
+   "nb_sources": 7,
+   "statut": "partiel",
+   "relance": {
+    "requete": "rescued sailors cargo Mandeb",
+    "candidats": 3,
+    "ajouts": [
+     468,
+     469,
+     470
+    ]
+   },
+   "trafic": {
+    "cle": "bab",
+    "nom": "Détroit de Bab el-Mandeb",
+    "verdict": "stable",
+    "texte": "30 navires passent par jour à Bab el-Mandeb, contre 26 le mois d'avant : pas de changement net."
+   },
+   "poids": 0.0,
+   "titre_original": "Two Indian sailors rescued after cargo vessel sinks near Bab el-Mandeb; one missing"
+  },
+  {
+   "titre": "Djibouti plans $600 million Doraleh port expansion as Ethiopia accounts for 97% of its international trade",
+   "resume": "Fait rapporté par 4 articles du 09/12 au 10/12.",
+   "categorie": "operations_portuaires",
+   "gravite": 1,
+   "proximite": "port",
+   "effet": "opportunite",
+   "date": "2026-12-09",
+   "articles": [
+    4,
+    160,
+    163,
+    158,
+    471,
+    472,
+    476,
+    477
+   ],
+   "reprises": [
+    160,
+    158
+   ],
+   "contradiction": "",
+   "requete_verification": "Djibouti Plans Million Doraleh",
+   "requete_fr": "",
+   "sources": [
+    "allafrica.com",
+    "businessinsider.com",
+    "addisstandard.com",
+    "mereja.com",
+    "foodbusinessmea.com"
+   ],
+   "nb_sources": 5,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Djibouti Plans Million Doraleh",
+    "candidats": 8,
+    "ajouts": [
+     471,
+     472,
+     476,
+     477
+    ]
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Djibouti’s SGTD brings container terminal services closer to Ethiopian customers",
+   "resume": "Fait rapporté par 2 articles le 14/11.",
+   "categorie": "operations_portuaires",
+   "gravite": 1,
+   "proximite": "port",
+   "effet": "neutre",
+   "date": "2026-11-14",
+   "articles": [
+    212,
+    221
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Djibouti SGTD Doraleh container",
+   "requete_fr": "",
+   "sources": [
+    "etbusinessview.com",
+    "capitalethiopia.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "relance": {
+    "requete": "Djibouti SGTD Doraleh container",
+    "candidats": 1,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Djibouti prévoit une extension de 600 millions de dollars du terminal Doraleh en juin 2027",
+   "resume": "Fait rapporté par 2 articles du 05/12 au 09/12.",
+   "categorie": "operations_portuaires",
+   "gravite": 1,
+   "proximite": "port",
+   "effet": "opportunite",
+   "date": "2026-12-05",
+   "articles": [
+    226,
+    227,
+    481
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Doraleh expansion plans Djibouti",
+   "requete_fr": "",
+   "sources": [
+    "mereja.com",
+    "foodbusinessmea.com",
+    "addisstandard.com"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Doraleh expansion plans Djibouti",
+    "candidats": 9,
+    "ajouts": [
+     481
+    ]
+   },
+   "poids": 0.0,
+   "titre_original": "Djibouti plans US$600M Doraleh container terminal expansion in June 2027"
+  },
+  {
+   "titre": "Le terminal pétrolier de Damerjog prêt à transborder ses premières cargaisons",
+   "resume": "Fait rapporté par 2 articles le 08/12.",
+   "categorie": "operations_portuaires",
+   "gravite": 1,
+   "proximite": "port",
+   "effet": "opportunite",
+   "date": "2026-12-08",
+   "articles": [
+    31,
+    164,
+    489
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Damerjog begin transshipment operations",
+   "requete_fr": "terminal pétrolier Damerjog prêt",
+   "sources": [
+    "adi.dj",
+    "capitalethiopia.com",
+    "splash247.com"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Damerjog begin transshipment operations",
+    "candidats": 2,
+    "ajouts": [
+     489
+    ]
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Djibouti and Japan Agree to Launch Geothermal Energy and Obock Port Projects",
+   "resume": "Fait rapporté par 2 articles du 07/12 au 08/12.",
+   "categorie": "operations_portuaires",
+   "gravite": 1,
+   "proximite": "port",
+   "effet": "opportunite",
+   "date": "2026-12-07",
+   "articles": [
+    169,
+    228
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Djibouti Eyes Japan Agree",
+   "requete_fr": "",
+   "sources": [
+    "dawan.africa",
+    "etbusinessview.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "relance": {
+    "requete": "Djibouti Eyes Japan Agree",
+    "candidats": 0,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Corridor Djibouti-Ethiopie : le port et le rail vont connecter leurs systèmes",
+   "resume": "Fait rapporté par 2 articles du 02/12 au 04/12.",
+   "categorie": "corridor_ethiopien",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "opportunite",
+   "date": "2026-12-02",
+   "articles": [
+    25,
+    44
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "",
+   "requete_fr": "Corridor Djibouti Ethiopie Somalie",
+   "sources": [
+    "adi.dj",
+    "agenceecofin.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Ethiopia, Djibouti Discuss Port Efficiency, Trade Corridor Improvements Ahead of Next Rainy Season",
+   "resume": "Fait rapporté par 2 articles du 24/11 au 25/11.",
+   "categorie": "corridor_ethiopien",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-11-24",
+   "articles": [
+    7,
+    222
+   ],
+   "reprises": [
+    222
+   ],
+   "contradiction": "",
+   "requete_verification": "Ethiopia Djibouti Discuss Efficiency",
+   "requete_fr": "",
+   "sources": [
+    "allafrica.com"
+   ],
+   "nb_sources": 1,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Corridor Djibouti-Ethiopie : paiement mobile et numéro vert pour les usagers",
+   "resume": "Fait rapporté par 2 articles du 13/11 au 14/11.",
+   "categorie": "corridor_ethiopien",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-11-13",
+   "articles": [
+    43,
+    252
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Djibouti Awards Road Rehabilitation",
+   "requete_fr": "Corridor Djibouti Ethiopie paiement",
+   "sources": [
+    "adi.dj",
+    "etbusinessview.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Djibouti–UAE talks in Abu Dhabi test Hassan Sheikh's shifting alliances",
+   "resume": "Fait rapporté par 2 articles le 02/12.",
+   "categorie": "geopolitique",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-02",
+   "articles": [
+    193,
+    5
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Djibouti talks Foreign Ministers",
+   "requete_fr": "",
+   "sources": [
+    "garoweonline.com",
+    "allafrica.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "poids": 0.0
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+/* La scène : le port vu du large. Seules des propriétés transform sont animées, pour rester fluide sur un petit PC. */
+
+.scene { position: relative; overflow: hidden; isolation: isolate; color: var(--s-encre); background: var(--ciel-1); transition: color .8s;
+  --v1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C50 0 150 0 200 30S350 60 400 30V60H0z'/%3E%3C/svg%3E"); }
+.scene--plein { height: max(640px, 100svh); }
+.scene--quai { height: clamp(610px, 84svh, 720px); }
+.scene > * { position: absolute; }
+.ciel { inset: 0; background: linear-gradient(var(--ciel-1) 0%, var(--ciel-2) 46%, var(--ciel-3) 72%); }
+.scene .astre { left: 62%; bottom: 33%; width: min(34vw, 46vh); aspect-ratio: 1; border-radius: 50%; background: var(--astre); box-shadow: 0 0 0 3.2vw color-mix(in srgb, var(--astre) 30%, transparent), 0 0 0 7vw color-mix(in srgb, var(--astre) 16%, transparent); animation: lever 1.8s var(--sortie) both; }
+[data-mer=orange] .astre { bottom: 24%; } [data-mer=rouge] .astre { bottom: 14%; }
+@keyframes lever { from { transform: translateY(70%); } }
+.nuage { top: var(--y, 14%); left: -24vw; width: var(--l, 20vw); height: calc(var(--l, 20vw) * .22); border-radius: 99px; background: #fff; opacity: .8; animation: traverse var(--t, 70s) linear infinite; animation-delay: var(--d, 0s); }
+.nuage::before { content: ""; position: absolute; left: 18%; bottom: 34%; width: 44%; aspect-ratio: 1.5; border-radius: 99px 99px 0 0; background: inherit; }
+[data-mer=orange] .nuage { background: #ffb08a; opacity: .45; } [data-mer=rouge] .nuage { background: #2a0d15; opacity: .85; }
+@keyframes traverse { to { transform: translateX(150vw); } }
+.montagnes { left: 0; bottom: 23%; width: 100%; height: 34%; }
+.montagnes path:first-child { fill: var(--mont-1); } .montagnes path:last-child { fill: var(--mont-2); }
+
+/* Vagues : un aplat masqué par une tuile de houle, qui glisse d'une tuile à chaque cycle */
+.vague { left: 0; right: 0; bottom: 0; height: var(--niveau); animation: houle calc(var(--cadence) * .62) ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.vague::before { content: ""; position: absolute; inset: 0 auto -60px 0; width: calc(100% + 400px); background: var(--c);
+  -webkit-mask: var(--v1) 0 0/400px var(--houle) repeat-x, linear-gradient(#000 0 0) 0 calc(var(--houle) - 1px)/100% 100% no-repeat; mask: var(--v1) 0 0/400px var(--houle) repeat-x, linear-gradient(#000 0 0) 0 calc(var(--houle) - 1px)/100% 100% no-repeat;
+  animation: derive var(--cadence) linear infinite; will-change: transform; }
+.vague.inverse::before { animation-direction: reverse; }
+.v1 { --c: var(--mer-1); --niveau: 37%; } .v2 { --c: var(--mer-2); --niveau: 30%; --d: -2s; } .v3 { --c: var(--mer-3); --niveau: 20%; --d: -4s; } .v4 { --c: var(--mer-4); --niveau: 11%; --d: -1s; }
+.v2::before { animation-duration: calc(var(--cadence) * .85); } .v3::before { animation-duration: calc(var(--cadence) * .7); } .v4::before { animation-duration: calc(var(--cadence) * .55); }
+@keyframes derive { to { transform: translateX(-400px); } }
+@keyframes houle { to { transform: translateY(calc(var(--houle) * .28)); } }
+
+/* DJIBOUTI : les lettres sortent de l'eau, la dernière est posée par la grue */
+.mot { margin: 0; left: 0; right: 0; bottom: 21%; display: flex; justify-content: center; font: 900 min(25.5vw, 60svh)/.74 var(--titre); gap: .022em; letter-spacing: -.012em; color: #fff; pointer-events: none; }
+.scene:has(.maree) .mot { right: calc(var(--marge) + 96px); font-size: min(22.6vw, 60svh); }
+[data-mer=brume] .mot, [data-mer=vert] .mot { color: #fff; } [data-mer=rouge] .mot { color: #ffe3d9; }
+.mot span { position: relative; display: block; animation: emerge 1.25s var(--sortie) both, bouchon 5.5s ease-in-out infinite; animation-delay: calc(.15s + var(--i) * 85ms), calc(1.4s + var(--i) * -.62s); }
+.mot span:last-child { animation: depose 2.1s cubic-bezier(.3, .6, .3, 1) .5s both, flotte 5.5s ease-in-out 2.8s infinite; transform-origin: 50% -60vh; }
+.mot span:last-child::before { content: ""; position: absolute; left: calc(50% - 2px); bottom: 88%; width: 4px; height: 100vh; background: var(--basalte); transform-origin: top; animation: cable 1.1s ease-in 2.5s both; }
+@keyframes emerge { from { transform: translateY(105%) rotate(6deg); } }
+@keyframes depose { from { transform: translateY(-110vh) rotate(9deg); } 55% { transform: translateY(-9%) rotate(-3deg); } 78% { transform: translateY(-5%) rotate(1.5deg); } }
+@keyframes cable { to { transform: translateY(-110vh); } }
+@keyframes flotte { 50% { transform: translateY(2.4%); } }
+@keyframes bouchon { 50% { transform: translateY(2.4%) rotate(var(--roulis)); } }
+
+/* Porte-conteneurs, requin-baleine, phare, portique */
+.navire { left: -46vw; bottom: 19%; width: clamp(260px, 34vw, 520px); animation: croise 64s linear infinite; animation-delay: -14s; }
+.navire img { display: block; width: 100%; transform-origin: 50% 90%; animation: roule calc(var(--cadence) * .5) ease-in-out infinite alternate; }
+@keyframes croise { to { transform: translateX(190vw); } }
+@keyframes roule { from { transform: rotate(calc(var(--roulis) * -1)); } to { transform: translateY(6px) rotate(var(--roulis)); } }
+.requin { left: 100%; bottom: 5%; width: clamp(120px, 15vw, 230px); padding: 0; border: 0; background: none; cursor: pointer; animation: nage 46s linear 6s infinite; }
+.requin img { display: block; width: 100%; animation: saut 5.8s ease-in-out infinite; }
+.requin.bondit img { animation: bond 1.4s cubic-bezier(.3, .2, .4, 1); }
+@keyframes nage { to { transform: translateX(-150vw); } }
+@keyframes saut { 0%, 100% { transform: translateY(52%) rotate(2deg); } 50% { transform: translateY(14%) rotate(-4deg); } }
+@keyframes bond { 0% { transform: translateY(40%); } 40% { transform: translateY(-190%) rotate(22deg); } 60% { transform: translateY(-190%) rotate(-12deg); } 100% { transform: translateY(40%) rotate(-30deg); } }
+.phare { left: 3.2%; bottom: 27%; width: clamp(70px, 8vw, 120px); }
+.phare svg { display: block; overflow: visible; }
+.faisceau { transform-origin: 50px 34px; opacity: 0; } [data-mer=rouge] .faisceau, [data-mer=orange] .faisceau { opacity: .55; animation: phare 7s ease-in-out infinite alternate; }
+@keyframes phare { from { transform: rotate(-22deg); } to { transform: rotate(14deg); } }
+.portiques { right: 5%; bottom: 29%; width: clamp(220px, 30vw, 460px); } .portiques svg { display: block; overflow: visible; width: 100%; }
+.chariot { animation: chariot 11s ease-in-out infinite; } .chariot .charge { animation: charge 11s ease-in-out infinite; }
+@keyframes chariot { 0%, 12% { transform: translateX(0); } 45%, 60% { transform: translateX(-128px); } 92%, 100% { transform: translateX(0); } }
+@keyframes charge { 0%, 14% { transform: translateY(64px); } 30%, 44% { transform: none; } 54% { transform: translateY(96px); } 66%, 88% { transform: none; } 100% { transform: translateY(64px); } }
+.pluie { inset: -30% -10% 0; display: none; background: repeating-linear-gradient(100deg, transparent 0 46px, rgba(255, 255, 255, .22) 46px 47px, transparent 47px 80px); -webkit-mask: repeating-linear-gradient(#000 0 40px, transparent 40px 90px); mask: repeating-linear-gradient(#000 0 40px, transparent 40px 90px); animation: pluie .6s linear infinite; pointer-events: none; }
+[data-mer=rouge] .pluie { display: block; }
+@keyframes pluie { to { transform: translate(-16px, 90px); } }
+
+/* Texte d'ouverture */
+.manchette { left: var(--marge); top: clamp(84px, 12.5svh, 128px); width: min(600px, calc(100vw - 2 * var(--marge))); z-index: 3; }
+.manchette .etat { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; font: 900 clamp(2.6rem, 5vw, 4.4rem)/.92 var(--titre); text-transform: uppercase; }
+.manchette p { margin-top: .5rem; font-size: 1.06rem; max-width: 32em; font-weight: 500; }
+.manchette .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.05rem; }
+.manchette > * { animation: entre-manchette .9s var(--sortie) both; } .manchette > :nth-child(2) { animation-delay: .1s; } .manchette > :nth-child(3) { animation-delay: .2s; }
+@keyframes entre-manchette { from { opacity: 0; transform: translateY(26px); } }
+
+/* Échelle de marée : le score de 0 à 100 */
+.maree { right: calc(var(--marge) + .5rem); top: clamp(84px, 12.5svh, 120px); bottom: 24%; width: 66px; z-index: 2; border-radius: 10px 10px 0 0; background: #fffdf4; color: var(--encre); box-shadow: 0 0 0 4px var(--basalte); }
+.maree ol { list-style: none; margin: 0; padding: 0; position: absolute; inset: 14px 0 60px; }
+.maree li { position: absolute; left: 0; right: 0; bottom: calc(var(--v) * 1%); height: 0; margin: 0; font: 800 .95rem/0 var(--titre); padding-left: 30px; }
+.maree li::before { content: ""; position: absolute; left: 0; top: -2px; width: 24px; height: 4px; background: var(--basalte); } .maree li.demi::before { width: 13px; }
+.maree .zone { position: absolute; right: 0; width: 8px; } 
+.maree .flotteur { position: absolute; left: -14px; right: -14px; bottom: calc(60px + (100% - 74px) * var(--score) / 100); height: 0; animation: monte 2.2s var(--sortie) .6s both; }
+.maree .flotteur b { position: absolute; right: calc(100% + 4px); top: 0; transform: translateY(-50%); padding: .35rem .75rem; border-radius: 10px; background: var(--basalte); color: #fff; font: 900 1.7rem/1 var(--titre); white-space: nowrap; }
+.maree .flotteur b small { font-size: .95rem; opacity: .75; } .maree .flotteur::after { content: ""; position: absolute; inset: -5px 0 auto; height: 10px; border-radius: 5px; background: var(--corail); box-shadow: 0 0 0 3px #fff; }
+@keyframes monte { from { bottom: 60px; } }
+.apercu-mer { position: absolute; }
+
+@media (max-width: 860px) {
+  .maree { width: 46px; right: 1rem; top: 46%; bottom: 25%; } .maree li { padding-left: 22px; font-size: .75rem; } .maree .flotteur b { font-size: 1.2rem; }
+  .mot, .scene:has(.maree) .mot { bottom: 31%; right: 0; font-size: 25vw; } .portiques { bottom: 31%; } .scene .astre { width: 60vw; left: 46%; }
+}
+
+/* Le quai : les agents au travail pendant une exécution */
+.quai { left: 0; right: 0; bottom: 13%; padding: 0 var(--marge); z-index: 4; }
+.equipe { list-style: none; margin: 0 auto; padding: 0; max-width: 1180px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.3rem, 1.6vw, 1.6rem); position: relative; z-index: 2; }
+.poste { position: relative; margin: 0 !important; display: flex; flex-direction: column; align-items: center; transition: transform .6s var(--ressort); }
+.poste .ag { width: min(100%, clamp(84px, 11.5vw, 148px)); margin-bottom: -5px; position: relative; z-index: 2; }
+.poste[data-etat=actif] { transform: translateY(-16px) scale(1.16); z-index: 3; }
+.poste[data-etat=a_venir] .ag { filter: saturate(.55) brightness(.94); }
+.plaque { width: 100%; padding: .7rem .5rem .6rem; border-radius: 10px 10px 0 0; background: var(--basalte-2); color: #fff; text-align: center; line-height: 1.15; }
+.plaque b { display: block; font: 800 clamp(.92rem, 1.6vw, 1.22rem)/1 var(--titre); letter-spacing: .02em; }
+.plaque span { font-size: .8rem; color: #a8c9cd; } .poste[data-etat=actif] .plaque { background: var(--corail); color: #1b0702; } .poste[data-etat=actif] .plaque span { color: #4a1306; }
+.poste[data-etat=fait] .plaque b::after { content: " ✓"; color: #5be077; } .poste[data-etat=echec] .plaque { background: #7c1707; }
+.ponton { position: relative; z-index: 3; height: 34px; margin: 0 calc(var(--marge) * -1); background: repeating-linear-gradient(90deg, #a5703a 0 64px, #8d5c2b 64px 67px); box-shadow: inset 0 5px 0 #c98f52; }
+.ponton::before { content: ""; position: absolute; inset: 34px 0 auto; height: 120px; background: repeating-linear-gradient(90deg, transparent 0 9%, #5d3a18 9% 10.6%, transparent 10.6% 18%); }
+.bulle { position: absolute; bottom: calc(100% + 6px); left: 50%; width: max-content; max-width: min(280px, 60vw); padding: .55rem .85rem; border-radius: 14px; background: #fff; color: var(--encre); font-size: .84rem; line-height: 1.3; font-weight: 600; text-align: center; transform: translateX(-50%); box-shadow: 0 10px 26px rgba(0, 0, 0, .22); overflow-wrap: anywhere; z-index: 5; animation: bulle .4s var(--ressort); }
+.bulle::after { content: ""; position: absolute; top: 100%; left: 50%; border: 8px solid transparent; border-top-color: #fff; transform: translateX(-50%); }
+.poste:first-child .bulle { left: 0; transform: none; animation-name: bulle-bord; } .poste:last-child .bulle { left: auto; right: 0; transform: none; animation-name: bulle-bord; }
+.poste:first-child .bulle::after { left: 22%; } .poste:last-child .bulle::after { left: 78%; }
+@keyframes bulle { from { transform: translateX(-50%) scale(.4); opacity: 0; } } @keyframes bulle-bord { from { transform: scale(.4); opacity: 0; } }
+.colis { position: absolute; bottom: 7px; left: 0; width: 46px; height: 22px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--k, var(--corail)) 0 5px, color-mix(in srgb, var(--k, var(--corail)) 72%, #000) 5px 7px); }
+.scene--quai .v1 { --niveau: 40%; } .scene--quai .v2 { --niveau: 26%; } .scene--quai .v4 { --niveau: 11%; z-index: 4; } .scene--quai .montagnes { bottom: 31%; height: 30%; }
+.entete-run { left: var(--marge); right: var(--marge); top: 78px; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.entete-run h1 { font: 900 clamp(1.6rem, 2.8vw, 2.4rem)/1 var(--titre); text-transform: uppercase; } .entete-run p { font-weight: 500; font-size: .95rem; margin-top: .25rem; }
+.entete-run .actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+@media (max-width: 720px) { .scene--quai { height: 660px; } .plaque span { display: none; } .plaque { padding: .55rem .2rem .4rem; } }
+.confetti { position: absolute; z-index: 6; top: -20px; width: 18px; height: 13px; background: var(--k); animation: confetti var(--t, 3s) cubic-bezier(.2, .3, .6, 1) var(--d, 0s) both; }
+@keyframes confetti { to { transform: translate(var(--x, 0), 640px) rotate(var(--r, 720deg)); opacity: 0; } }

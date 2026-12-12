@@ -1,0 +1,456 @@
+[
+ {
+  "titre": "Nouvelle tentative de piraterie dans le golfe d’Aden",
+  "resume": "Fait rapporté par 3 articles le 08/12.",
+  "categorie": "piraterie",
+  "gravite": 4,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-08",
+  "articles": [
+   0,
+   175,
+   52,
+   288
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Armed Bulker Pirates Yemen",
+  "requete_fr": "Nouvelle tentative piraterie Aden",
+  "sources": [
+   "maritime-executive.com",
+   "tradewindsnews.com",
+   "meretmarine.com",
+   "dataportuaria.com"
+  ],
+  "nb_sources": 4,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Armed Bulker Pirates Yemen",
+   "candidats": 3,
+   "ajouts": [
+    288
+   ]
+  },
+  "poids": 0.23
+ },
+ {
+  "titre": "Djibouti prévoit une extension de son terminal de conteneurs Doraleh pour 600 millions de dollars en juin 2027",
+  "resume": "Fait rapporté par 9 articles du 05/12 au 10/12.",
+  "categorie": "operations_portuaires",
+  "gravite": 1,
+  "proximite": "port",
+  "effet": "opportunite",
+  "date": "2026-12-05",
+  "articles": [
+   3,
+   67,
+   69,
+   63,
+   68,
+   64,
+   98,
+   65,
+   104,
+   333
+  ],
+  "reprises": [
+   67,
+   63
+  ],
+  "contradiction": "",
+  "requete_verification": "Djibouti Plans Doraleh Expansion",
+  "requete_fr": "",
+  "sources": [
+   "allafrica.com",
+   "ethiopianbusinessreview.net",
+   "businessinsider.com",
+   "mereja.com",
+   "splash247.com",
+   "foodbusinessmea.com",
+   "addisstandard.com"
+  ],
+  "nb_sources": 7,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Djibouti Plans Doraleh Expansion",
+   "candidats": 1,
+   "ajouts": [
+    333
+   ]
+  },
+  "poids": 0.0,
+  "titre_original": "Djibouti plans US$600M Doraleh container terminal expansion in June 2027"
+ },
+ {
+  "titre": "Djibouti–UAE talks in Abu Dhabi test Hassan Sheikh's shifting alliances",
+  "resume": "Fait rapporté par 3 articles du 02/12 au 06/12.",
+  "categorie": "geopolitique",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "neutre",
+  "date": "2026-12-02",
+  "articles": [
+   168,
+   87,
+   4
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Saudi Ties Djibouti Yemen",
+  "requete_fr": "",
+  "sources": [
+   "wisevoter.com",
+   "garoweonline.com",
+   "allafrica.com"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "poids": 0.0
+ },
+ {
+  "titre": "Yemen Houthi Escalation Keeps Red Sea and Gulf Security in Focus",
+  "resume": "Fait rapporté par 3 articles du 01/12 au 03/12.",
+  "categorie": "securite_maritime",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "neutre",
+  "date": "2026-12-01",
+  "articles": [
+   219,
+   218,
+   230
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Yemen Security Mandab Houthis",
+  "requete_fr": "",
+  "sources": [
+   "geopoliticalmonitor.com",
+   "lavocedinewyork.com",
+   "kalkine.ca"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "poids": 0.0
+ },
+ {
+  "titre": "Canal de Suez : le trafic maritime bondit de 80",
+  "resume": "Fait rapporté par 3 articles du 07/12 au 10/12.",
+  "categorie": "commerce_fret",
+  "gravite": 1,
+  "proximite": "regional",
+  "effet": "neutre",
+  "date": "2026-12-07",
+  "articles": [
+   247,
+   162,
+   54
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Suez Canal Expects receipts",
+  "requete_fr": "Canal Suez trafic maritime",
+  "sources": [
+   "wisevoter.com",
+   "dailyvoa.com",
+   "coface.fr"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "poids": 0.0
+ },
+ {
+  "titre": "Le porte-avions britannique HMS Prince of Wales a été visé par un drone d’attaque lors de son dernier passage en mer Rouge",
+  "resume": "Fait rapporté par 7 articles du 07/12 au 08/12.",
+  "categorie": "securite_maritime",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "neutre",
+  "date": "2026-12-07",
+  "articles": [
+   34,
+   1,
+   225,
+   243,
+   223,
+   228,
+   251
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Prince down Wales Drone",
+  "requete_fr": "porte avions britannique Prince",
+  "sources": [
+   "opex360.com",
+   "maritime-executive.com",
+   "navylookout.com",
+   "worldisraelnews.com",
+   "plataformamedia.com",
+   "airdatanews.com",
+   "ssbcrack.com"
+  ],
+  "nb_sources": 7,
+  "statut": "partiel",
+  "poids": 0.0
+ },
+ {
+  "titre": "Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb",
+  "resume": "Fait rapporté par 2 articles du 07/12 au 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 5,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-07",
+  "articles": [
+   18,
+   221,
+   280
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Houthis Seize Mocha Mandab",
+  "requete_fr": "rebelles houthis Yémen Mandeb",
+  "sources": [
+   "franceinfo.fr",
+   "substack.com",
+   "geopoliticalmonitor.com"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Houthis Seize Mocha Mandab",
+   "candidats": 9,
+   "ajouts": [
+    280
+   ]
+  },
+  "poids": 0.26
+ },
+ {
+  "titre": "Arabie saoudite : un port en mer Rouge visé par un missile houthi, selon la coalition",
+  "resume": "Fait rapporté par 2 articles du 01/12 au 05/12.",
+  "categorie": "securite_maritime",
+  "gravite": 4,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-01",
+  "articles": [
+   61,
+   222,
+   291,
+   292,
+   294,
+   296,
+   299
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Houthis Claim Strikes Jeddah",
+  "requete_fr": "Arabie saoudite visé missile",
+  "sources": [
+   "tvanouvelles.ca",
+   "houseofsaud.com",
+   "aa.com.tr",
+   "middleeastmonitor.com",
+   "middleeasteye.net",
+   "bbc.com",
+   "macaubusiness.com"
+  ],
+  "nb_sources": 7,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Houthis Claim Strikes Jeddah",
+   "candidats": 12,
+   "ajouts": [
+    291,
+    292,
+    294,
+    296,
+    299
+   ]
+  },
+  "poids": 0.115
+ },
+ {
+  "titre": "L'équipage du vraquier Marsa Virgo déjoue un détournement alors que la menace des pirates somaliens menace la reprise de la navigation en mer Rouge",
+  "resume": "Fait rapporté par 2 articles du 07/12 au 08/12.",
+  "categorie": "piraterie",
+  "gravite": 3,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-07",
+  "articles": [
+   177,
+   170,
+   303
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Marsa Virgo Rises Piracy",
+  "requete_fr": "",
+  "sources": [
+   "breakbulk.news",
+   "wisevoter.com",
+   "defenceweb.co.za"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Marsa Virgo Rises Piracy",
+   "candidats": 1,
+   "ajouts": [
+    303
+   ]
+  },
+  "poids": 0.156,
+  "titre_original": "Marsa Virgo Crew Foils Hijacking as Somali Piracy Threatens Red Sea Shipping Recovery"
+ },
+ {
+  "titre": "Somali pirates hijack UAE ship from Yemen",
+  "resume": "Fait rapporté par 2 articles le 01/12.",
+  "categorie": "piraterie",
+  "gravite": 3,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-01",
+  "articles": [
+   174,
+   176,
+   305,
+   308
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Somali pirates Yemen Aden",
+  "requete_fr": "",
+  "sources": [
+   "nationalsecuritynews.com",
+   "defenceweb.co.za",
+   "tradewindsnews.com",
+   "breakbulk.news"
+  ],
+  "nb_sources": 4,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Somali pirates Yemen Aden",
+   "candidats": 12,
+   "ajouts": [
+    305,
+    308
+   ]
+  },
+  "poids": 0.086
+ },
+ {
+  "titre": "La guerre iranienne s'étend à la mer Rouge et à la mer Caspienne, le golfe reste calme alors que les États-Unis renoncent aux frappes",
+  "resume": "Fait rapporté par 2 articles du 09/12 au 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 3,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-09",
+  "articles": [
+   214,
+   233,
+   318
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Iran Spreads accuses Houthis",
+  "requete_fr": "",
+  "sources": [
+   "energynow.com",
+   "guardian.ng",
+   "ddnews.gov.in"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Iran Spreads accuses Houthis",
+   "candidats": 5,
+   "ajouts": [
+    318
+   ]
+  },
+  "poids": 0.19,
+  "titre_original": "Iran War Spreads to Red Sea and Caspian, Gulf Quiet as US Forgoes Strikes"
+ },
+ {
+  "titre": "Armed security team repels attack on cargo ship off Yemen",
+  "resume": "Fait rapporté par 2 articles du 09/12 au 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 3,
+  "proximite": "regional",
+  "effet": "risque",
+  "date": "2026-12-09",
+  "articles": [
+   102,
+   180
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Boat Armed cargo Yemen",
+  "requete_fr": "",
+  "sources": [
+   "mereja.com",
+   "safety4sea.com"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "relance": {
+   "requete": "Boat Armed cargo Yemen",
+   "candidats": 12,
+   "ajouts": []
+  },
+  "poids": 0.0
+ },
+ {
+  "titre": "Le terminal pétrolier de Damerjog prêt à transborder ses premières cargaisons",
+  "resume": "Fait rapporté par 2 articles le 08/12.",
+  "categorie": "operations_portuaires",
+  "gravite": 1,
+  "proximite": "port",
+  "effet": "opportunite",
+  "date": "2026-12-08",
+  "articles": [
+   14,
+   70
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Damerjog begin transshipment operations",
+  "requete_fr": "terminal pétrolier Damerjog prêt",
+  "sources": [
+   "adi.dj",
+   "capitalethiopia.com"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "poids": 0.0
+ },
+ {
+  "titre": "The Ethiopia-Djibouti Energy Partnership and Regional Economic Integration",
+  "resume": "Fait rapporté par 2 articles du 04/12 au 07/12.",
+  "categorie": "corridor_ethiopien",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "opportunite",
+  "date": "2026-12-04",
+  "articles": [
+   105,
+   88
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Ethiopia Quest Djibouti Energy",
+  "requete_fr": "",
+  "sources": [
+   "hornreview.org",
+   "borkena.com"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "poids": 0.0
+ }
+]

@@ -1,0 +1,22 @@
+{# Le port vu d'en haut : un navire par place, à quai ou au mouillage (fragment chargé par app.js) #}
+{% if places %}
+<svg class="marine rade" data-total="{{ navires.total }}" viewBox="0 0 {{ carte.port.LARGEUR }} {{ carte.port.HAUTEUR }}" role="img" aria-label="Plan du port de Djibouti avec les navires présents" data-scene>
+  <rect width="100%" height="100%" fill="var(--eau)"/>
+  <path d="{{ carte.port.TERRE }}{{ carte.port.ILES }}" class="haut-fond"/><path d="{{ carte.port.TERRE }}{{ carte.port.ILES }}" class="terre"/>
+  <path d="{{ carte.port.TERMINAUX }}" class="quais"/><path d="{{ carte.port.JETEES }}" class="jetees"/>
+  <g class="noms"><text x="60" y="66" class="mer">Golfe de Tadjourah</text><text x="1150" y="600">Djibouti</text>
+    <text x="238" y="516" class="quai" text-anchor="middle">Doraleh polyvalent</text><text x="420" y="472" class="quai">Pétrolier</text><text x="838" y="560" class="quai">Doraleh conteneurs</text><text x="1215" y="250" class="quai" text-anchor="end">Ancien port</text></g>
+  {% for n in places %}
+  <g transform="translate({{ n.x }} {{ n.y }}) rotate({{ n.angle }}) scale(1.25)"><g class="nav {{ n.famille }}" data-nav="{{ n.numero }}" style="--i:{{ forloop.counter0 }}" data-tip="{% if n.nom %}{{ n.nom }} : {{ n.type|lower }}, {{ n.depuis }}{% else %}Navire au port, nom non publié{% endif %}">
+    <g class="roule"><path class="sillage" d="M-4 0H74"/><path class="pont" d="M0-9H46Q62-9 70 0 62 9 46 9H0Z"/><path class="cale" d="M16-6h11v12h-11zM30-6h11v12h-11zM44-5h8v10h-8z"/><path class="chateau" d="M3-6h9v12h-9z"/></g></g></g>
+  {% endfor %}
+</svg>
+<p class="navires-bilan"><b>{{ navires.total }} navires</b> sont au port en ce moment{% if navires.sans_nom %}, dont {{ nommes|length }} nommés par la source{% endif %}.</p>
+<ul class="navires-liste">
+  {% for n in nommes %}<li data-nav="{{ n.numero }}" tabindex="0"><i class="{{ n.famille }}" aria-hidden="true"></i><b>{{ n.nom }}</b><span>{{ n.type }}{% if n.compagnie %}, {{ n.compagnie }}{% endif %}</span><span class="muet">{{ n.depuis }}</span></li>{% endfor %}
+</ul>
+{% if navires.attendus or navires.annonces %}<p class="navires-suite">{% if navires.attendus %}<b>Attendus au terminal à conteneurs :</b> {% for n in navires.attendus %}{{ n.nom }} ({{ n.quand }}){% if not forloop.last %}, {% endif %}{% endfor %}. {% endif %}{% if navires.annonces %}<b>Annoncés ces derniers jours :</b> {% for n in navires.annonces %}{{ n.nom }} ({{ n.quand }}){% if not forloop.last %}, {% endif %}{% endfor %}.{% endif %}</p>{% endif %}
+<p class="note-carte">Relevé du {{ navires.releve }}, heure de Djibouti{% if navires.ancien %} (dernier connu : pas de connexion){% endif %}. Sources : <a href="https://maritimeoptima.com/public/ports/pages/DJJIB" target="_blank" rel="noopener">Maritime Optima</a> et <a href="https://www.sgtd-terminal.com/vessel-movements/" target="_blank" rel="noopener">SGTD</a>, fond © OpenStreetMap. Chaque navire est placé devant le quai de son type de cargaison ; sa position exacte est dans « Positions en direct ».</p>
+{% else %}
+<p class="direct-attente seul">La liste des navires n'est pas disponible pour l'instant. Vérifiez la connexion Internet, puis rouvrez la carte.</p>
+{% endif %}

@@ -1,0 +1,11 @@
+{# Le bulletin en quatre langues, lu à voix haute par le navigateur #}
+<section class="panneau" id="p-bulletin" hidden>
+  <div class="radio" id="radio">
+    <div class="radio-poste" aria-hidden="true"><svg viewBox="0 0 200 130"><rect x="4" y="26" width="192" height="100" rx="16" fill="#0a1b21"/><path d="M40 26L92 2" stroke="#0a1b21" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="76" r="34" fill="#132a32"/><circle class="membrane" cx="62" cy="76" r="27" fill="#f4562f"/><circle cx="62" cy="76" r="9" fill="#0a1b21"/><rect x="112" y="48" width="66" height="24" rx="5" fill="#ffc22e"/><path class="aiguille" d="M145 70V50" stroke="#c8351b" stroke-width="3"/><circle cx="125" cy="98" r="11" fill="#d7e2e4"/><circle cx="165" cy="98" r="11" fill="#d7e2e4"/></svg></div>
+    <div class="radio-texte">
+      <div class="langues" role="group" aria-label="Langue">{% for b in bulletin %}<button type="button" class="volet petit" data-langue="{{ b.code }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" lang="{{ b.code }}">{{ b.nom }}</button>{% endfor %}</div>
+      {% for b in bulletin %}<div class="bulletin" data-bulletin="{{ b.code }}" lang="{{ b.code }}" dir="{{ b.sens }}"{% if not forloop.first %} hidden{% endif %}>{% for p in b.phrases %}<span>{{ p }}</span> {% endfor %}</div>{% empty %}<p>Le bulletin arrive à la fin de l'analyse.</p>{% endfor %}
+      {% if bulletin %}<p class="radio-actions"><button type="button" class="bouton" id="ecouter">▶ Écouter</button> <span id="radio-note"></span></p>{% endif %}
+    </div>
+  </div>
+</section>

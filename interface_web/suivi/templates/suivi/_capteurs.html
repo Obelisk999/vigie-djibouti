@@ -1,0 +1,12 @@
+{# Le port en ce moment : météo, mer, poussière, séismes. Chargé après la page (app.js) #}
+{% if c.meteo %}
+<div class="releve">
+  <div class="releve-ciel">{% include "suivi/_icone_ciel.html" with icone=c.meteo.icone %}<div><strong>{{ c.meteo.temperature }}°</strong><span>{{ c.meteo.ciel }}</span></div></div>
+  <div class="releve-case"><svg class="rose-vent" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46"/><path class="crans" d="M0-46v8M46 0h-8M0 46v-8M-46 0h8"/><text y="-28">N</text><g class="fleche" style="--cap:{{ c.meteo.cap }}deg"><path d="M0 34V-22M0 34l-9-12M0 34l9-12"/></g></svg><div><strong>{{ c.meteo.vent }}<small> nœuds</small></strong><span>vent {{ c.meteo.direction }}, rafales à {{ c.meteo.rafale }}</span></div></div>
+  {% if c.mer %}<div class="releve-case"><span class="houle-mini" aria-hidden="true"><i></i><i></i></span><div><strong>{{ c.mer.vague }}<small> m</small></strong><span>de vagues au détroit</span></div></div>{% endif %}
+  <div class="releve-case simple"><div><strong>{{ c.meteo.visibilite }}<small> km</small></strong><span>de visibilité{% if c.air.poussiere is not None %}, poussière {{ c.air.poussiere }} µg/m³{% endif %}</span></div></div>
+</div>
+<ol class="cinq-jours">{% for j in c.meteo.prevision %}<li><b>{% if forloop.first %}Aujourd'hui{% else %}{{ j.jour }}{% endif %}</b>{% include "suivi/_icone_ciel.html" with icone=j.icone %}<span>{{ j.temperature }}°</span><small>{{ j.rafale }} nœuds</small></li>{% endfor %}</ol>
+{% for a in c.alertes %}<p class="alerte">{{ a.texte }}</p>{% empty %}<p class="releve-calme"><b>✓ Aucune alerte</b> : ni coup de vent, ni forte houle, ni tempête de poussière, ni séisme.</p>{% endfor %}
+<p class="note-carte">Open-Meteo pour le temps et la mer, USGS pour les séismes. Relevé à {{ c.meteo.heure }}, heure de Djibouti.</p>
+{% else %}<p class="muet">La météo n'est pas disponible pour l'instant.</p>{% endif %}

@@ -1,0 +1,11 @@
+<table class="barres">
+  {% for b in barres %}
+  <tr data-tip="{{ b.libelle }} : score {{ b.score }} sur 100, poids {{ b.poids }}, niveau {{ b.niveau.label }}">
+    <td class="lib">{{ b.libelle }}</td>
+    <td><div class="piste" data-vu><span class="rempli" style="width: {{ b.largeur }}%"></span><span class="seuil" style="left: 35%"></span><span class="seuil" style="left: 65%"></span></div></td>
+    <td class="num">{{ b.score|floatformat:"-1" }}</td>
+    <td class="niv"><span class="pastille {{ b.niveau.classe }}"><span class="icone">{{ b.niveau.icone }}</span>{{ b.niveau.label }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="muet">Score de 0 à 100. Les traits marquent les seuils orange (35) et rouge (65).</p>

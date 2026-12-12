@@ -1,0 +1,242 @@
+[
+ {
+  "titre": "Énergie : Djibouti obtient 41 millions d’euros de plus pour développer sa connexion électrique avec l’Éthiopie",
+  "resume": "Fait rapporté par 2 articles du 10/12 au 11/12.",
+  "categorie": "corridor_ethiopien",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "opportunite",
+  "date": "2026-12-10",
+  "articles": [
+   15,
+   2
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "African Development Fund Djibouti",
+  "requete_fr": "Énergie Djibouti obtient millions",
+  "sources": [
+   "ethiopianbusinessreview.net",
+   "latribune.fr"
+  ],
+  "nb_sources": 2,
+  "statut": "confirme",
+  "poids": 0.0
+ },
+ {
+  "titre": "Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb",
+  "resume": "Fait rapporté par 1 article le 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 5,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-10",
+  "articles": [
+   3
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "",
+  "requete_fr": "rebelles houthis Yémen Mandeb",
+  "sources": [
+   "franceinfo.fr"
+  ],
+  "nb_sources": 1,
+  "statut": "confirme",
+  "trafic": {
+   "cle": "bab",
+   "nom": "Détroit de Bab el-Mandeb",
+   "verdict": "attente",
+   "texte": "30 navires passent par jour à Bab el-Mandeb, contre 37 il y a un an. Le comptage s'arrête au 6 décembre, avant ce fait."
+  },
+  "poids": 0.634
+ },
+ {
+  "titre": "Les Houthis revendiquent avoir frappé le port de Djeddah et promettent « une siège pour une siège »",
+  "resume": "Fait rapporté par 1 article le 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 4,
+  "proximite": "regional",
+  "effet": "risque",
+  "date": "2026-12-10",
+  "articles": [
+   49
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Houthis Claim Jeddah Siege",
+  "requete_fr": "",
+  "sources": [
+   "houseofsaud.com"
+  ],
+  "nb_sources": 1,
+  "statut": "confirme",
+  "poids": 0.29,
+  "titre_original": "Houthis Claim They Hit Jeddah Port And Vow ‘A Siege For A Siege’"
+ },
+ {
+  "titre": "Un bateau prend feu sur un cargo au large de la côte de Mahra, au Yémen, cinquième incident en un mois, selon les médias yéménites",
+  "resume": "Fait rapporté par 1 article le 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 4,
+  "proximite": "regional",
+  "effet": "risque",
+  "date": "2026-12-10",
+  "articles": [
+   20
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Boat fires cargo Yemen",
+  "requete_fr": "",
+  "sources": [
+   "mereja.com"
+  ],
+  "nb_sources": 1,
+  "statut": "confirme",
+  "poids": 0.29,
+  "titre_original": "Boat fires on cargo ship off Yemen’s Mahra coast, fifth incident in a month, Yemeni media say"
+ },
+ {
+  "titre": "Plus de navires modifient leur parcours en mer Rouge après les menaces des Houthis, selon les données de la navigation",
+  "resume": "Fait rapporté par 1 article le 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 3,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-10",
+  "articles": [
+   44
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "More Change Course Houthi",
+  "requete_fr": "",
+  "sources": [
+   "energynow.com"
+  ],
+  "nb_sources": 1,
+  "statut": "confirme",
+  "poids": 0.38,
+  "titre_original": "More Ships Change Course in the Red Sea After Houthi Threats, Shipping Data Shows"
+ },
+ {
+  "titre": "La crise iranienne s'étend à la mer Rouge et à la mer Caspienne, le golfe reste calme alors que les États-Unis renoncent aux frappes",
+  "resume": "Fait rapporté par 1 article le 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 3,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-10",
+  "articles": [
+   51
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Iran Spreads Caspian Gulf",
+  "requete_fr": "",
+  "sources": [
+   "energynow.com"
+  ],
+  "nb_sources": 1,
+  "statut": "confirme",
+  "poids": 0.38,
+  "titre_original": "Iran War Spreads to Red Sea and Caspian, Gulf Quiet as US Forgoes Strikes"
+ },
+ {
+  "titre": "L'Union européenne signe un accord de 30 millions d'euros pour moderniser le corridor routier Djibouti-Ethiopie",
+  "resume": "Fait rapporté par 1 article le 10/12.",
+  "categorie": "corridor_ethiopien",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "neutre",
+  "date": "2026-12-10",
+  "articles": [
+   13
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Signs Million Deal Djibouti",
+  "requete_fr": "",
+  "sources": [
+   "hornobserver.com"
+  ],
+  "nb_sources": 1,
+  "statut": "confirme",
+  "poids": 0.0,
+  "titre_original": "EU Signs €30 Million Deal to Modernise Key Djibouti-Ethiopia Road Corridor"
+ },
+ {
+  "titre": "Le milliardaire nigérien Aliko Dangote alloue 3,6 milliards de dollars au ciment, et regarde Djibouti",
+  "resume": "Fait rapporté par 1 article le 10/12.",
+  "categorie": "geopolitique",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "neutre",
+  "date": "2026-12-10",
+  "articles": [
+   19
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Nigerian billionaire Aliko Djibouti",
+  "requete_fr": "",
+  "sources": [
+   "billionaires.africa"
+  ],
+  "nb_sources": 1,
+  "statut": "confirme",
+  "poids": 0.0,
+  "titre_original": "Nigerian billionaire Aliko Dangote sets aside $3.6 billion for cement, eyes Djibouti"
+ },
+ {
+  "titre": "Unverified Diplomatic Letter Claims Ethiopia Seeks US and European Support for Red Sea Port Talks with Eritrea",
+  "resume": "Fait rapporté par 1 article le 11/12.",
+  "categorie": "corridor_ethiopien",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "neutre",
+  "date": "2026-12-11",
+  "articles": [
+   14
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Unverified Diplomatic Letter Claims",
+  "requete_fr": "",
+  "sources": [
+   "borkena.com"
+  ],
+  "nb_sources": 1,
+  "statut": "confirme",
+  "poids": 0.0
+ },
+ {
+  "titre": "Canal de Suez : le trafic maritime bondit de 80",
+  "resume": "Fait rapporté par 1 article le 10/12.",
+  "categorie": "commerce_fret",
+  "gravite": 1,
+  "proximite": "regional",
+  "effet": "neutre",
+  "date": "2026-12-10",
+  "articles": [
+   11
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "",
+  "requete_fr": "Canal Suez trafic maritime",
+  "sources": [
+   "coface.fr"
+  ],
+  "nb_sources": 1,
+  "statut": "confirme",
+  "trafic": {
+   "cle": "suez",
+   "nom": "Canal de Suez",
+   "verdict": "attente",
+   "texte": "48 navires passent par jour au canal de Suez, contre 42 il y a un an. Le comptage s'arrête au 6 décembre, avant ce fait."
+  },
+  "poids": 0.0
+ }
+]

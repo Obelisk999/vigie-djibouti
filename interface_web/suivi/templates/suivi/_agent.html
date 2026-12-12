@@ -1,0 +1,130 @@
+{# Un agent de l'équipage, dessiné en emoji. role : guetteur, grutier, douanier, meteo, capitaine. etat : repos, veille, travail, fini, panne #}
+<svg class="ag ag-{{ role }}" data-etat="{{ etat|default:'veille' }}" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  <ellipse class="ag-ombre" cx="100" cy="186" rx="50" ry="8"/>
+  <g class="ag-corps">
+    {% if role == "guetteur" %}
+    <g class="ag-ruban"><path d="M146 74q20 4 24 24l-9-3-3 9q-10-12-16-22z" fill="#0b2f4a"/></g>
+    {% endif %}
+    <circle cx="100" cy="114" r="62" fill="url(#ag-peau)"/>
+    <ellipse cx="72" cy="84" rx="20" ry="11" transform="rotate(-32 72 84)" fill="#fff" opacity=".38"/>
+    <ellipse cx="59" cy="134" rx="11" ry="8" fill="#ff6a4d" opacity=".5"/>
+    <ellipse cx="141" cy="134" rx="11" ry="8" fill="#ff6a4d" opacity=".5"/>
+
+    {% if role == "capitaine" %}
+    <path class="ag-barbe" d="M39 120c-5 44 22 72 61 72s66-28 61-72c-8 14-22 17-36 12-9-4-16-5-25-5s-16 1-25 5c-14 5-28 2-36-12z" fill="url(#ag-barbe)"/>
+    {% endif %}
+
+    <g class="ag-yeux y-ouvert">
+      <ellipse cx="78" cy="109" rx="13" ry="16" fill="#fff"/><ellipse cx="122" cy="109" rx="13" ry="16" fill="#fff"/>
+      <g class="ag-pupilles">
+        <circle cx="78" cy="110" r="8.5" fill="#2b1507"/><circle cx="122" cy="110" r="8.5" fill="#2b1507"/>
+        <circle cx="81.5" cy="106" r="3" fill="#fff"/><circle cx="125.5" cy="106" r="3" fill="#fff"/>
+      </g>
+    </g>
+    <g class="y-dort ag-trait"><path d="M66 110q12 10 24 0M110 110q12 10 24 0"/></g>
+    <g class="y-joie ag-trait"><path d="M65 114q13-20 26 0M109 114q13-20 26 0"/></g>
+    <g class="y-ko ag-trait"><path d="M68 101l19 18M87 101l-19 18M113 101l19 18M132 101l-19 18"/></g>
+    <g class="ag-sourcils ag-trait"><path d="M66 88q10-7 21-2M134 88q-10-7-21-2"/></g>
+
+    <g class="b-calme ag-trait"><path d="M82 141q18 16 36 0"/></g>
+    <ellipse class="b-effort" cx="100" cy="146" rx="8" ry="7" fill="#5c2508"/>
+    <ellipse class="b-dort" cx="100" cy="147" rx="6" ry="5" fill="#5c2508"/>
+    <g class="b-joie"><path d="M71 136h58c0 20-13 30-29 30s-29-10-29-30z" fill="#5c2508"/><path d="M82 159c5-8 31-8 36 0-5 5-11 7-18 7s-13-2-18-7z" fill="#ff5a4a"/><path d="M75 136h50v5q-25 6-50 0z" fill="#fff"/></g>
+    <g class="b-ko ag-trait"><path d="M77 151q7-10 15 0t15 0 15 0"/></g>
+
+    {% if role == "guetteur" %}
+    {# Marin au bachi, longue-vue : il scrute l'actualité #}
+    <path d="M42 72c-10-36 30-46 58-46s68 10 58 46q-58 18-116 0z" fill="#fdfefe"/>
+    <path d="M42 72c-3-11-1-20 4-27 2 12 22 20 54 20s52-8 54-20c5 7 7 16 4 27q-58 18-116 0z" fill="#d4e4e8"/>
+    <path d="M45 66q55 18 110 0l-1 15q-54 18-108 0z" fill="#0b2f4a"/>
+    <text x="100" y="84.5" class="ag-ruban-texte">DJIBOUTI</text>
+    <circle class="ag-pompon" cx="100" cy="24" r="12" fill="#ee3f27"/><circle cx="96" cy="20" r="4" fill="#ff8a70"/>
+    <g class="ag-feuilles">
+      <g class="f1"><rect x="168" y="66" width="30" height="36" rx="3" fill="#fff"/><path d="M173 75h20M173 83h20M173 91h13" stroke="#7fa3ab" stroke-width="3"/></g>
+      <g class="f2"><rect x="172" y="96" width="30" height="36" rx="3" fill="#fff"/><path d="M177 105h20M177 113h20M177 121h13" stroke="#ee6a50" stroke-width="3"/></g>
+      <g class="f3"><rect x="166" y="120" width="30" height="36" rx="3" fill="#fff"/><path d="M171 129h20M171 137h20M171 145h13" stroke="#0aa6a0" stroke-width="3"/></g>
+    </g>
+    <g class="ag-longuevue">
+      <rect x="108" y="98" width="28" height="22" rx="5" fill="#3a2413"/>
+      <rect x="132" y="94" width="30" height="30" rx="4" fill="url(#ag-laiton)"/>
+      <rect x="158" y="89" width="28" height="40" rx="5" fill="url(#ag-laiton)"/><rect x="158" y="89" width="6" height="40" fill="#8a5a12"/>
+      <ellipse cx="186" cy="109" rx="6" ry="20" fill="#bdf1f5"/><ellipse cx="185" cy="103" rx="2" ry="8" fill="#fff"/>
+      <circle cx="148" cy="130" r="14" fill="url(#ag-peau)"/><path d="M139 126q3-6 9-6M144 132q3-5 8-5" class="ag-trait fin"/>
+    </g>
+
+    {% elif role == "grutier" %}
+    {# Docker au casque de chantier, crochet de grue : il range les articles en conteneurs #}
+    <path d="M46 82c-4-62 112-62 108 0q-54 14-108 0z" fill="#f4562f"/>
+    <path d="M46 82c-1-18 5-32 16-40-3 16-2 32 2 45-8-1-13-3-18-5z" fill="#d23d19"/>
+    <path d="M88 36q12-4 24 0v50q-12 2-24 0z" fill="#ff8d5e"/>
+    <path d="M32 80q68 20 136 0c6 6 3 13-6 15q-62 14-124 0c-9-2-12-9-6-15z" fill="#f4562f"/>
+    <path d="M32 80q68 20 136 0 4 4 2 8-70 18-140 0-2-4 2-8z" fill="#ff7448"/>
+    <path d="M62 62h18l-9 12z" fill="#fff" opacity=".9"/>
+    <g class="ag-mg"><circle cx="42" cy="168" r="15" fill="url(#ag-peau)"/><rect x="38" y="138" width="7" height="30" rx="3" fill="#25424a"/><circle cx="41.5" cy="137" r="7" fill="#f4562f"/></g>
+    <g class="ag-pile">
+      <g class="c1"><rect x="138" y="166" width="54" height="22" rx="2" fill="#0aa6a0"/><path d="M147 169v16M156 169v16M165 169v16M174 169v16M183 169v16" stroke="#067a78" stroke-width="3"/></g>
+      <g class="c2"><rect x="138" y="143" width="54" height="22" rx="2" fill="#ffc22e"/><path d="M147 146v16M156 146v16M165 146v16M174 146v16M183 146v16" stroke="#d79a0a" stroke-width="3"/></g>
+      <g class="c3"><rect x="138" y="120" width="54" height="22" rx="2" fill="#2f6fd0"/><path d="M147 123v16M156 123v16M165 123v16M174 123v16M183 123v16" stroke="#1f52a1" stroke-width="3"/></g>
+    </g>
+    <g class="ag-crochet">
+      <path d="M165-34V62" stroke="#25424a" stroke-width="3"/><rect x="157" y="56" width="16" height="12" rx="3" fill="#25424a"/>
+      <path d="M165 68v6c8 0 10 12 0 12-5 0-7-3-7-6" fill="none" stroke="#25424a" stroke-width="4" stroke-linecap="round"/>
+      <g class="ag-colis"><path d="M165 82l-24 12M165 82l24 12" stroke="#25424a" stroke-width="2"/><rect x="138" y="93" width="54" height="22" rx="2" fill="#f4562f"/><path d="M147 96v16M156 96v16M165 96v16M174 96v16M183 96v16" stroke="#bf3615" stroke-width="3"/></g>
+    </g>
+
+    {% elif role == "douanier" %}
+    {# Douanier à la loupe et au tampon : cinq médias ou rien #}
+    <path d="M40 62c-6-44 126-44 120 0l-8 22q-52 14-104 0z" fill="#12355c"/>
+    <path d="M40 62c-1-9 4-16 11-21 4 14 24 20 49 20s45-6 49-20c7 5 12 12 11 21q-60 18-120 0z" fill="#1c4a7d"/>
+    <path d="M47 70q53 16 106 0l-3 15q-50 13-100 0z" fill="#0a2340"/><path d="M48 73q52 15 104 0" stroke="#ffc22e" stroke-width="3" fill="none"/>
+    <path d="M55 84q45 14 90 0c2 8-16 17-45 17s-47-9-45-17z" fill="#07192e"/><path d="M63 90q37 10 74 0" stroke="#3b6290" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M100 38l5.3 10.8 11.9 1.7-8.6 8.4 2 11.9-10.6-5.6-10.6 5.6 2-11.9-8.6-8.4 11.9-1.7z" fill="#ffc22e"/>
+    <g class="ag-coches">
+      <g class="t1"><circle cx="28" cy="12" r="13"/><path d="M22 12l4 5 8-9"/></g><g class="t2"><circle cx="64" cy="0" r="13"/><path d="M58 0l4 5 8-9"/></g>
+      <g class="t3"><circle cx="100" cy="-5" r="13"/><path d="M94-5l4 5 8-9"/></g><g class="t4"><circle cx="136" cy="0" r="13"/><path d="M130 0l4 5 8-9"/></g>
+      <g class="t5"><circle cx="172" cy="12" r="13"/><path d="M166 12l4 5 8-9"/></g>
+    </g>
+    <g class="ag-papier"><rect x="126" y="164" width="62" height="24" rx="3" fill="#fff" transform="skewX(-12) translate(36 0)"/><path d="M140 172h30M137 179h20" stroke="#9db8be" stroke-width="3"/></g>
+    <g class="ag-tampon"><rect x="146" y="158" width="30" height="13" rx="3" fill="#c8351b"/><rect x="155" y="136" width="12" height="24" rx="5" fill="#7c4a1e"/><circle cx="161" cy="140" r="14" fill="url(#ag-peau)"/><path d="M153 135q4-4 9-3M153 142q5-3 11-2" class="ag-trait fin"/></g>
+    <g class="ag-loupe">
+      <path d="M60 130l-22 32" stroke="#7c4a1e" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="77" cy="109" r="26" fill="#dff8fb"/><circle cx="77" cy="110" r="14" fill="#2b1507"/><circle cx="83" cy="103" r="5" fill="#fff"/>
+      <circle cx="77" cy="109" r="26" fill="none" stroke="#a9bcc4" stroke-width="7"/><path d="M58 98q6-12 18-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
+      <circle cx="42" cy="157" r="14" fill="url(#ag-peau)"/><path d="M36 151q5-4 10-1M35 158q6-3 11 0" class="ag-trait fin"/>
+    </g>
+
+    {% elif role == "meteo" %}
+    {# Météorologue au ciré, baromètre en main : il mesure la houle #}
+    <path d="M50 80c-4-62 104-62 100 0q-50 12-100 0z" fill="#0aa6a0"/><path d="M50 80c-1-20 6-34 18-41-5 16-5 31-1 45-7-1-13-2-17-4z" fill="#067a78"/>
+    <path d="M22 90c14-24 142-24 156 0 4 10-20 13-78 8-58 5-82 2-78-8z" fill="#0c8f8c"/><path d="M22 90c14-24 142-24 156 0-30-11-126-11-156 0z" fill="#2cc7bf"/>
+    <g class="ag-ciel">
+      <g class="ag-soleil"><g class="ag-rayons" stroke="#ffc22e" stroke-width="6" stroke-linecap="round"><path d="M100-34v-9M100 20v9M73-7h-9M127-7h9M81-26l-6-6M119-26l6-6M81 12l-6 6M119 12l6 6"/></g><circle cx="100" cy="-7" r="19" fill="#ffc22e"/></g>
+      <g class="ag-nuage"><path d="M72 10a14 14 0 0 1 2-28 20 20 0 0 1 38-5 17 17 0 0 1 18 33z" fill="#e6f1f3"/><g stroke="#2f6fd0" stroke-width="5" stroke-linecap="round"><path class="g1" d="M80 20l-4 10"/><path class="g2" d="M100 20l-4 10"/><path class="g3" d="M120 20l-4 10"/></g></g>
+    </g>
+    <g transform="translate(18 38) scale(.82)">
+      <circle cx="100" cy="176" r="31" fill="url(#ag-laiton)"/><circle cx="100" cy="176" r="25" fill="#fffdf4"/>
+      <g fill="none" stroke-width="6"><path d="M82 181a18.5 18.5 0 0 1 8-20.500" stroke="#0aac23"/><path d="M92 159.500a18.500 18.500 0 0 1 16 0" stroke="#fbb315"/><path d="M110 160.500a18.500 18.500 0 0 1 8 20.500" stroke="#dc3c3d"/></g>
+      <g class="ag-aiguille"><path d="M97 177l3-21 3 21z" fill="#06262e"/></g><circle cx="100" cy="177" r="4" fill="#06262e"/>
+      <circle cx="66" cy="176" r="13" fill="url(#ag-peau)"/><circle cx="134" cy="176" r="13" fill="url(#ag-peau)"/><path d="M62 170q6 0 8 5M138 170q-6 0-8 5" class="ag-trait fin"/>
+    </g>
+
+    {% elif role == "capitaine" %}
+    {# Capitaine à la barbe blanche, plume en main : il tient le journal de bord #}
+    <path d="M64 136c8-9 25-9 36 0 11-9 28-9 36 0-9 9-27 9-36 2-9 7-27 7-36-2z" fill="#fff" class="ag-moustache"/>
+    <path d="M36 60c-6-46 134-46 128 0l-10 22q-54 14-108 0z" fill="#fdfefe"/><path d="M36 60c-1-9 3-16 10-21 4 14 26 22 54 22s50-8 54-22c7 5 11 12 10 21q-64 20-128 0z" fill="#d9e7ea"/>
+    <path d="M44 68q56 17 112 0l-4 17q-52 14-104 0z" fill="#0b2f4a"/><path d="M46 80q54 15 108 0" stroke="#ffc22e" stroke-width="3.500" fill="none"/>
+    <path d="M52 85q48 14 96 0c2 9-17 18-48 18s-50-9-48-18z" fill="#07192e"/><path d="M61 92q39 10 78 0" stroke="#3b6290" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g fill="none" stroke="#ffc22e" stroke-width="4.500" stroke-linecap="round"><path d="M100 46v24M92 52h16M87 61c1 8 7 10 13 10s12-2 13-10"/><circle cx="100" cy="42" r="3.500"/></g>
+    <g class="ag-livre"><path d="M112 156l38 8 38-8v30l-38 8-38-8z" fill="#fffdf4"/><path d="M150 164v30" stroke="#cfbf94" stroke-width="3"/><path d="M112 186l38 8 38-8v5l-38 8-38-8z" fill="#7c4a1e"/>
+      <g class="ag-lignes" fill="none" stroke="#0b2f4a" stroke-width="3" stroke-linecap="round"><path class="l1" d="M119 166l24 5"/><path class="l2" d="M119 174l24 5"/><path class="l3" d="M157 171l24-5"/><path class="l4" d="M157 179l24-5"/></g></g>
+    <g class="ag-plume"><path d="M142 168c4-16 20-46 44-60-2 24-14 46-36 56z" fill="#f4562f"/><path d="M140 174c8-22 22-44 42-62" stroke="#8c2410" stroke-width="2.500" fill="none"/><circle cx="152" cy="158" r="13" fill="url(#ag-peau)"/><path d="M145 152q5-3 10 0M145 159q5-3 10 0" class="ag-trait fin"/></g>
+    {% endif %}
+  </g>
+
+  <g class="ag-z"><text x="150" y="70">z</text><text x="164" y="48">z</text><text x="180" y="22">z</text></g>
+  <g class="ag-fete" fill="#ffc22e">
+    <path class="e1" d="M22 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="e2" d="M180 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#f4562f"/>
+    <path class="e3" d="M176 140l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#0aa6a0"/><path class="e4" d="M24 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#2f6fd0"/>
+  </g>
+  <g class="ag-ko-etoiles" fill="none" stroke="#f4562f" stroke-width="4" stroke-linecap="round"><path d="M40 30c10-12 24-4 18 6s-18 0-8-6M140 22c10-12 24-4 18 6s-18 0-8-6"/></g>
+</svg>

@@ -1,0 +1,130 @@
+/* L'équipage : cinq agents dessinés en emoji.
+   data-etat pilote tout : repos (dort), veille (éveillé), travail (geste du métier), fini (saute de joie), panne (K.-O.) */
+
+.ag { display: block; width: 100%; height: auto; overflow: visible; }
+.ag-ombre { fill: #03222a; opacity: .22; }
+.ag-trait { fill: none; stroke: #4a1f08; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.ag-trait.fin { stroke-width: 3; opacity: .55; }
+.ag-sourcils { stroke-width: 5; }
+.ag-ruban-texte { font: 800 12.5px var(--titre); fill: #ffd76a; text-anchor: middle; letter-spacing: 1.5px; }
+.ag-z text { font: 800 30px var(--titre); fill: currentColor; opacity: 0; }
+.ag-z text:nth-child(2) { font-size: 24px; }
+.ag-z text:nth-child(3) { font-size: 18px; }
+.ag-coches circle { fill: #0aac23; }
+.ag-coches path { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Ce qui ne se montre que dans certains états */
+.ag :is(.y-dort, .y-joie, .y-ko, .b-calme, .b-effort, .b-dort, .b-joie, .b-ko, .ag-z, .ag-fete, .ag-ko-etoiles,
+        .ag-feuilles, .ag-coches, .ag-nuage, .ag-colis) { display: none; }
+.ag:is([data-etat=repos], [data-etat=fini], [data-etat=panne]) :is(.y-ouvert, .ag-sourcils, .ag-longuevue, .ag-loupe) { display: none; }
+.ag[data-etat=repos] :is(.y-dort, .b-dort, .ag-z) { display: inline; }
+.ag[data-etat=veille] .b-calme { display: inline; }
+.ag[data-etat=veille] :is(.ag-longuevue, .ag-loupe) { display: none; }
+.ag[data-etat=travail] :is(.b-effort, .ag-feuilles, .ag-coches, .ag-nuage, .ag-colis) { display: inline; }
+.ag[data-etat=fini] :is(.y-joie, .b-joie, .ag-fete) { display: inline; }
+.ag[data-etat=panne] :is(.y-ko, .b-ko, .ag-ko-etoiles) { display: inline; }
+.ag:not([data-etat=travail]) .ag-crochet { display: none; }
+.ag-sourcils { display: none; }
+
+/* Corps */
+.ag-corps { transform-origin: 100px 180px; }
+.ag-yeux { transform-origin: 100px 109px; }
+.ag-pupilles { transform: translate(var(--px, 0px), var(--py, 0px)); transition: transform .12s ease-out; }
+.ag[data-etat=veille] .ag-corps { animation: ag-flotte 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.ag[data-etat=veille] .ag-yeux, .ag[data-etat=travail] .ag-yeux { animation: ag-cligne 4.6s infinite; animation-delay: var(--d, 0s); }
+.ag[data-etat=repos] .ag-corps { animation: ag-respire 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.ag[data-etat=repos] .ag-z text { animation: ag-z 3.6s ease-out infinite; }
+.ag[data-etat=repos] .ag-z text:nth-child(2) { animation-delay: .7s; }
+.ag[data-etat=repos] .ag-z text:nth-child(3) { animation-delay: 1.4s; }
+.ag[data-etat=fini] .ag-corps { animation: ag-saute .85s cubic-bezier(.3, .1, .3, 1) 4, ag-flotte 3.4s ease-in-out 3.4s infinite; }
+.ag[data-etat=fini] .ag-fete path { transform-box: fill-box; transform-origin: center; animation: ag-scintille 1.5s ease-in-out infinite; }
+.ag-fete .e2 { animation-delay: .3s !important; } .ag-fete .e3 { animation-delay: .6s !important; } .ag-fete .e4 { animation-delay: .9s !important; }
+.ag[data-etat=panne] .ag-corps { animation: ag-tangue 1.6s ease-in-out infinite; }
+.ag[data-etat=panne] .ag-ko-etoiles { transform-origin: 100px 30px; animation: ag-tourniquet 2.4s ease-in-out infinite; }
+
+/* Le Guetteur : balaie l'horizon, les dépêches lui arrivent dans la longue-vue */
+.ag-guetteur[data-etat=travail] .ag-corps { animation: ag-guette 3.2s ease-in-out infinite; }
+.ag-longuevue { transform-origin: 118px 109px; }
+.ag-guetteur[data-etat=travail] .ag-longuevue { animation: ag-balaie 3.2s ease-in-out infinite; }
+.ag-feuilles g { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ag-depeche 2.1s ease-in infinite; }
+.ag-feuilles .f2 { animation-delay: .7s; } .ag-feuilles .f3 { animation-delay: 1.4s; }
+.ag-ruban { transform-origin: 146px 76px; animation: ag-ruban 1.6s ease-in-out infinite alternate; }
+
+/* Le Grutier : empile les conteneurs */
+.ag-grutier[data-etat=travail] .ag-corps { animation: ag-effort 2s ease-in-out infinite; }
+.ag-grutier[data-etat=travail] .ag-mg { transform-origin: 42px 188px; animation: ag-levier 2s ease-in-out infinite; }
+.ag-grutier[data-etat=travail] .ag-crochet { animation: ag-crochet 2s ease-in-out infinite; }
+.ag-grutier[data-etat=travail] .ag-colis { animation: ag-colis 2s steps(1) infinite; }
+.ag-grutier[data-etat=travail] .ag-pile > g { animation: ag-pile 6s steps(1) infinite; }
+.ag-grutier[data-etat=travail] .ag-pile .c1 { animation-name: ag-pile1; }
+.ag-grutier[data-etat=travail] .ag-pile .c2 { animation-name: ag-pile2; }
+.ag-grutier[data-etat=travail] .ag-pile .c3 { animation-name: ag-pile3; }
+
+/* Le Douanier : la loupe passe d'un œil à l'autre, le tampon frappe cinq fois */
+.ag-douanier[data-etat=travail] .ag-loupe { animation: ag-loupe 2.6s ease-in-out infinite; }
+.ag-douanier[data-etat=travail] .ag-tampon { animation: ag-tampon .9s cubic-bezier(.7, 0, .9, .4) infinite; }
+.ag-douanier[data-etat=travail] .ag-corps { animation: ag-coup .9s ease-out infinite; }
+.ag-coches g { transform-box: fill-box; transform-origin: center; animation: ag-coche1 5.4s infinite; }
+.ag-coches .t2 { animation-name: ag-coche2; } .ag-coches .t3 { animation-name: ag-coche3; }
+.ag-coches .t4 { animation-name: ag-coche4; } .ag-coches .t5 { animation-name: ag-coche5; }
+
+/* Le Météorologue : l'aiguille s'affole, le temps change au-dessus de lui */
+.ag-aiguille { transform-origin: 100px 177px; transform: rotate(-58deg); }
+.ag-meteo[data-etat=travail] .ag-aiguille { animation: ag-aiguille 2.8s ease-in-out infinite; }
+.ag-meteo[data-etat=travail] .ag-corps { animation: ag-guette 2.8s ease-in-out infinite; }
+.ag-meteo:not([data-etat=travail]) .ag-ciel { display: none; }
+.ag-soleil { animation: ag-beau 5.6s ease-in-out infinite; }
+.ag-rayons { transform-origin: 100px -7px; animation: ag-tour 9s linear infinite; }
+.ag-nuage { animation: ag-mauvais 5.6s ease-in-out infinite; }
+.ag-nuage path[class^=g] { animation: ag-goutte .7s linear infinite; }
+.ag-nuage .g2 { animation-delay: .22s !important; } .ag-nuage .g3 { animation-delay: .45s !important; }
+
+/* Le Capitaine : écrit son journal en parlant dans sa barbe */
+.ag-capitaine .ag-plume { transform-origin: 150px 166px; }
+.ag-capitaine:not([data-etat=travail]) .ag-plume { transform: translate(26px, 4px) rotate(12deg); }
+.ag-capitaine[data-etat=travail] .ag-plume { animation: ag-plume 2.4s linear infinite; }
+.ag-capitaine[data-etat=travail] .ag-corps { animation: ag-effort 2.4s ease-in-out infinite; }
+.ag-lignes path { stroke-dasharray: 26; }
+.ag-capitaine[data-etat=travail] .ag-lignes path { animation: ag-ecrit 4.8s linear infinite; }
+.ag-capitaine[data-etat=travail] .ag-lignes .l2 { animation-delay: .6s; } .ag-capitaine[data-etat=travail] .ag-lignes .l3 { animation-delay: 1.2s; }
+.ag-capitaine[data-etat=travail] .ag-lignes .l4 { animation-delay: 1.8s; }
+.ag-moustache { transform-origin: 100px 136px; }
+.ag-capitaine[data-etat=travail] .ag-moustache { animation: ag-parle .42s ease-in-out infinite alternate; }
+.ag-capitaine .b-calme, .ag-capitaine .b-effort { transform: translateY(6px); }
+.ag-capitaine .b-joie { transform: translateY(6px); }
+
+@keyframes ag-flotte { 50% { transform: translateY(-5px) rotate(1.5deg); } }
+@keyframes ag-respire { 50% { transform: scale(1.025, .97); } }
+@keyframes ag-cligne { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.06); } }
+@keyframes ag-z { 0% { opacity: 0; transform: translate(-8px, 12px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(8px, -16px); } }
+@keyframes ag-saute { 0%, 100% { transform: scale(1.06, .92); } 45% { transform: translateY(-34px) scale(.96, 1.05); } }
+@keyframes ag-scintille { 0%, 100% { transform: scale(.2) rotate(0); opacity: 0; } 50% { transform: scale(1.15) rotate(40deg); opacity: 1; } }
+@keyframes ag-tangue { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes ag-tourniquet { 0%, 100% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
+@keyframes ag-guette { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+@keyframes ag-balaie { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(14deg); } }
+@keyframes ag-depeche { 0% { opacity: 0; transform: translate(96px, -46px) rotate(50deg); } 25% { opacity: 1; } 75% { opacity: 1; transform: translate(14px, 0) rotate(-8deg); } 100% { opacity: 0; transform: translate(-14px, 4px) scale(.15); } }
+@keyframes ag-ruban { to { transform: rotate(14deg); } }
+@keyframes ag-effort { 0%, 100% { transform: none; } 50% { transform: translateY(3px) scale(1.02, .98); } }
+@keyframes ag-levier { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+@keyframes ag-crochet { 0%, 100% { transform: translateY(-74px); } 46%, 54% { transform: translateY(26px); } }
+@keyframes ag-colis { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes ag-pile1 { 0% { opacity: 0; } 16.6%, 100% { opacity: 1; } }
+@keyframes ag-pile2 { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes ag-pile3 { 0% { opacity: 0; } 83.3%, 100% { opacity: 1; } }
+@keyframes ag-loupe { 0%, 12%, 88%, 100% { transform: none; } 38%, 62% { transform: translateX(46px); } }
+@keyframes ag-tampon { 0%, 100% { transform: translateY(0); } 55% { transform: translateY(-26px) rotate(-6deg); } 92% { transform: translateY(2px); } }
+@keyframes ag-coup { 0% { transform: scale(1.03, .96); } 30%, 100% { transform: none; } }
+@keyframes ag-coche1 { 0%, 14% { opacity: 0; transform: scale(.2); } 18%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ag-coche2 { 0%, 31% { opacity: 0; transform: scale(.2); } 35%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ag-coche3 { 0%, 48% { opacity: 0; transform: scale(.2); } 52%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ag-coche4 { 0%, 64% { opacity: 0; transform: scale(.2); } 68%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ag-coche5 { 0%, 81% { opacity: 0; transform: scale(.2); } 85%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ag-aiguille { 0%, 100% { transform: rotate(-62deg); } 30% { transform: rotate(20deg); } 45% { transform: rotate(-8deg); } 70% { transform: rotate(64deg); } 80% { transform: rotate(52deg); } }
+@keyframes ag-beau { 0%, 40% { opacity: 1; transform: none; } 50%, 90% { opacity: 0; transform: translate(-26px, 18px); } 100% { opacity: 1; transform: none; } }
+@keyframes ag-mauvais { 0%, 40% { opacity: 0; transform: translateX(30px); } 50%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(30px); } }
+@keyframes ag-tour { to { transform: rotate(360deg); } }
+@keyframes ag-goutte { 0% { opacity: 0; transform: translateY(-4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+@keyframes ag-plume { 0% { transform: translate(-28px, -2px); } 12% { transform: translate(-18px, 3px) rotate(4deg); } 25% { transform: translate(-6px, 4px); } 30% { transform: translate(-28px, 6px); } 50% { transform: translate(-6px, 10px) rotate(4deg); } 55% { transform: translate(10px, 4px); } 75% { transform: translate(32px, -2px) rotate(4deg); } 80% { transform: translate(10px, 10px); } 100% { transform: translate(32px, 6px); } }
+@keyframes ag-ecrit { 0% { stroke-dashoffset: 26; } 14%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 26; } }
+@keyframes ag-parle { to { transform: translateY(3px) scaleX(.94); } }

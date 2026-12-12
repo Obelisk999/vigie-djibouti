@@ -1,0 +1,143 @@
+# État de situation — Port de Djibouti
+
+Généré le 2026-12-10 21:15 (UTC) · fenêtre de 7 jours · 218 articles de 141 médias
+
+**Niveau global : ORANGE — score 44.9/100**
+
+## Synthèse
+
+Les rebelles houthis empêchent le passage au détroit de Bab el-Mandeb. Cela augmente les risques pour les navires du port de Djibouti. Les attaques en mer Rouge et en mer Caspienne perturbent les flux maritimes. Le score de risque est de 44,9 sur 100. Sur 14 faits relevés, 2 faits sont confirmés par au moins 5 médias indépendants.
+
+### Points de vigilance
+
+- Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb (en partie confirmé, 3 médias)
+- La guerre iranienne s'étend à la mer Rouge et à la mer Caspienne, le golfe reste calme alors que les États-Unis renoncent aux frappes (en partie confirmé, 3 médias)
+- Une frappe houthie sur le port saoudien de Farasan : ce que l'on sait (en partie confirmé, 3 médias)
+- Des gardes armés sur un vraquier entament un feu de mitraille entre pirates au large du Yémen (en partie confirmé, 3 médias)
+
+### Recommandations
+
+- Capitainerie : Transmettre aux navires attendus les avis UKMTO et JMIC du jour, et leur demander leur route prévue.
+- Sûreté portuaire : Vérifier le niveau ISPS en vigueur avec l'autorité désignée et préparer le passage au niveau supérieur.
+- Capitainerie : Rappeler aux navires en partance pour le golfe d'Aden l'enregistrement volontaire et les bonnes pratiques BMP.
+- Sûreté portuaire : Renforcer la surveillance du mouillage et le contrôle des embarcations qui s'en approchent.
+- Exploitation : Préparer deux plans d'accostage : arrivées groupées et escales annulées.
+- Direction commerciale : Appeler les armateurs des escales à venir : déroutements, surprimes de guerre, besoins de transbordement.
+
+## Scores par catégorie
+
+| Catégorie | Poids | Score /100 | Niveau |
+| --- | --- | --- | --- |
+| Sécurité maritime (mer Rouge, Bab el-Mandeb) | 0.25 | 56.6 | orange |
+| Piraterie (golfe d'Aden, bassin somalien) | 0.15 | 25.4 | vert |
+| Corridor éthiopien | 0.25 | 0.0 | vert |
+| Opérations portuaires | 0.15 | 0.0 | vert |
+| Commerce et fret | 0.10 | 0.0 | vert |
+| Géopolitique et diplomatie | 0.05 | 0.0 | vert |
+| Environnement et météo | 0.05 | 0.0 | vert |
+
+## Événements à risque
+
+### Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb
+
+2026-12-07 · Sécurité maritime (mer Rouge, Bab el-Mandeb) · gravité 5/5 · **Partiel (3 sources)**
+
+Fait rapporté par 3 articles du 07/12 au 10/12.
+
+Sources : [franceinfo.fr](https://news.google.com/rss/articles/CBMi3wFBVV95cUxPcE9ZMDZGY2dqVXBhcDdkbHE3cUY2VzduXzYxbHEyMXZwWmM0eDJ6SE5ocTBPSTRMOUtBaW9CN0dwcXducG1LbnVHN2NfNHFEdGlxTVdrMU9ncXZReGJKQXJkaTVaYWs1QTZ0WW9tTWZTSHg3M2JzU0NYNnVCaHJ1VUpVUzVHblNPYVFid1JPNkdaekJyVFd4WWdWSkVwNUt3YkhaN2hlbjN4RHlPSkhYRDRia1dKMmpqX0N3QS11aEh1NkY2alFONk1Id2NaMWNWTE5peEpRQ0NNbVJlb3hR?oc=5), [substack.com](https://news.google.com/rss/articles/CBMidkFVX3lxTFB2THhlNVVPMWlMUU9rUzVwbWZBdVBEYi1UUmpkczBOdGNfVXpSczBURTlmb3dBUkIxaHJ0cjZqRFVNTVF3R0RMazM0X0tjalVWWHQtWVhwbzBVOUpDZnE3VjI1dXE1S282Z3R4UDFsQVpJc1ZrZ3c?oc=5), [dropsitenews.com](https://news.google.com/rss/articles/CBMijgFBVV95cUxQSjRvLXlMSURyUkl3M1g3d2FEcVdSWTZfS1VfWXZQVGw0RTh1dVB5Yk5JQ3k2aEQwdF9GNXQybHZWQlFoSnp1SFV5NFQtZUJzdDJuNExZLXBSY1lWUU9uTVdKMWpUeUJ3ZE1qSTJyM1JjY3hrRFpINE9LRkFhUkJvVU9ycWpzZ2xRNVVFWTNB?oc=5)
+
+### La guerre iranienne s'étend à la mer Rouge et à la mer Caspienne, le golfe reste calme alors que les États-Unis renoncent aux frappes
+
+2026-12-09 · Sécurité maritime (mer Rouge, Bab el-Mandeb) · gravité 4/5 · **Partiel (3 sources)**
+
+Fait rapporté par 5 articles du 09/12 au 10/12.
+
+Sources : [franceinfo.fr](https://news.google.com/rss/articles/CBMi6gJBVV95cUxPLUk1UjVxYm16ckVCdGJaejJWTWJfeGJ4SDhZNUFZRWdzZU1JYVZsSmU2MVI4bmo2SE9ZUWYxTml0QjJqMERCVW9LbU1yRHo0SDhFSmhHNnhFVGo5a040aDRCTkRxNDRIWDZJTENsbUtFRWhjdDRQRFRoVGpZNHRHSlZ6TENNajM4LUVuaDllbE0tZm9VTUdkdWRRb3VpZjlHVkhoUHE4dUpjNzVLT05uR2NhdmJiTnlpa2dUdC1ka3FyeENBUVozU1E0MHUzM05JRHFMbTdNZGE1T1hqMWtJRkpUdDNjUThoX0tpdFdfUEFaeTJINVJqclotekI1TzRyb0V4aGhVU0pqM1NLZHlRUnFxY2hrQ1VxcWJKcndVS3FUSUNxZTFFdmxqSER4SGxGOFRaanpyc2Q5WjhEbC13MlFkVVJ0TmJWZ203bzJ2MXY5dVgxcmZVYmNpcXUxa1pQRTRZVGZLWl9vdw?oc=5), [energynow.com](https://news.google.com/rss/articles/CBMiswFBVV95cUxNcEJndXMtbHRQb1Q1YnhKMk1vdGtSUG5GWGdDZHRMOUFwbVVDM3V0OHVCTzVhemt2clNmZFFTUjRKa05kdFNLYUNrTU9fQ1dHQnpCLWJ5YzFqazJESlhBOGtCU1F0MlVaVHBzbG5Bcmx3b1ZNS0E3X2pkNTF5TXVIUC1KMVJqNUNHZThmNF83T05jUHN5QzFlMmU1SzBpMkJQVWdUSFJlbGNXUVgxdGJ3cFN1dw?oc=5), [guardian.ng](https://news.google.com/rss/articles/CBMisgFBVV95cUxQVlpFUTMzRUFlQXAxUkhsUEZNRmFUNjNVbnBRR3docks3enBXdE5hM2VKMmhXbzhiQUtzYVFsVWhrWmpkRjRWRzRQZWlFMUtxLURkSUJZV013Q3FRcVBrLUdHQ1pDalNkMkZHME85MEo5ZXFJZHByUnE2ckl6d1ZmU0d0SlNaTU5GRnAwT1loSnQ1MnJjWDhvZ1JkTG80UHQtOXV5U2ppbXNxcDJCb0dvSjln?oc=5)
+
+### Une frappe houthie sur le port saoudien de Farasan : ce que l'on sait
+
+2026-12-06 · Piraterie (golfe d'Aden, bassin somalien) · gravité 3/5 · **Partiel (3 sources)**
+
+Fait rapporté par 3 articles du 06/12 au 10/12.
+
+Sources : [meretmarine.com](https://news.google.com/rss/articles/CBMiogFBVV95cUxPTHA4TGhoalVaMldjRndIWnJpVVBZNXpYcW1panRPZmQxbUpzQ295a3R6R2RWdnpoS1V2S3lXX21XQ2VDSGVwSnpLWlJwRDQ0Q2tKNk04OEhXU3pUenVpaHlMREtZajZERE9WbTFCeGRyMmJsamw0S2hhelJkSFRyTVZWaDgta1cwN05OYVVOUldwM0liam52NWlsUnktR1RxWmc?oc=5), [aroundprague.cz](https://news.google.com/rss/articles/CBMirwFBVV95cUxOak1YYVhLQzdnVjZ2QkRjQXQ2Q0dieDJ3Tmd5TGc1ZUJVejlsbFFBYXctRG5LM2pEUGR4M2dkcWR4X3dUbTZubWhkLWk4T1hUQUN6VG1aR3ctR3plS0ZETU0xMndRZFRHaksyaWlZRjd1RlkyV3RJX0pvbHRfWXA5U1JTWFdsQnFrdmg5RUxTTXFSelZlWVpfZ0tMMm40M1BNZnRkMWJrYlVTWVd6bmtj?oc=5), [coface.fr](https://news.google.com/rss/articles/CBMi2gFBVV95cUxNdE9PbFlWcWFfc20wcGFjLXZJX1VlQWotWFFUcDhxbWVNQWhrZHVoNE5tb3VyT0VQLVhPTjFzcmp3d1ZncVpseUQ1SWdaME5tSzVHcEFVSnpHRXJKeW1XTnhVNUJLSlRoZkJiT1p1MlY5TTlYcjdUWm52b2U1RWZIODNaZExJeVdJOVMwbDg1QUdicWtYNHkzNmxKNHkycjdtTXM1THZrSXNLTFUyUF9DUWo5LTVfcHJtQlZIMnNUdklFQmZzQkhWNmlrOUZhYXNPYXptempCOGRIUQ?oc=5)
+
+### Des gardes armés sur un vraquier entament un feu de mitraille entre pirates au large du Yémen
+
+2026-12-08 · Piraterie (golfe d'Aden, bassin somalien) · gravité 4/5 · **Partiel (3 sources)**
+
+Fait rapporté par 2 articles le 08/12.
+
+Sources : [maritime-executive.com](https://maritime-executive.com/article/armed-guards-on-bulker-exchange-gunfire-with-pirates-off-yemen), [tradewindsnews.com](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUFTLU5WZUhsaGJwa3lyRWs1aUxBeXBaQmtWalFVV1dBN1pRa0tVX01DUk1haDhCNVR6TjVmWkUwcWNEY0FJa3Rzc2Zsc0RVVEpIbG1FMGhfb21NMWxLQ09OS2xYSEZPRFlBRGpaV3c3R0RuWmFjMlV3ZGo0ZVgxT3lRN3BQNTFzaFNfbHlPN2xjaVhtN2EzLUttRjRjNXJPVnplMjJtZjg?oc=5), [dataportuaria.com](https://news.google.com/rss/articles/CBMipAFBVV95cUxOQXpjcmFLa3JLdUt2MG02S3RKTjVjalVFdllqZFVpR3dQQlFMVVc1UGdoS3BtQklOOS1ZWFlWYVhWQnB5TTdaYW9hTDNnN1lUa044ZzFxdVdrYnBYUTVpSkY5LUV4MXg1TXItRzM5VVZDbXZPRlJ5Y2UzZkhxSmF6blN5dUtUS1E4SmY0V1FKb0MzclFISzN4STVoUUNZREQ4aW1UUA?oc=5)
+
+### Arabie saoudite : un port en mer Rouge visé par un missile houthi, selon la coalition
+
+2026-12-05 · Sécurité maritime (mer Rouge, Bab el-Mandeb) · gravité 3/5 · **Partiel (4 sources)**
+
+Fait rapporté par 2 articles le 05/12.
+
+Sources : [mlq.ai](https://news.google.com/rss/articles/CBMirAFBVV95cUxPT1lFMF9tVzNQUWtCaHcwYmxadzNyWUxkeHZUb3JobVNkMGJIZEhHYmVVTVVyQzV3YXhqcXZqRDI2eHE4QWphNXRZa3lOVlhNTndHUFJScHFyTzZoaEZCVWl2NkVTNzBjX0JyNko0X2RPRHZGZFFaeU9aQ21wU25TU29xYTJpczFRQm9XcWRlT2h2WGpCUHktU0RuV1NTZGI4b3ZVNDdxRTVHd3lQ?oc=5), [tvanouvelles.ca](https://news.google.com/rss/articles/CBMivwFBVV95cUxPR0MteDUyY3duWWxmZEhERE9HVVhlRzkxUE5xb25vcXRZVVo0SXU0blM4Z3Jrb1JWcDBRTk9HSGpBcm1LOHVjdHNCQkhIcmNTY0Z5d0VRM3FsN1RrZzFDV2pWd25YYlhhdV9GazhEaHBaRDM4ZnFub3I3Rk5UeGtNZDctQ0xUdDRMSVUtM01kOGREUGVSZktjZEdNSEtXby1qQzJvakVMNUpTSUFUaXBPRUJkYjFxMG5XLXl4Nl9Ccw?oc=5), [rfi.fr](https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSWR2R0F3czlGem91UTM3TDB4SnBZbVBtbk1pMUI4QUJuOHVJdDVjdjBjNnpsdXJnb2xjYjBJMXRiRnlyZkdua1d1QXN5ajNvZUNGNnByQTZDOHRueG5Sd012WGJYdDRRVnE5VGZLZnRZNkl6dEItd0hiNVJxeW0zcTU0MDY1NWpueEtXWlc2eWp2MWVib1RyZm1iTDJHd3Q4aHlkc2F5U2xuVzBBcGRUSjRjMmlzUVlPMG4xTkNpOGJEVE1oVmQ0MVl0NXZ1RUJHR0g3NkJqXzRZdw?oc=5), [bluewin.ch](https://news.google.com/rss/articles/CBMisAFBVV95cUxOZUJFNEV6akdwbC1YOHZFWUtRR2hfYm1CUHpaN0puY3gza0hZWFVGc0FZWVdhMkU3c0JFMGxIU1VpblhoYmVKZVRWZ0NsVjdfWDItM3BObWxjTUhlTE42cGE4a0xhRmFnUWdESm5PLWJ6bGVnWWNSejJHWWlkYUYyTlBlTnNHVlZmWUVWczRRU0NRQXYwUmhMbUdDWS1rTGJ6bHY2djh5cUVuT0NGTlFncg?oc=5)
+
+### Un cargo repousse une attaque au large de la côte du Yémen
+
+2026-12-08 · Sécurité maritime (mer Rouge, Bab el-Mandeb) · gravité 3/5 · **Partiel (3 sources)**
+
+Fait rapporté par 3 articles du 08/12 au 10/12.
+
+Sources : [mereja.com](https://news.google.com/rss/articles/CBMiRkFVX3lxTE5PaUhuTlVUUi1pOWxJZUJxQ2hENUNFUjlhTkNaUnBCNUpocEk2YndSYTJCR2ZsbEw3Ym9KUmtiaTVSR0o2UlE?oc=5), [safety4sea.com](https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMzVxNkxOZXdWZHllbExPMTBOVTZzLUxhTEdJNGRnUzFVazNWMTJzNnYyTGVEcFVESXVhbkZVYjZTVXdabUN6dFJNZ1hqV0R5WFhEdDUtbkdNZnVFcFhOUmlNaExPb0ktRDJmelJnc2V2b3U4N0E3UG1TUlNQRWN2ejRucF9fWXJI?oc=5), [jns.org](https://news.google.com/rss/articles/CBMifEFVX3lxTE4wX2xLX0IxNDRtbHZJamlqWHlZcTRkaVI1S2hzWUFydkFJMmlZM1Zta0k4d1pKeE9rQXFvWWFGRE5nOGFVZVBhOEd4aDQwazVFbnRzaEZCdVEwdjdnMGdtb1R5bG91MkV1d2lHZkVZOVgyLVNpa2xFLXpadmM?oc=5)
+
+## Opportunités
+
+### Djibouti Plans $600 Million Doraleh Port Expansion As Ethiopia Accounts for 97% of Its International Trade
+
+2026-12-05 · Opérations portuaires · gravité 1/5 · **Confirmé (6 sources)**
+
+Fait rapporté par 9 articles du 05/12 au 10/12.
+
+Sources : [allafrica.com](https://allafrica.com/stories/202612100051.html), [ethiopianbusinessreview.net](https://news.google.com/rss/articles/CBMivwFBVV95cUxQOEY2VG5idUNZbkdXX3VKU2VmM25lOFJGcWh5eXN4NnRSTzBlNzMxRGRHY2NxZG56Mm4wV1NMWXVlUm9pb3d3eVRpRDVYQk42V3VYSW9halVadUdlZDFPV1A2bnp5ZzNOXzdSc0dXbnBDQUJUX3FObFlKQmVsdUlBYTJwN2RHcUlWVTJhUnl3REZMMzNBM2tuOHNJdVVfUmFmWElYeml2R1I2c2ZzVWtSOFBycGRrVE5MM2hKdDBVTQ?oc=5), [businessinsider.com](https://news.google.com/rss/articles/CBMi0wFBVV95cUxPdWpEX01LMllHYzRiRU1PeVR0QXZLaHlQMmRFcTJndHBhRHVHdTVZX1JXTm81bnZObkV6NWs4VnFpQmJPdWFxb1pmelhPR2JyVmgySlFxQ3ptMlIzM2tEbzVfMXJWUTllOWxOZGQwZGxiWV9HQmdxekk4ZlhGQUdUOW5RY3U4cEhJaUFuOHJfZlZ5OUxIUEMzWjZhNGxMbjJENFc2ZGQ1cG5XWVZxdWtxTmhFVWdpSlM5Nmk5UU1wS245ekJQZmVVbW9fRzBDckNIdlFz?oc=5), [mereja.com](https://news.google.com/rss/articles/CBMiRkFVX3lxTE9PLVJyZlFpOXFiZTlDajkxZWNNaFQ1bzYzb1JDTXFRWmNIOEpoWTJ0eFFwa0UtVlVoM29nQ1ozeXRlbVBTcGc?oc=5), [splash247.com](https://news.google.com/rss/articles/CBMihgFBVV95cUxOUDBTenBuMUN1bUszZW9kZGg4U1N1OWI2TmVldWZNY2V4Q3Rvd1JJa0JCQnNzUFJGYk5OTzBGUGJpUndER25ZZ05hOWhNN2NPUmwzem00WUhnYjNlb3NnOU45Y09LLWFiYnlFWThQaFlXcUJIRUI4a08xWWd3Tk12RmVlWkctQQ?oc=5), [foodbusinessmea.com](https://news.google.com/rss/articles/CBMitAFBVV95cUxPMlpRcGxEQS1ENmstaTFXZGRiYUE1QnRBRkZmZVBhTkV5NzJOeHpzSkM2cFBaVmtpWE9MU243OVVBV2xaeWpiSXMxVE1zYW82RzF5elhVWXh0SG85SFRjSHNqdURCTzV5ZW1ONzdKRnNZWFFQM3BtY21vb0kyWGVCWTJtQ1N6UENpYlJvdXRROVNBZV92Yk5yanRSS0JOTnkwQVNIQzBFSFRrX3RFbzNvQ1VoM2M?oc=5)
+
+### African Development Fund approves $44.6 million to complete Djibouti leg of Ethiopia power link
+
+2026-12-08 · Corridor éthiopien · gravité 1/5 · **Partiel (3 sources)**
+
+Fait rapporté par 3 articles du 08/12 au 10/12.
+
+Sources : [ethiopianbusinessreview.net](https://news.google.com/rss/articles/CBMiywFBVV95cUxOSVpWWW93QW5RLW1aTjBzUUJUX1F2YVZuTmVLWG9Rc0hGamdGcDV4aEdGbVpIaS1WUGZSNzhuaXBneGMxenk5emhIM2Qwc2I2djJ1eUM4X05rd3ZXMlRfTzFDWjNHdHZ5OVE3eUZlSU1tNGthbXpkZVR3aWUxQWgtYWhZbW9HcUttZmhLMi0wWWhuM01ERE9QZ01LXzIta2xfYkR2ZE14Q3h2akZYbjZ2ZkxCS0lLbEJTOEdQc3lQdWZONUVQMHFrajhsQQ?oc=5), [ethiopiatoday.net](https://news.google.com/rss/articles/CBMi7AFBVV95cUxQYWV0U240MTBDNjJVVXpBdjg5SHhJcktMU19EX2xPTEVubktVb2w1Nk1YUE55X2M2VnMxMzBaMkhtUnI5by1CcGpPNzh4VzZzSU8ydUdmblZuZWJpZnJYbUZ4ZWJ5SkV3WnVDSVZYcmxEYWlJaDNHU0lTRDRGOFBxTWNQMU1LSklQMy1yTlBLWWxhWXl3LUxZbkhCekR4TGRYLVVUYVRpbzA1UUw3R1NPMHdDX1d4ckRHUklOXzVVMk1MQmJsMG5kMm42YWx5UG4tSF9hVmtrV0Jmcnllak5ha1JnTXROUkJIclNvRQ?oc=5), [dawan.africa](https://news.google.com/rss/articles/CBMiqgFBVV95cUxNV09wM1FWYWtHWTZ1cXMyOXRDQlN2NUJZTzhjeWFIbnJCWVN6ZFJJeDRkaFZwQVozVW9mRzlXLXdIcHdTMUhtVHFUajVMZ1M1bEkyWjFjSkxuQ0dCRGJWVFdQRkhNd2thYVdWY3BkSnhQU2JQb0ZZWnRJVnNfSVczeEhXYkIyQk93TFhPUVpvb3hCUEM2TUR3Rmh2QWViT2ZmZ2FmT19xOUNydw?oc=5)
+
+### Suez Canal receipts recover but stay less than half their 2023 peak
+
+2026-12-07 · Commerce et fret · gravité 1/5 · **Partiel (3 sources)**
+
+Fait rapporté par 3 articles du 07/12 au 09/12.
+
+Sources : [container-mag.com](https://news.google.com/rss/articles/CBMipgFBVV95cUxNYzh3YmcwbWswaFE0bjJTYTd2ZUZNMDZhWkNLZVFMN0dodE1kM3ZZZ0FxRFY5Q3NGSms5cVdMT0VaLVZfMzVRdGZNTlpJN3hmWFprOGhTVTIyYm11S3d3ZThRRTFvUGxNLThrTG5TUkI5R3A3UHdoQllDY2dsa1RPcFJNUW1uT1RzSVFhV2E0WTVpR0tWZGxRa1BUQXpuV09qdzRlZUV3?oc=5), [wisevoter.com](https://news.google.com/rss/articles/CBMijAFBVV95cUxOUXFEU2dBTkZJbWNOSk1FWWlnTXpHLVM5Sm5faGUzWmFOUFAzVU4yYWZyZGpMUk05Z0l2LXBVZ281VW9ZaUgtM2YyemdoaUVSX1BOODNrMm1NenZtV0JnS0JMampDTEU3bHIyMzZFRWdMMDhPcklxU2xaRXBkaEZibWx0RHd5dDVQck1Waw?oc=5), [dailyvoa.com](https://news.google.com/rss/articles/CBMinwFBVV95cUxOUmdyc3JXRjRsX00zT2RjMERQRmxBejNlX2ktdU9GcHRSaFcyZ2JxX0xMWUxFaFFHcXQyLXBCUm5EZnAydmlvbDBNa2JtNUJuVWlhR3duai0teW5pbklvSjJXSGY2S01VczhETlBfbDlwQ3djZVNwS0x4aExnQzNnQWtUUl9RNXMtU01MTko3SGd6QVhEa18yQjJFZHdvY2M?oc=5)
+
+## Signaux faibles (moins de 3 sources)
+
+### Marsa Virgo Crew Foils Hijacking as Somali Piracy Threatens Red Sea Shipping Recovery
+
+2026-12-07 · Piraterie (golfe d'Aden, bassin somalien) · gravité 3/5 · **Non confirmé (2 sources)**
+
+Fait rapporté par 2 articles du 07/12 au 08/12.
+
+Sources : [breakbulk.news](https://news.google.com/rss/articles/CBMirgFBVV95cUxQOVNZZ0RZOERTdDNfQWh2blNpcGU1bGJyVFA4QnRjdGNUa21aUWs0WlJKRWhVeC1tOFZwZXZVUWlfeVhOMmN5NFpqQ2hiUXhLRTVtVjNSTFJkZ0szRlYyUk1ZS09ySFM5LTI2YzhzRjhHbjNRYmQwSUY2a3BJMDNGb2ZJMmhsQ1M0N0x5ckxmVWFTbUxSbFJETERKMF8taWlIZ2VkbFhPOThOV3dqSVE?oc=5), [wisevoter.com](https://news.google.com/rss/articles/CBMifEFVX3lxTE9FdW5iS0kwNTFGV0NYWGQtQ0ZER2RwSE85R3ZDVDQ5X082TGVtV2lWYXNRVG1QY0p4cGpkdEZFMmd0NlZLS0I3MVVHUTFXTkhaelNpUUNKdXBoYVVnOTJRZXd6ZVNJNUVmM0tmR2lPcGI4QkQ5STF1YU90OUE?oc=5)
+
+### UK Warship Drone Interception Red Sea Incident: What International Law Says
+
+2026-12-07 · Sécurité maritime (mer Rouge, Bab el-Mandeb) · gravité 3/5 · **Non confirmé (2 sources)**
+
+Fait rapporté par 2 articles du 07/12 au 08/12.
+
+Sources : [diplomacyandlaw.com](https://news.google.com/rss/articles/CBMif0FVX3lxTE9UUXVPcjdHaktXOHZlZTQ4RjltU0FnYno3VF9rTGxuc0JtVV9EMVd3LS11RlZpdWlKMC1TckpWaUFQM2hRZ281dUtEaXRSRm1lbUZDTGVHSW5MQ2NyWDFBTGNyZ0huTWtrX0VqejQ1NUg2LU1pdHBvd3FSV0pVTTA?oc=5), [juancole.com](https://news.google.com/rss/articles/CBMib0FVX3lxTE90SkJrZG16TzNEc2hqekFRYmRvN05QSmZ3M3VCd2tDam5RV05ENUdnT0YtczlSUU9EZ1BUNEk4Wl9hZWtQdXJCMW9jWWI5ZWxRYUhoZG0yaFhZTFFmcHBhY05UXzBGckNqWGlXRE93TQ?oc=5)
+
+### Le terminal pétrolier de Damerjog prêt à transborder ses premières cargaisons
+
+2026-12-08 · Opérations portuaires · gravité 1/5 · **Non confirmé (2 sources)**
+
+Fait rapporté par 2 articles le 08/12.
+
+Sources : [adi.dj](https://news.google.com/rss/articles/CBMiUkFVX3lxTE1nUGVnR1c1OXZfX2lKV3d4d2xrQVlyMEo0c0ViaUZfLWM0U3F3QTl1NjhvSGY4LUVZckNJcmY1dkphM3U1cVFFOUs1aHhkeG1KLXc?oc=5), [capitalethiopia.com](https://news.google.com/rss/articles/CBMitwFBVV95cUxPTW84Y1dLNEdxU1NTaUZIbWE1bW9kRVlEdlhwakh0NndnY2ZuMzIza19ReGZlaTI0UWJnVUhuZWM5aWp1bHA2TVRTZ3VHZW5nYXhFTWQzZlN1ay1GOGFGbnYwbG5QM2swdEVOemdfaU5zSmFPNmJXU1cyTktKYzlhWWxxWjV5YXNMTnlyNkVocHJJLURhYlQzWDhtWDJTYzBqMXdaejQyTTItRzd6XzZidmR5cTJnOW8?oc=5)
+
+## Méthode
+
+Un fait est confirmé à partir de 5 médias indépendants (domaines distincts, agrégateurs et reprises mot pour mot exclus). Sous ce seuil, l'agent relance une recherche ciblée. Score d'un événement = gravité/5 × confirmation × proximité × 0,5^(âge/7 j) ; catégorie = 100 × (1 − ∏(1 − s)) ; global = moyenne pondérée des catégories.

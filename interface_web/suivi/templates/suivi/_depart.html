@@ -1,0 +1,39 @@
+<dialog class="depart" id="depart" aria-labelledby="depart-titre">
+  <div class="tete"><h2 id="depart-titre">Larguer les amarres</h2>
+    <button type="button" class="fermer" data-ferme="depart" aria-label="Fermer">✕</button></div>
+  {% if en_ligne %}
+  <div class="en-ligne">
+    <p>Cette version en ligne présente les analyses déjà faites par l'agent : journal de bord, briefings, fiches, prévisions et rejeu de la crise de 2023.</p>
+    <p class="muet">Une nouvelle analyse demande le modèle local (Ollama). Elle se lance sur le poste du projet, avec lancer_interface.bat.</p>
+    <button type="button" class="bouton" data-ferme="depart">Compris</button>
+  </div>
+  {% else %}
+  <form method="post" action="{% url 'lancer' %}">
+    {% csrf_token %}
+    {% if en_cours %}<p class="alerte">Une analyse est déjà en cours. <a href="{% url 'execution' en_cours %}">La suivre</a></p>{% endif %}
+    <fieldset>
+      <legend>Modèle</legend>
+      <div class="choix">
+        <label><input type="radio" name="fournisseur" value="local" {% if defauts.fournisseur == "local" %}checked{% endif %}><b>Local</b><small>{{ modeles.local }}, gratuit, sans clé</small><small class="sante" id="sante">Vérification d'Ollama…</small></label>
+        <label><input type="radio" name="fournisseur" value="gemini" {% if defauts.fournisseur == "gemini" %}checked{% endif %}><b>Gemini</b><small>{{ modeles.gemini }}, gratuit</small><small class="sante">{{ cles.gemini|yesno:"✓ Clé détectée,✕ Clé absente" }}</small></label>
+        <label><input type="radio" name="fournisseur" value="claude" {% if defauts.fournisseur == "claude" %}checked{% endif %}><b>Claude</b><small>{{ modeles.claude }}, payant</small><small class="sante">{{ cles.claude|yesno:"✓ Clé détectée,✕ Clé absente" }}</small></label>
+      </div>
+    </fieldset>
+    <div>
+      <label class="etiquette" for="jours"><span>Articles des derniers jours</span><output for="jours">{{ defauts.jours }} jours</output></label>
+      <input id="jours" name="jours" type="range" min="1" max="30" value="{{ defauts.jours }}" data-unite="jour">
+    </div>
+    <div>
+      <label class="etiquette" for="min_sources"><span>Médias pour confirmer un fait</span><output for="min_sources">{{ defauts.min_sources }} médias</output></label>
+      <input id="min_sources" name="min_sources" type="range" min="1" max="10" value="{{ defauts.min_sources }}" data-unite="média">
+    </div>
+    <p class="muet">Ce nombre décide si un fait porte le tampon « confirmé ». Il ne change pas le niveau de risque.</p>
+    <div class="cases">
+      <label><input type="checkbox" name="sans_gdelt" checked> Ignorer GDELT (plus rapide)</label>
+      <label><input type="checkbox" name="sans_relance"> Ne pas rechercher de sources supplémentaires</label>
+      <label><input type="checkbox" name="collecte_seule"> Collecter seulement, sans le modèle</label>
+    </div>
+    <button type="submit" class="bouton" {% if en_cours %}disabled{% endif %}>Lancer l'analyse</button>
+  </form>
+  {% endif %}
+</dialog>

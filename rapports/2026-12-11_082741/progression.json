@@ -1,0 +1,36 @@
+{
+ "debut": "2026-12-11T08:27:42+00:00",
+ "maj": "2026-12-11T08:31:30+00:00",
+ "options": {
+  "jours": 30,
+  "min_sources": 10,
+  "collecte_seule": false,
+  "sans_relance": false,
+  "sans_gdelt": true,
+  "fournisseur": "local",
+  "mode": "rapide",
+  "modele": "qwen3:4b-instruct"
+ },
+ "etapes": [
+  "Collecte des articles",
+  "Regroupement en événements (LLM)",
+  "Vérification : règle des sources",
+  "Score de risque",
+  "Synthèse et rapport"
+ ],
+ "pid": 18056,
+ "durees": {
+  "1": 48,
+  "2": 20,
+  "3": 20,
+  "4": 0,
+  "5": 140
+ },
+ "avertissements": [],
+ "etape": 5,
+ "total": 5,
+ "libelle": "Synthèse et rapport",
+ "etat": "termine",
+ "message": "Niveau VERT, score 9.1/100",
+ "fin": "2026-12-11T08:31:30+00:00"
+}

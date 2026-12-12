@@ -1,0 +1,24 @@
+{
+ "debut": "2026-11-29T21:41:20+00:00",
+ "maj": "2026-11-29T21:41:57+00:00",
+ "options": {
+  "jours": 7,
+  "min_sources": 5,
+  "collecte_seule": false,
+  "sans_relance": false,
+  "sans_gdelt": true
+ },
+ "etapes": [
+  "Collecte des articles",
+  "Regroupement en événements (Claude)",
+  "Vérification : règle des sources",
+  "Score de risque",
+  "Synthèse et rapport"
+ ],
+ "etape": 2,
+ "total": 5,
+ "libelle": "Regroupement en événements (Claude)",
+ "etat": "erreur",
+ "message": "TypeError : \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted\"",
+ "fin": "2026-11-29T21:41:57+00:00"
+}

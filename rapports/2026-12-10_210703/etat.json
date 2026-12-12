@@ -1,0 +1,496 @@
+{
+ "meta": {
+  "port": "Port de Djibouti",
+  "genere_le": "2026-12-10 21:07",
+  "jours": 7,
+  "min_sources": 5,
+  "nb_articles": 192,
+  "nb_medias": 123,
+  "modele": "qwen3:4b-instruct",
+  "fournisseur": "local",
+  "mode": "rapide",
+  "avertissements": []
+ },
+ "scores": {
+  "global": 31.9,
+  "niveau": "vert",
+  "categories": {
+   "securite_maritime": {
+    "libelle": "Sécurité maritime (mer Rouge, Bab el-Mandeb)",
+    "poids": 0.25,
+    "score": 43.2,
+    "niveau": "orange"
+   },
+   "corridor_ethiopien": {
+    "libelle": "Corridor éthiopien",
+    "poids": 0.25,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "piraterie": {
+    "libelle": "Piraterie (golfe d'Aden, bassin somalien)",
+    "poids": 0.15,
+    "score": 13.1,
+    "niveau": "vert"
+   },
+   "operations_portuaires": {
+    "libelle": "Opérations portuaires",
+    "poids": 0.15,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "commerce_fret": {
+    "libelle": "Commerce et fret",
+    "poids": 0.1,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "geopolitique": {
+    "libelle": "Géopolitique et diplomatie",
+    "poids": 0.05,
+    "score": 0.0,
+    "niveau": "vert"
+   },
+   "environnement": {
+    "libelle": "Environnement et météo",
+    "poids": 0.05,
+    "score": 0.0,
+    "niveau": "vert"
+   }
+  }
+ },
+ "synthese": {
+  "synthese": "Les conflits en mer augmentent les risques pour les navires. Les attaques pirates et les guerres proches menacent les itinéraires. Le port de Djibouti se développe pour répondre à la croissance commerciale. Le score de risque est de 31,9 sur 100. Sur 14 faits relevés, 2 faits sont confirmés par au moins 5 médias indépendants.",
+  "vigilance": [
+   "Guerre iranienne s'étend au Golfe et à la mer Rouge (en partie confirmé, 3 médias)",
+   "Les Houthis occupent Mocha et menacent la strait de Bab al-Mandab (en partie confirmé, 3 médias)",
+   "Garde armée de bulker tire avec pirates au large de Yemen (en partie confirmé, 3 médias)",
+   "Navire repousse attaque au large de la côte de Yemen (en partie confirmé, 3 médias)"
+  ],
+  "recommandations": [
+   "Capitainerie : Transmettre aux navires attendus les avis UKMTO et JMIC du jour, et leur demander leur route prévue.",
+   "Sûreté portuaire : Vérifier le niveau ISPS en vigueur avec l'autorité désignée et préparer le passage au niveau supérieur.",
+   "Capitainerie : Rappeler aux navires en partance pour le golfe d'Aden l'enregistrement volontaire et les bonnes pratiques BMP.",
+   "Sûreté portuaire : Renforcer la surveillance du mouillage et le contrôle des embarcations qui s'en approchent.",
+   "Exploitation : Préparer deux plans d'accostage : arrivées groupées et escales annulées.",
+   "Direction commerciale : Appeler les armateurs des escales à venir : déroutements, surprimes de guerre, besoins de transbordement."
+  ]
+ },
+ "evenements": [
+  {
+   "titre": "Guerre iranienne s'étend au Golfe et à la mer Rouge",
+   "resume": "Fait rapporté par 5 articles du 09/12 au 10/12.",
+   "categorie": "securite_maritime",
+   "gravite": 4,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-09",
+   "articles": [
+    16,
+    80,
+    91,
+    153,
+    175
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Houthi Blockade Tightens Iran Grip Global",
+   "sources": [
+    "franceinfo.fr",
+    "energynow.com",
+    "guardian.ng"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Houthi Blockade Tightens Iran Grip Global",
+    "candidats": 1,
+    "ajouts": []
+   },
+   "poids": 0.254,
+   "titre_original": "Iran War Spreads to Red Sea and Caspian, Gulf Quiet as US Forgoes Strikes"
+  },
+  {
+   "titre": "Navire repousse attaque au large de la côte de Yemen",
+   "resume": "Fait rapporté par 3 articles du 08/12 au 10/12.",
+   "categorie": "securite_maritime",
+   "gravite": 3,
+   "proximite": "regional",
+   "effet": "risque",
+   "date": "2026-12-08",
+   "articles": [
+    60,
+    134,
+    135
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Boat fires cargo Yemen Mahra coast",
+   "sources": [
+    "mereja.com",
+    "safety4sea.com",
+    "jns.org"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Boat fires cargo Yemen Mahra coast",
+    "candidats": 0,
+    "ajouts": []
+   },
+   "poids": 0.098,
+   "titre_original": "Cargo ship repels attack off Yemen’s coast"
+  },
+  {
+   "titre": "Djibouti étend son port pour servir l’Éthiopie",
+   "resume": "Fait rapporté par 9 articles du 05/12 au 10/12.",
+   "categorie": "operations_portuaires",
+   "gravite": 1,
+   "proximite": "port",
+   "effet": "opportunite",
+   "date": "2026-12-05",
+   "articles": [
+    3,
+    29,
+    31,
+    26,
+    30,
+    27,
+    57,
+    28,
+    62
+   ],
+   "reprises": [
+    29,
+    26
+   ],
+   "contradiction": "",
+   "requete_verification": "Djibouti Plans 600 Million Doraleh Expansion",
+   "sources": [
+    "allafrica.com",
+    "ethiopianbusinessreview.net",
+    "businessinsider.com",
+    "mereja.com",
+    "splash247.com",
+    "foodbusinessmea.com"
+   ],
+   "nb_sources": 6,
+   "statut": "confirme",
+   "poids": 0.0,
+   "titre_original": "Djibouti Plans $600 Million Doraleh Port Expansion As Ethiopia Accounts for 97% of Its International Trade"
+  },
+  {
+   "titre": "Fonds africain finance le raccord éthiopien au Soudan",
+   "resume": "Fait rapporté par 3 articles du 08/12 au 10/12.",
+   "categorie": "corridor_ethiopien",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "opportunite",
+   "date": "2026-12-08",
+   "articles": [
+    47,
+    45,
+    34,
+    194
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "African Development Fund approves 44 6",
+   "sources": [
+    "ethiopianbusinessreview.net",
+    "ethiopiatoday.net",
+    "dawan.africa",
+    "afdb.org"
+   ],
+   "nb_sources": 4,
+   "statut": "partiel",
+   "relance": {
+    "requete": "African Development Fund approves 44 6",
+    "candidats": 1,
+    "ajouts": [
+     194
+    ]
+   },
+   "poids": 0.0,
+   "titre_original": "African Development Fund approves $44.6 million to complete Djibouti leg of Ethiopia power link"
+  },
+  {
+   "titre": "Suez Canal receipts recover but stay less than half their 2023 peak",
+   "resume": "Fait rapporté par 3 articles du 07/12 au 09/12.",
+   "categorie": "commerce_fret",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "opportunite",
+   "date": "2026-12-07",
+   "articles": [
+    99,
+    185,
+    117
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Suez container capacity highest since 2023",
+   "sources": [
+    "container-mag.com",
+    "wisevoter.com",
+    "dailyvoa.com"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "poids": 0.0
+  },
+  {
+   "titre": "Ship traffic through the Bab el-Mandeb Strait week of December 7?",
+   "resume": "Fait rapporté par 3 articles du 04/12 au 05/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "opportunite",
+   "date": "2026-12-04",
+   "articles": [
+    83,
+    82,
+    79
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "al-Mandab traffic hits highest level since",
+   "sources": [
+    "middleeasteye.net",
+    "decrypt.co",
+    "aljazeera.com"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "poids": 0.0
+  },
+  {
+   "titre": "Des avions britanniques abattent un drone en mer Rouge",
+   "resume": "Fait rapporté par 6 articles du 07/12 au 08/12.",
+   "categorie": "securite_maritime",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "neutre",
+   "date": "2026-12-07",
+   "articles": [
+    181,
+    163,
+    168,
+    188,
+    1,
+    165
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "shot down drone British aircraft carrier",
+   "sources": [
+    "worldisraelnews.com",
+    "plataformamedia.com",
+    "airdatanews.com",
+    "ssbcrack.com",
+    "maritime-executive.com",
+    "navylookout.com"
+   ],
+   "nb_sources": 6,
+   "statut": "confirme",
+   "poids": 0.0,
+   "titre_original": "RAF jets shoot down drone heading towards HMS Prince of Wales in Red Sea"
+  },
+  {
+   "titre": "Garde armée de bulker tire avec pirates au large de Yemen",
+   "resume": "Fait rapporté par 2 articles le 08/12.",
+   "categorie": "piraterie",
+   "gravite": 4,
+   "proximite": "regional",
+   "effet": "risque",
+   "date": "2026-12-08",
+   "articles": [
+    0,
+    129,
+    190
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Armed Guards Bulker Exchange Gunfire Pirates",
+   "sources": [
+    "maritime-executive.com",
+    "tradewindsnews.com",
+    "dataportuaria.com"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Armed Guards Bulker Exchange Gunfire Pirates",
+    "candidats": 2,
+    "ajouts": [
+     190
+    ]
+   },
+   "poids": 0.131,
+   "titre_original": "Armed Guards on Bulker Exchange Gunfire with Pirates off Yemen"
+  },
+  {
+   "titre": "Les Houthis occupent Mocha et menacent la strait de Bab al-Mandab",
+   "resume": "Fait rapporté par 2 articles du 07/12 au 08/12.",
+   "categorie": "securite_maritime",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-07",
+   "articles": [
+    158,
+    36,
+    192
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Houthis Seize Mocha Expand Toward al-Mandab",
+   "sources": [
+    "substack.com",
+    "dropsitenews.com",
+    "jamestown.org"
+   ],
+   "nb_sources": 3,
+   "statut": "partiel",
+   "relance": {
+    "requete": "Houthis Seize Mocha Expand Toward al-Mandab",
+    "candidats": 2,
+    "ajouts": [
+     192
+    ]
+   },
+   "poids": 0.156,
+   "titre_original": "Houthis Seize Mocha and Expand War Toward Bab al-Mandab Strait"
+  },
+  {
+   "titre": "Marsa Virgo Crew Foils Hijacking as Somali Piracy Threatens Red Sea Shipping Recovery",
+   "resume": "Fait rapporté par 2 articles du 07/12 au 08/12.",
+   "categorie": "piraterie",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-07",
+   "articles": [
+    130,
+    127
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Marsa Virgo Crew Foils Hijacking Somali",
+   "sources": [
+    "breakbulk.news",
+    "wisevoter.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "relance": {
+    "requete": "Marsa Virgo Crew Foils Hijacking Somali",
+    "candidats": 0,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "UK Warship Drone Interception Red Sea Incident: What International Law Says",
+   "resume": "Fait rapporté par 2 articles du 07/12 au 08/12.",
+   "categorie": "securite_maritime",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-07",
+   "articles": [
+    164,
+    162
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Warship Drone Interception Incident International",
+   "sources": [
+    "diplomacyandlaw.com",
+    "juancole.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "relance": {
+    "requete": "Warship Drone Interception Incident International",
+    "candidats": 0,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Arabie saoudite : un port en mer Rouge visé par un missile houthi, selon la coalition",
+   "resume": "Fait rapporté par 2 articles le 05/12.",
+   "categorie": "securite_maritime",
+   "gravite": 3,
+   "proximite": "zone",
+   "effet": "risque",
+   "date": "2026-12-05",
+   "articles": [
+    114,
+    24
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Farasan pier Riyadh-bound ballistic launch downed",
+   "sources": [
+    "mlq.ai",
+    "tvanouvelles.ca"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "relance": {
+    "requete": "Farasan pier Riyadh-bound ballistic launch downed",
+    "candidats": 0,
+    "ajouts": []
+   },
+   "poids": 0.0
+  },
+  {
+   "titre": "Le terminal pétrolier de Damerjog prêt à transborder ses premières cargaisons",
+   "resume": "Fait rapporté par 2 articles le 08/12.",
+   "categorie": "operations_portuaires",
+   "gravite": 1,
+   "proximite": "port",
+   "effet": "opportunite",
+   "date": "2026-12-08",
+   "articles": [
+    12,
+    32
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Damerjog begin ship-to-ship transshipment operations December",
+   "sources": [
+    "adi.dj",
+    "capitalethiopia.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "poids": 0.0
+  },
+  {
+   "titre": "Ethiopia’s Quest for Sea Access ‘Elusive Sovereignty vs. Commercial Feasibility",
+   "resume": "Fait rapporté par 2 articles du 04/12 au 07/12.",
+   "categorie": "corridor_ethiopien",
+   "gravite": 1,
+   "proximite": "zone",
+   "effet": "opportunite",
+   "date": "2026-12-04",
+   "articles": [
+    63,
+    49
+   ],
+   "reprises": [],
+   "contradiction": "",
+   "requete_verification": "Ethiopia-Djibouti Energy Partnership Regional Economic Integration",
+   "sources": [
+    "hornreview.org",
+    "borkena.com"
+   ],
+   "nb_sources": 2,
+   "statut": "non_confirme",
+   "poids": 0.0
+  }
+ ]
+}

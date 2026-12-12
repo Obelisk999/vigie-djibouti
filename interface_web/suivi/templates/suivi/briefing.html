@@ -1,0 +1,72 @@
+{% extends "suivi/base.html" %}
+{% block titre %}Présentation du {{ date }}, Vigie Djibouti{% endblock %}
+{% block cadre %}
+<a class="bouton petit quitter" href="{% url 'execution' ident %}">✕ Quitter</a>
+<nav class="reperes-vues" id="reperes" aria-label="Vues"></nav>
+<main class="briefing" id="briefing" tabindex="0">
+  <section class="vue scene">
+    {% include "suivi/_ciel.html" %}
+    <div class="vague v1"></div><div class="vague v3 inverse"></div><div class="vague v4"></div>
+    <div class="texte">
+      <p>Port de Djibouti, {{ date }}</p>
+      <h2>{{ meteo.nom }}</h2>
+      <p>{% if incomplet %}Analyse incomplète : une partie des articles n'a pas été lue, le score n'est pas fiable.{% else %}{{ meteo.phrase }}{% endif %}</p>
+      {% if scores and not incomplet %}<h2>{{ scores.global|floatformat:"-1" }} /100</h2>{% endif %}
+    </div>
+  </section>
+  {% for ev in evenements %}
+  <section class="vue {{ ev.effet }}"><div class="texte">
+    <p class="ligne"><span class="mono">{{ forloop.counter }} sur {{ evenements|length }}</span><span>{{ ev.effet_label }}</span><span>{{ ev.categorie_label }}</span></p>
+    <h2>{{ ev.titre }}</h2>
+    <p>{{ ev.resume }}</p>
+    <div class="ligne">
+      {% if ev.statut_aff %}<span class="pastille {{ ev.statut_aff.classe }}"><span class="icone">{{ ev.statut_aff.icone }}</span>{{ ev.statut_aff.label }}</span>{% endif %}
+      <span class="verrous">{% for v in ev.verrous %}<i class="{% if v %}ok{% endif %}"></i>{% endfor %}</span>
+      <span>{{ ev.nb_sources|default:0 }} média{{ ev.nb_sources|pluralize }}, {{ ev.verrous|length }} exigés</span>
+    </div>
+    {% if ev.liens_sources %}<p class="sources">{% for dom, url in ev.liens_sources %}{{ dom }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  </div></section>
+  {% endfor %}
+  {% if trafic.bab %}
+  <section class="vue fin"><div class="texte">
+    <p class="ligne">Navires comptés par PortWatch, jusqu'au {{ trafic.bab.fin_txt }}</p>
+    <h2>{{ trafic.titre }}</h2>
+    <p>{{ trafic.bab.recent_txt }} navires par jour à Bab el-Mandeb, contre {{ trafic.bab.avant_txt }} avant la crise de 2023.</p>
+    {% include "suivi/_flotte.html" %}
+  </div></section>
+  {% endif %}
+  {% if synthese %}
+  <section class="vue fin"><div class="texte">
+    <h2>Recommandations</h2>
+    <ol>{% for r in synthese.recommandations %}<li>{{ r }}</li>{% endfor %}</ol>
+  </div></section>
+  {% endif %}
+</main>
+{% endblock %}
+{% block script %}
+<script>
+(() => {
+  const cadre = document.getElementById("briefing"), nav = document.getElementById("reperes");
+  const vues = [...cadre.querySelectorAll(".vue")];
+  vues.forEach((v, i) => {
+    const a = document.createElement("a");
+    a.href = "#"; a.setAttribute("aria-label", `Vue ${i + 1}`);
+    a.addEventListener("click", (e) => { e.preventDefault(); aller(i); });
+    nav.append(a);
+  });
+  let ici = 0;
+  const aller = (i) => vues[Math.max(0, Math.min(vues.length - 1, i))].scrollIntoView({ behavior: "smooth" });
+  const obs = new IntersectionObserver((vus) => vus.forEach((v) => {
+    v.target.classList.toggle("vu", v.isIntersecting);
+    if (v.isIntersecting) { ici = vues.indexOf(v.target); [...nav.children].forEach((a, i) => a.classList.toggle("ici", i === ici)); }
+  }), { root: cadre, threshold: 0.55 });
+  vues.forEach((v) => obs.observe(v));
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); aller(ici + 1); }
+    if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); aller(ici - 1); }
+    if (e.key === "Escape") location.href = document.querySelector(".quitter").href;
+  });
+  cadre.focus();
+})();
+</script>
+{% endblock %}

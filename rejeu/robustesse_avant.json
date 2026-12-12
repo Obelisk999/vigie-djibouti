@@ -1,0 +1,122 @@
+[
+ {
+  "jours": 1,
+  "medias": 1,
+  "score": 97.1,
+  "niveau": "rouge"
+ },
+ {
+  "jours": 1,
+  "medias": 3,
+  "score": 0.0,
+  "niveau": "vert"
+ },
+ {
+  "jours": 1,
+  "medias": 5,
+  "score": 0.0,
+  "niveau": "vert"
+ },
+ {
+  "jours": 1,
+  "medias": 10,
+  "score": 0.0,
+  "niveau": "vert"
+ },
+ {
+  "jours": 3,
+  "medias": 1,
+  "score": 65.4,
+  "niveau": "rouge"
+ },
+ {
+  "jours": 3,
+  "medias": 3,
+  "score": 42.7,
+  "niveau": "orange"
+ },
+ {
+  "jours": 3,
+  "medias": 5,
+  "score": 22.2,
+  "niveau": "vert"
+ },
+ {
+  "jours": 3,
+  "medias": 10,
+  "score": 22.2,
+  "niveau": "vert"
+ },
+ {
+  "jours": 7,
+  "medias": 1,
+  "score": 70.8,
+  "niveau": "rouge"
+ },
+ {
+  "jours": 7,
+  "medias": 3,
+  "score": 67.9,
+  "niveau": "rouge"
+ },
+ {
+  "jours": 7,
+  "medias": 5,
+  "score": 42.0,
+  "niveau": "orange"
+ },
+ {
+  "jours": 7,
+  "medias": 10,
+  "score": 42.0,
+  "niveau": "orange"
+ },
+ {
+  "jours": 14,
+  "medias": 1,
+  "score": 77.3,
+  "niveau": "rouge"
+ },
+ {
+  "jours": 14,
+  "medias": 3,
+  "score": 48.6,
+  "niveau": "orange"
+ },
+ {
+  "jours": 14,
+  "medias": 5,
+  "score": 28.5,
+  "niveau": "vert"
+ },
+ {
+  "jours": 14,
+  "medias": 10,
+  "score": 28.5,
+  "niveau": "vert"
+ },
+ {
+  "jours": 30,
+  "medias": 1,
+  "score": 37.6,
+  "niveau": "orange"
+ },
+ {
+  "jours": 30,
+  "medias": 3,
+  "score": 9.7,
+  "niveau": "vert"
+ },
+ {
+  "jours": 30,
+  "medias": 5,
+  "score": 9.7,
+  "niveau": "vert"
+ },
+ {
+  "jours": 30,
+  "medias": 10,
+  "score": 6.5,
+  "niveau": "vert"
+ }
+]

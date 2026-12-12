@@ -1,0 +1,12 @@
+# Version en ligne de Vigie Djibouti sur Render (offre gratuite) : consultation des analyses déjà faites.
+services:
+  - type: web
+    name: vigie-djibouti
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements-render.txt && python interface_web/manage.py collectstatic --no-input
+    startCommand: cd interface_web && gunicorn projet.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true

@@ -1,0 +1,30 @@
+[
+ {
+  "nom": "Le Regroupeur",
+  "role": "Deux titres racontent-ils le même fait ?",
+  "valeur": "0,56",
+  "unite": "de F1 sur la crise de 2023, jamais vue",
+  "detail": "0,48 pour un simple seuil. Entraîné sur 22 242 paires de titres. Il réunit à raison 8 fois sur 10, mais rate plus d'une paire sur deux."
+ },
+ {
+  "nom": "Le Classeur",
+  "role": "De quoi parle ce titre ?",
+  "valeur": "87 %",
+  "unite": "des titres utiles retrouvés",
+  "detail": "78 % avec les règles écrites à la main. Entraîné sur 420 titres."
+ },
+ {
+  "nom": "L'alerte",
+  "role": "L'agent voit-il venir une crise ?",
+  "valeur": "2",
+  "unite": "semaines d'avance en 2023",
+  "detail": "Rouge le 10 décembre, chute du trafic la semaine du 18. Une seule crise testée, avec une presse retrouvée après coup."
+ },
+ {
+  "nom": "La prévision",
+  "role": "Combien de navires la semaine prochaine ?",
+  "valeur": "± 2,4",
+  "unite": "navires par jour à Bab el-Mandeb",
+  "detail": "Une moyenne de quatre semaines. Le modèle plus savant que nous avons entraîné ne fait pas mieux : nous gardons le simple."
+ }
+]

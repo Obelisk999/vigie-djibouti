@@ -1,0 +1,102 @@
+
+1/5 Collecte des articles
+  Google News [fr] port de Djibouti                         13 articles
+  Google News [fr] Doraleh                                   1 articles
+  Google News [fr] Djibouti Éthiopie corridor                6 articles
+  Google News [fr] Bab el-Mandeb                            35 articles
+  Google News [fr] golfe d'Aden piraterie                    2 articles
+  Google News [fr] mer Rouge Houthis navires                10 articles
+  Google News [en] Port of Djibouti                         43 articles
+  Google News [en] Doraleh port                              8 articles
+  Google News [en] Djibouti Ethiopia corridor               28 articles
+  Google News [en] Bab el-Mandeb shipping                   53 articles
+  Google News [en] Gulf of Aden piracy                      36 articles
+  Google News [en] Red Sea Houthi shipping                  64 articles
+  GDELT port de Djibouti                                     3 articles
+    GDELT a refusé « Doraleh » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  GDELT Doraleh                                              0 articles
+    GDELT a refusé « Djibouti Éthiopie corridor » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  GDELT Djibouti Éthiopie corridor                           0 articles
+  GDELT Bab el-Mandeb                                       19 articles
+    GDELT a refusé « golfe d'Aden piraterie » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  GDELT golfe d'Aden piraterie                               0 articles
+    GDELT a refusé « mer Rouge Houthis navires » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  GDELT mer Rouge Houthis navires                            0 articles
+  GDELT Port of Djibouti                                     3 articles
+    GDELT a refusé « Doraleh port » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  GDELT Doraleh port                                         0 articles
+    GDELT a refusé « Djibouti Ethiopia corridor » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  GDELT Djibouti Ethiopia corridor                           0 articles
+    GDELT a refusé « Bab el-Mandeb shipping » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  GDELT Bab el-Mandeb shipping                               0 articles
+    GDELT a refusé « Gulf of Aden piracy » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  GDELT Gulf of Aden piracy                                  0 articles
+  GDELT Red Sea Houthi shipping                             10 articles
+  RSS gcaptain.com                                           0 articles
+  RSS maritime-executive.com                                 3 articles
+  RSS splash247.com                                          0 articles
+  RSS hellenicshippingnews.com                               0 articles
+  RSS allafrica.com                                          2 articles
+    279 articles uniques, 183 médias distincts
+
+2/5 Regroupement en événements (LLM)
+    94 articles utiles sur 279
+    14 événements
+
+3/5 Vérification : règle des sources
+
+  Relance (2 sources) : Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb
+  Relance Google News [en] Houthis Seize Mocha Mandab        4 articles
+  Relance Google News [fr] rebelles houthis Yémen Mandeb     9 articles
+    GDELT a refusé « Houthis Seize Mocha Mandab » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  Relance GDELT Houthis Seize Mocha Mandab                   0 articles
+    2 -> 3 sources, statut : partiel
+
+  Relance (3 sources) : Nouvelle tentative de piraterie dans le golfe d’Aden
+  Relance Google News [en] Armed Bulker Pirates Yemen       10 articles
+  Relance Google News [fr] Nouvelle tentative piraterie Aden    1 articles
+  Relance GDELT Armed Bulker Pirates Yemen                   0 articles
+    3 -> 4 sources, statut : partiel
+
+  Relance (2 sources) : Arabie saoudite : un port en mer Rouge visé par un missile houthi, selon la coalition
+  Relance Google News [en] Houthis Claim Strikes Jeddah     53 articles
+  Relance Google News [fr] Arabie saoudite visé missile     45 articles
+    GDELT a refusé « Houthis Claim Strikes Jeddah » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  Relance GDELT Houthis Claim Strikes Jeddah                 0 articles
+    2 -> 7 sources, statut : partiel
+
+  Relance (2 sources) : Marsa Virgo Crew Foils Hijacking as Somali Piracy Threatens Red Sea Shipping Recovery
+  Relance Google News [en] Marsa Virgo Rises Piracy          3 articles
+  Relance GDELT Marsa Virgo Rises Piracy                     0 articles
+    2 -> 3 sources, statut : partiel
+
+  Relance (2 sources) : Somali pirates hijack UAE ship from Yemen
+  Relance Google News [en] Somali pirates Yemen Aden        14 articles
+  Relance GDELT Somali pirates Yemen Aden                    0 articles
+    2 -> 4 sources, statut : partiel
+
+  Relance (2 sources) : Iran War Spreads to Red Sea and Caspian, Gulf Quiet as US Forgoes Strikes
+  Relance Google News [en] Iran Spreads accuses Houthis      5 articles
+  Relance GDELT Iran Spreads accuses Houthis                 0 articles
+    2 -> 3 sources, statut : partiel
+
+  Relance (2 sources) : Armed security team repels attack on cargo ship off Yemen
+  Relance Google News [en] Boat Armed cargo Yemen           22 articles
+    GDELT a refusé « Boat Armed cargo Yemen » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  Relance GDELT Boat Armed cargo Yemen                       0 articles
+    2 -> 2 sources, statut : non_confirme
+
+  Relance (6 sources) : Djibouti plans US$600M Doraleh container terminal expansion in June 2027
+  Relance Google News [en] Djibouti Plans Doraleh Expansion    7 articles
+    GDELT a refusé « Djibouti Plans Doraleh Expansion » : Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.
+  Relance GDELT Djibouti Plans Doraleh Expansion             0 articles
+    6 -> 7 sources, statut : partiel
+    Partiel : 11, Non confirmé : 3
+
+4/5 Score de risque
+    score global 44.6/100, niveau ORANGE
+
+5/5 Synthèse et rapport
+    Traduction refusée : Des pirates somaliens détourner un navire de l'Émirat du Yémen
+
+Rapport : C:\Users\abdou\Desktop\MASTER 2\SEMESTRE 1\AI Sectorielle, Secteur portuaire\Projet\agent_djibouti\rapports\2026-12-10_213320\rapport.html

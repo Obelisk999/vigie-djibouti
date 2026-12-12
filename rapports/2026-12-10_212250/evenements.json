@@ -1,0 +1,437 @@
+[
+ {
+  "titre": "Les rebelles houthis du Yémen s'emparent du détroit stratégique de Bab el-Mandeb",
+  "resume": "Fait rapporté par 3 articles du 07/12 au 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 5,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-07",
+  "articles": [
+   17,
+   179,
+   55
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Houthis Mocha Yemen Mandab",
+  "requete_fr": "rebelles houthis Yémen Mandeb",
+  "sources": [
+   "franceinfo.fr",
+   "substack.com",
+   "dropsitenews.com"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Houthis Mocha Yemen Mandab",
+   "candidats": 10,
+   "ajouts": []
+  },
+  "poids": 0.26
+ },
+ {
+  "titre": "La guerre iranienne s'étend à la mer Rouge et à la mer Caspienne, le golfe reste calme alors que les États-Unis renoncent aux frappes",
+  "resume": "Fait rapporté par 5 articles du 09/12 au 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 4,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-09",
+  "articles": [
+   16,
+   100,
+   111,
+   174,
+   196
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Tells Houthi Iran Global",
+  "requete_fr": "instrument stratégique pression Mandeb",
+  "sources": [
+   "franceinfo.fr",
+   "energynow.com",
+   "guardian.ng"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Tells Houthi Iran Global",
+   "candidats": 12,
+   "ajouts": []
+  },
+  "poids": 0.254,
+  "titre_original": "Iran War Spreads to Red Sea and Caspian, Gulf Quiet as US Forgoes Strikes"
+ },
+ {
+  "titre": "Nouvelle tentative de piraterie dans le golfe d’Aden",
+  "resume": "Fait rapporté par 3 articles le 08/12.",
+  "categorie": "piraterie",
+  "gravite": 4,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-08",
+  "articles": [
+   0,
+   150,
+   43,
+   239
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Armed Bulker Pirates Yemen",
+  "requete_fr": "Nouvelle tentative piraterie Aden",
+  "sources": [
+   "maritime-executive.com",
+   "tradewindsnews.com",
+   "meretmarine.com",
+   "dataportuaria.com"
+  ],
+  "nb_sources": 4,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Armed Bulker Pirates Yemen",
+   "candidats": 3,
+   "ajouts": [
+    239
+   ]
+  },
+  "poids": 0.23
+ },
+ {
+  "titre": "Frappe houthie sur le port saoudien de Farasan : ce que l’on sait",
+  "resume": "Fait rapporté par 3 articles du 05/12 au 06/12.",
+  "categorie": "securite_maritime",
+  "gravite": 4,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-05",
+  "articles": [
+   31,
+   137,
+   216,
+   243
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Farasan pier Riyadh bound",
+  "requete_fr": "Frappe houthie saoudien Farasan",
+  "sources": [
+   "aroundprague.cz",
+   "mlq.ai",
+   "tvanouvelles.ca",
+   "echoroukonline.com"
+  ],
+  "nb_sources": 4,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Farasan pier Riyadh bound",
+   "candidats": 5,
+   "ajouts": [
+    243
+   ]
+  },
+  "poids": 0.171
+ },
+ {
+  "titre": "Cargo ship repels attack off Yemen’s coast",
+  "resume": "Fait rapporté par 3 articles du 08/12 au 10/12.",
+  "categorie": "securite_maritime",
+  "gravite": 3,
+  "proximite": "regional",
+  "effet": "risque",
+  "date": "2026-12-08",
+  "articles": [
+   80,
+   155,
+   156
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "cargo repels attack Yemen",
+  "requete_fr": "",
+  "sources": [
+   "mereja.com",
+   "safety4sea.com",
+   "jns.org"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "relance": {
+   "requete": "cargo repels attack Yemen",
+   "candidats": 4,
+   "ajouts": []
+  },
+  "poids": 0.098
+ },
+ {
+  "titre": "Le port de Damerjog, à Djibouti, va commencer les opérations de transbordage",
+  "resume": "Fait rapporté par 9 articles du 05/12 au 10/12.",
+  "categorie": "operations_portuaires",
+  "gravite": 1,
+  "proximite": "port",
+  "effet": "opportunite",
+  "date": "2026-12-05",
+  "articles": [
+   3,
+   48,
+   50,
+   45,
+   49,
+   46,
+   77,
+   47,
+   94
+  ],
+  "reprises": [
+   48,
+   45
+  ],
+  "contradiction": "",
+  "requete_verification": "Djibouti Plans Doraleh Expansion",
+  "requete_fr": "",
+  "sources": [
+   "allafrica.com",
+   "ethiopianbusinessreview.net",
+   "businessinsider.com",
+   "mereja.com",
+   "splash247.com",
+   "foodbusinessmea.com"
+  ],
+  "nb_sources": 6,
+  "statut": "confirme",
+  "poids": 0.0,
+  "titre_original": "Djibouti’s Damerjog port to begin transhipment operations"
+ },
+ {
+  "titre": "Canal de Suez : le trafic maritime bondit de 80",
+  "resume": "Fait rapporté par 4 articles du 07/12 au 10/12.",
+  "categorie": "commerce_fret",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "opportunite",
+  "date": "2026-12-07",
+  "articles": [
+   121,
+   206,
+   139,
+   210,
+   266
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Suez Canal Aden Jeddah",
+  "requete_fr": "Canal Suez trafic maritime",
+  "sources": [
+   "container-mag.com",
+   "wisevoter.com",
+   "dailyvoa.com",
+   "coface.fr",
+   "elestrechodigital.com"
+  ],
+  "nb_sources": 5,
+  "statut": "confirme",
+  "relance": {
+   "requete": "Suez Canal Aden Jeddah",
+   "candidats": 9,
+   "ajouts": [
+    266
+   ]
+  },
+  "poids": 0.0
+ },
+ {
+  "titre": "RAF jets shoot down drone heading towards HMS Prince of Wales in Red Sea",
+  "resume": "Fait rapporté par 7 articles du 07/12 au 08/12.",
+  "categorie": "securite_maritime",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "neutre",
+  "date": "2026-12-07",
+  "articles": [
+   29,
+   1,
+   186,
+   202,
+   184,
+   189,
+   209
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Prince down Wales Drone",
+  "requete_fr": "porte avions britannique Prince",
+  "sources": [
+   "opex360.com",
+   "maritime-executive.com",
+   "navylookout.com",
+   "worldisraelnews.com",
+   "plataformamedia.com",
+   "airdatanews.com",
+   "ssbcrack.com"
+  ],
+  "nb_sources": 7,
+  "statut": "confirme",
+  "poids": 0.0
+ },
+ {
+  "titre": "Marsa Virgo Crew Foils Hijacking as Somali Piracy Threatens Red Sea Shipping Recovery",
+  "resume": "Fait rapporté par 2 articles du 07/12 au 08/12.",
+  "categorie": "piraterie",
+  "gravite": 3,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-07",
+  "articles": [
+   151,
+   148
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Marsa Virgo Rises Piracy",
+  "requete_fr": "",
+  "sources": [
+   "breakbulk.news",
+   "wisevoter.com"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "relance": {
+   "requete": "Marsa Virgo Rises Piracy",
+   "candidats": 0,
+   "ajouts": []
+  },
+  "poids": 0.0
+ },
+ {
+  "titre": "Comment les drones à bas prix ont changé la guerre maritime au Yémen, en Iran et en Ukraine",
+  "resume": "Fait rapporté par 2 articles du 07/12 au 08/12.",
+  "categorie": "securite_maritime",
+  "gravite": 3,
+  "proximite": "zone",
+  "effet": "risque",
+  "date": "2026-12-07",
+  "articles": [
+   185,
+   183,
+   255
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Warship Cheap Drone Yemen",
+  "requete_fr": "",
+  "sources": [
+   "diplomacyandlaw.com",
+   "juancole.com",
+   "aa.com.tr"
+  ],
+  "nb_sources": 3,
+  "statut": "partiel",
+  "relance": {
+   "requete": "Warship Cheap Drone Yemen",
+   "candidats": 12,
+   "ajouts": [
+    255
+   ]
+  },
+  "poids": 0.156,
+  "titre_original": "How Cheap Drones Changed Maritime War in Yemen, Iran and Ukraine"
+ },
+ {
+  "titre": "Le terminal pétrolier de Damerjog prêt à transborder ses premières cargaisons",
+  "resume": "Fait rapporté par 2 articles le 08/12.",
+  "categorie": "operations_portuaires",
+  "gravite": 1,
+  "proximite": "port",
+  "effet": "opportunite",
+  "date": "2026-12-08",
+  "articles": [
+   12,
+   51
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Damerjog begin transshipment operations",
+  "requete_fr": "terminal pétrolier Damerjog prêt",
+  "sources": [
+   "adi.dj",
+   "capitalethiopia.com"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "poids": 0.0
+ },
+ {
+  "titre": "The Ethiopia-Djibouti Energy Partnership and Regional Economic Integration",
+  "resume": "Fait rapporté par 2 articles du 04/12 au 07/12.",
+  "categorie": "corridor_ethiopien",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "opportunite",
+  "date": "2026-12-04",
+  "articles": [
+   82,
+   68
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Ethiopia Quest Djibouti Energy",
+  "requete_fr": "",
+  "sources": [
+   "hornreview.org",
+   "borkena.com"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "poids": 0.0
+ },
+ {
+  "titre": "African Development Fund approves $44.6 million to complete Djibouti leg of Ethiopia power link",
+  "resume": "Fait rapporté par 2 articles du 09/12 au 10/12.",
+  "categorie": "corridor_ethiopien",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "opportunite",
+  "date": "2026-12-09",
+  "articles": [
+   66,
+   64
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "African Development Fund Djibouti",
+  "requete_fr": "",
+  "sources": [
+   "ethiopianbusinessreview.net",
+   "ethiopiatoday.net"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "poids": 0.0
+ },
+ {
+  "titre": "Bab al-Mandab ship traffic hits highest level since December 2023",
+  "resume": "Fait rapporté par 2 articles du 05/12 au 07/12.",
+  "categorie": "securite_maritime",
+  "gravite": 1,
+  "proximite": "zone",
+  "effet": "opportunite",
+  "date": "2026-12-05",
+  "articles": [
+   22,
+   103
+  ],
+  "reprises": [],
+  "contradiction": "",
+  "requete_verification": "Mandab traffic hits highest",
+  "requete_fr": "Ministère Transports Travaux Mandeb",
+  "sources": [
+   "saba.ye",
+   "middleeasteye.net"
+  ],
+  "nb_sources": 2,
+  "statut": "non_confirme",
+  "poids": 0.0
+ }
+]

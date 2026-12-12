@@ -1,0 +1,26 @@
+{
+ "debut": "2026-12-10T18:50:26+00:00",
+ "maj": "2026-12-10T19:17:38+00:00",
+ "options": {
+  "jours": 7,
+  "min_sources": 5,
+  "collecte_seule": false,
+  "sans_relance": false,
+  "sans_gdelt": true,
+  "fournisseur": "local",
+  "modele": "qwen3:4b-instruct"
+ },
+ "etapes": [
+  "Collecte des articles",
+  "Regroupement en événements (LLM)",
+  "Vérification : règle des sources",
+  "Score de risque",
+  "Synthèse et rapport"
+ ],
+ "avertissements": [],
+ "etape": 3,
+ "total": 5,
+ "libelle": "Vérification : règle des sources",
+ "etat": "interrompu",
+ "message": "Arrêtée pour libérer le PC."
+}

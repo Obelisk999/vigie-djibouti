@@ -1,0 +1,7 @@
+anthropic>=1.0
+google-genai>=3.0
+feedparser>=6.0
+requests>=2.31
+tldextract>=5.1
+django>=5.2
+numpy>=2.0
