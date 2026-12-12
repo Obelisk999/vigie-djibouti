@@ -188,7 +188,7 @@
     if (!ligne) return;
     try {
       const s = await (await fetch("/sante/", { cache: "no-store" })).json();
-      ligne.textContent = !s.ollama ? "✕ Ollama est fermé : ouvrez l'application Ollama"
+      ligne.textContent = !s.ollama ? (s.probleme ? `✕ ${s.probleme}` : "✕ Ollama est fermé : ouvrez l'application Ollama")
         : s.modele_installe ? "✓ Ollama est prêt" : `✕ Modèle absent : lancez « ollama pull ${s.modele} »`;
     } catch (e) { ligne.textContent = "État d'Ollama inconnu"; }
   }

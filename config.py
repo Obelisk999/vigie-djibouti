@@ -97,7 +97,7 @@ FOURNISSEUR = "local"     # "local" (Ollama, sans clé), "gemini" (GEMINI_API_KE
 # Modèle local (Ollama). Pour passer du PC à un serveur GPU loué, deux lignes à changer :
 #   PROFIL_LOCAL = "gpu"   et   OLLAMA_URL = "http://127.0.0.1:11435"  (tunnel SSH vers le serveur)
 PROFIL_LOCAL = os.environ.get("PROFIL_LOCAL", "pc")
-OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").strip().rstrip("/")   # tolère un espace ou un retour collé avec
 OLLAMA_ESSAIS = 3         # Ollama plante parfois quand la mémoire manque : on réessaie avant de perdre un lot
 OLLAMA_PAUSE_S = 15
 MODELE_LOCAL = ""         # vide : le modèle du profil ; sinon force un modèle installé dans Ollama

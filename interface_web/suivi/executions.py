@@ -15,6 +15,7 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import requests
 from django.conf import settings
@@ -261,10 +262,20 @@ def navires_au_port() -> dict:
 def sante_ollama() -> dict:
     """Ollama répond-il, et le modèle du profil est-il installé ?"""
     modele = AGENT.MODELE_LOCAL or AGENT.profil_local()["modele"]
+    hote = urlsplit(AGENT.OLLAMA_URL).hostname or "?"     # jamais le jeton
     try:
-        noms = [m["name"] for m in requests.get(f"{AGENT.OLLAMA_URL}/api/tags", timeout=8).json().get("models", [])]
-    except (requests.RequestException, ValueError):
-        return {"ollama": False, "modele_installe": False, "modele": modele}
+        r = requests.get(f"{AGENT.OLLAMA_URL}/api/tags", timeout=8)
+        if r.status_code != 200:
+            probleme = {401: "le tunnel refuse le jeton : recollez l'adresse affichée par lancer_tunnel.bat",
+                        530: "le tunnel est fermé : relancez lancer_tunnel.bat"}.get(r.status_code, f"réponse {r.status_code} de {hote}")
+            return {"ollama": False, "modele_installe": False, "modele": modele, "probleme": probleme}
+        noms = [m["name"] for m in r.json().get("models", [])]
+    except requests.exceptions.InvalidURL:
+        return {"ollama": False, "modele_installe": False, "modele": modele, "probleme": "adresse OLLAMA_URL mal formée"}
+    except requests.Timeout:
+        return {"ollama": False, "modele_installe": False, "modele": modele, "probleme": f"{hote} ne répond pas à temps"}
+    except (requests.RequestException, ValueError) as exc:
+        return {"ollama": False, "modele_installe": False, "modele": modele, "probleme": f"{hote} injoignable ({type(exc).__name__})"}
     return {"ollama": True, "modele_installe": modele in noms or f"{modele}:latest" in noms, "modele": modele}
 
 
