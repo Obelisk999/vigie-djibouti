@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hmac
 import json
 import re
+import time
 from datetime import datetime, timezone
 from urllib.parse import urlencode
 
@@ -70,11 +72,21 @@ def _meteo(code: str | None) -> dict:
     return {"mer": cle, "nom": METEO[cle][0], "phrase": METEO[cle][1]}
 
 
+def _choix() -> list[str]:
+    """Les modèles proposés : en ligne, Gemini, et les modèles locaux seulement si le tunnel vers le PC est réglé."""
+    if not settings.EN_LIGNE:
+        return ["local", "gemini", "claude"]
+    return ["gemini", "local"] if settings.OLLAMA_DISTANT else ["gemini"]
+
+
 def _formulaire() -> dict:
     """Ce dont a besoin la fenêtre de lancement, présente sur toutes les pages."""
     return {
         "cles": ex.cles_disponibles(),
-        "defauts": {"jours": ex.AGENT.JOURS, "min_sources": ex.AGENT.MIN_SOURCES, "fournisseur": ex.AGENT.FOURNISSEUR},
+        "analyses": not settings.EN_LIGNE or bool(settings.CODE_ACCES),
+        "choix": _choix(),
+        "defauts": {"jours": ex.AGENT.JOURS, "min_sources": ex.AGENT.MIN_SOURCES,
+                    "fournisseur": "gemini" if settings.EN_LIGNE else ex.AGENT.FOURNISSEUR},
         "modeles": {"local": ex.AGENT.MODELE_LOCAL or ex.AGENT.profil_local()["modele"],
                     "gemini": ex.AGENT.MODELE_GEMINI, "claude": ex.AGENT.MODELE_CLAUDE},
         "en_cours": ex.execution_en_cours(),
@@ -319,8 +331,8 @@ def satellite(request):
 
 def question(request):
     """« Demander à la Vigie » : les faits de la dernière analyse qui répondent à une question."""
-    if settings.EN_LIGNE:
-        return JsonResponse({"erreur": "Sur la version en ligne, cette fonction n'est pas disponible : elle demande le modèle local de l'agent."})
+    if settings.EN_LIGNE and not settings.OLLAMA_DISTANT:
+        return JsonResponse({"erreur": "Sur la version en ligne, cette fonction demande les modèles locaux : allumez le tunnel vers le PC du projet."})
     q = request.GET.get("q", "").strip()[:200]
     ident = next((e["id"] for e in ex.lister() if e["score"] is not None and not e["incomplet"]), None)
     if len(q) < 3 or not ident:
@@ -347,7 +359,7 @@ def epreuve(request):
         "avant": grille(p["avant"] or []), "apres": grille(p["apres"] or []), "mesures": p["mesures"], "medias": (1, 3, 5, 10), **_formulaire()})
 
 
-EN_LIGNE_MSG = "Version en ligne : on y consulte les analyses déjà faites. Une nouvelle analyse se lance sur le poste du projet, avec le modèle local."
+EN_LIGNE_MSG = "Version en ligne : les analyses ne sont pas encore ouvertes (code d'accès non réglé). On y consulte les analyses déjà faites."
 
 
 def sante(request):
@@ -358,7 +370,14 @@ def sante(request):
 @require_POST
 def lancer(request):
     if settings.EN_LIGNE:
-        return redirect(f"{reverse('accueil')}?{urlencode({'erreur': EN_LIGNE_MSG})}")
+        if not settings.CODE_ACCES:
+            return redirect(f"{reverse('accueil')}?{urlencode({'erreur': EN_LIGNE_MSG})}")
+        if not hmac.compare_digest(request.POST.get("code", "").encode(), settings.CODE_ACCES.encode()):
+            time.sleep(2)   # freine les essais au hasard
+            return redirect(f"{reverse('accueil')}?{urlencode({'erreur': 'Code d’accès incorrect : aucune analyse lancée.'})}")
+    fournisseur = request.POST.get("fournisseur", ex.AGENT.FOURNISSEUR)
+    if fournisseur not in _choix():
+        fournisseur = _choix()[0]
 
     def entier(nom: str, defaut: int, mini: int, maxi: int) -> int:
         try:
@@ -373,7 +392,7 @@ def lancer(request):
             sans_gdelt="sans_gdelt" in request.POST,
             sans_relance="sans_relance" in request.POST,
             collecte_seule="collecte_seule" in request.POST,
-            fournisseur=request.POST.get("fournisseur", ex.AGENT.FOURNISSEUR),
+            fournisseur=fournisseur,
         )
     except RuntimeError as exc:
         return redirect(f"{reverse('accueil')}?{urlencode({'erreur': str(exc)})}")

@@ -128,6 +128,7 @@ dialog.depart[open] { animation: leve .5s var(--sortie); } dialog.depart[open]::
 .depart .fermer { border: 0; background: var(--ecume); width: 38px; height: 38px; border-radius: 50%; font-size: 1.15rem; cursor: pointer; transition: transform .3s var(--sortie); flex: none; }
 .depart .fermer:hover { transform: rotate(90deg); }
 .depart form, .depart .en-ligne { padding: .6rem 1.6rem 1.6rem; display: grid; gap: 1.1rem; }
+.depart input[type="password"] { width: 100%; box-sizing: border-box; padding: .7rem .9rem; border: 2px solid var(--trait); border-radius: 12px; background: var(--blanc); color: var(--encre); font: inherit; } .depart input[type="password"]:focus { outline: none; border-color: var(--encre); }
 .depart fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .depart legend, .depart .etiquette { font-weight: 700; padding: 0; margin-bottom: .45rem; display: flex; justify-content: space-between; width: 100%; }
 .choix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
 @media (max-width: 560px) { .choix { grid-template-columns: minmax(0, 1fr); } }

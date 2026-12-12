@@ -262,7 +262,7 @@ def sante_ollama() -> dict:
     """Ollama répond-il, et le modèle du profil est-il installé ?"""
     modele = AGENT.MODELE_LOCAL or AGENT.profil_local()["modele"]
     try:
-        noms = [m["name"] for m in requests.get(f"{AGENT.OLLAMA_URL}/api/tags", timeout=2).json().get("models", [])]
+        noms = [m["name"] for m in requests.get(f"{AGENT.OLLAMA_URL}/api/tags", timeout=8).json().get("models", [])]
     except (requests.RequestException, ValueError):
         return {"ollama": False, "modele_installe": False, "modele": modele}
     return {"ollama": True, "modele_installe": modele in noms or f"{modele}:latest" in noms, "modele": modele}

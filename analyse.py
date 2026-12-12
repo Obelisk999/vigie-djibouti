@@ -65,7 +65,7 @@ def _ollama_appel(systeme: str, contenu: str, schema: dict, trace: dict) -> str:
             return _ollama_essai(systeme, contenu, schema, trace)
         except (PanneOllama, requests.RequestException) as exc:
             panne = exc if isinstance(exc, PanneOllama) else PanneOllama(
-                f"Ollama ne répond pas à {config.OLLAMA_URL} : ouvrez l'application Ollama (ou le tunnel SSH), "
+                f"Ollama ne répond pas à {config.OLLAMA_URL.split('@')[-1]} : ouvrez l'application Ollama (ou le tunnel), "
                 "puis relancez.")
             if essai == config.OLLAMA_ESSAIS:
                 raise panne from exc

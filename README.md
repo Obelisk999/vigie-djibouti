@@ -105,6 +105,23 @@ Puis ouvrir http://127.0.0.1:8000/.
 
 Tout est servi en local (polices comprises) ; « Couper les animations » se trouve en bas de page.
 
+### Version en ligne (Render)
+
+Le site est aussi hébergé sur Render, offre gratuite : https://vigie-djibouti.onrender.com (réglages dans `render.yaml`).
+Render n'a pas assez de mémoire pour Ollama : en ligne, l'agent analyse avec Gemini, ou avec les modèles locaux de ce PC par un tunnel.
+Les variables se règlent dans Render (service vigie-djibouti, Environment) ; chaque changement redémarre le site.
+
+| Variable | Rôle |
+|---|---|
+| `VIGIE_CODE` | code d'accès demandé pour lancer une analyse ; sans lui, le site reste en consultation |
+| `GEMINI_API_KEY` | clé gratuite de Google AI Studio (aistudio.google.com) |
+| `OLLAMA_URL` | facultatif : l'adresse affichée par `lancer_tunnel.bat` |
+
+Modèles locaux en ligne : installer une fois cloudflared (`winget install --id Cloudflare.cloudflared`), ouvrir Ollama, double-cliquer sur `lancer_tunnel.bat` et coller l'adresse affichée dans `OLLAMA_URL`.
+Le relais n'accepte que les requêtes portant le jeton tiré à chaque lancement, et refuse le téléchargement ou la suppression de modèles. L'adresse change à chaque lancement ; le PC doit rester allumé.
+
+Le disque de Render n'est pas permanent : une analyse faite en ligne disparaît quand le site s'endort (15 minutes sans visite) ou redémarre. Un envoi sur la branche `main` du dépôt redéploie le site.
+
 ## Pipeline
 
 1. `collecte.py` : Google News (français, anglais, arabe, somali), GDELT, flux RSS maritimes ; dédoublonnage.

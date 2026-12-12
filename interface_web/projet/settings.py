@@ -18,6 +18,10 @@ ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 if HOTE := os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
     ALLOWED_HOSTS.append(HOTE)
     CSRF_TRUSTED_ORIGINS = [f"https://{HOTE}"]
+# En ligne, lancer une analyse demande ce code, choisi par le propriétaire dans Render : sans lui, pas d'analyse
+CODE_ACCES = os.environ.get("VIGIE_CODE", "")
+# Les modèles locaux en ligne : l'Ollama du PC du projet, joint par le tunnel (tunnel_ollama.py)
+OLLAMA_DISTANT = bool(os.environ.get("OLLAMA_URL"))
 
 INSTALLED_APPS = ["django.contrib.staticfiles", "suivi"]
 
