@@ -1,4 +1,4 @@
-"""Collecte des articles : Google News (RSS), GDELT DOC 2.0 (API JSON) et flux RSS directs."""
+"""Collecte des articles : Google News (RSS), Bing News quand Google refuse, GDELT DOC 2.0 (API JSON) et flux RSS directs."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from datetime import date, datetime, timedelta, timezone
-from urllib.parse import quote_plus, urlparse
+from urllib.parse import parse_qs, quote_plus, urlparse
 
 import feedparser
 import requests
@@ -29,7 +29,7 @@ class Article:
     media: str        # nom lisible du média
     date: str         # ISO 8601, UTC
     resume: str
-    origine: str      # google_news | gdelt | rss
+    origine: str      # google_news | bing_news | gdelt | rss
     langue: str = ""
     id: int = -1
 
@@ -76,10 +76,13 @@ LOCALES = {"fr": "hl=fr&gl=FR&ceid=FR:fr", "en": "hl=en-US&gl=US&ceid=US:en", "a
 
 
 _google = threading.Lock()     # deux demandes ne partent jamais en même temps
+_google_refuse = threading.Event()   # Google refuse ce serveur (cas des hébergeurs comme Render) : on passe par Bing News
 
 
 def google_news(requete: str, langue: str, jours: int, periode: tuple[date, date] | None = None) -> list[Article]:
     """Les articles des derniers jours, ou ceux d'une période passée (du premier jour inclus au dernier exclu)."""
+    if _google_refuse.is_set() and not periode:
+        return bing_news(requete, langue, jours)
     quand = f"after:{periode[0]}+before:{periode[1]}" if periode else f"when:{jours}d"
     url = f"https://news.google.com/rss/search?q={quote_plus(requete)}+{quand}&{LOCALES[langue]}"
     with _google:
@@ -88,6 +91,11 @@ def google_news(requete: str, langue: str, jours: int, periode: tuple[date, date
     if reponse.status_code == 429:
         time.sleep(8)
         reponse = _get(url)
+    if reponse.status_code in (429, 503) and not periode:
+        if not _google_refuse.is_set():
+            _google_refuse.set()
+            print("    Google News refuse ce serveur : les recherches passent par Bing News.", flush=True)
+        return bing_news(requete, langue, jours)
     reponse.raise_for_status()  # sans cela, un refus de Google passerait pour « aucun article »
     flux = feedparser.parse(reponse.content)
     articles = []
@@ -109,6 +117,37 @@ def google_news(requete: str, langue: str, jours: int, periode: tuple[date, date
             date=d.isoformat(),
             resume=_texte_brut(e.get("summary", "")),
             origine="google_news",
+            langue=langue,
+        ))
+    return articles
+
+
+# --- Bing News --------------------------------------------------------------
+
+MARCHES_BING = {"fr": "fr-FR", "en": "en-US", "ar": "ar-EG", "so": "en-US"}
+
+
+def bing_news(requete: str, langue: str, jours: int) -> list[Article]:
+    """Le secours de Google News : moins d'articles, mais chacun donne l'adresse et le nom du média d'origine."""
+    intervalle = "7" if jours <= 1 else "8" if jours <= 7 else "9"     # 24 h, 7 jours ou 30 jours
+    reponse = _get("https://www.bing.com/news/search",
+                   params={"q": requete, "format": "rss", "mkt": MARCHES_BING[langue], "qft": f'interval="{intervalle}"'})
+    reponse.raise_for_status()
+    articles = []
+    for e in feedparser.parse(reponse.content).entries:
+        d = _date_entree(e)
+        if not _recent(d, jours):
+            continue
+        lien = e.get("link", "")
+        url = parse_qs(urlparse(lien).query).get("url", [lien])[0]   # Bing passe par une redirection : on garde l'adresse du média
+        articles.append(Article(
+            titre=e.get("title", "").strip(),
+            url=url,
+            domaine=domaine_de(url),
+            media=e.get("news_source") or domaine_de(url),
+            date=d.isoformat(),
+            resume=_texte_brut(e.get("summary", "")),
+            origine="bing_news",
             langue=langue,
         ))
     return articles
