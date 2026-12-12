@@ -65,9 +65,12 @@ def rappeler(evenements: list[dict], par_id: dict, jour: date) -> list[dict]:
     faits = [f for f in m["faits"] if limite <= f["vu_le"] <= jour.isoformat()]
     if not faits and not m["refuses"]:
         return []
-    rapide._preparer([t for f in (*faits, *m["refuses"]) for t in f["titres"]] + [t for ev in evenements for t in _titres(ev, par_id)])
+    tous = [t for f in (*faits, *m["refuses"]) for t in f["titres"]] + [t for ev in evenements for t in _titres(ev, par_id)]
+    rapide._preparer(tous)
     if rapide._lexical:
         return []       # sans modèle d'empreintes, on ne sait pas reconnaître un fait : mieux vaut ne rien ajouter
+    if not rapide._centres:
+        rapide._centrer(tous)   # avec Gemini ou Claude, le regroupement n'est pas passé par rapide.py
     retrouves = set()
     for ev in evenements:
         titres = _titres(ev, par_id)
