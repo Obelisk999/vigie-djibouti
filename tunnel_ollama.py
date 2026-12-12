@@ -11,12 +11,14 @@ from __future__ import annotations
 import base64
 import hmac
 import http.client
+import queue
 import re
 import secrets
 import shutil
 import subprocess
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -95,19 +97,33 @@ def main() -> int:
 
     serveur = ThreadingHTTPServer(("127.0.0.1", PORT), Relais)
     threading.Thread(target=serveur.serve_forever, daemon=True).start()
-    tunnel = subprocess.Popen([exe, "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{PORT}"],
+    # http2 passe par le port 443 : certains réseaux bloquent QUIC, le protocole par défaut de cloudflared
+    tunnel = subprocess.Popen([exe, "tunnel", "--no-autoupdate", "--protocol", "http2", "--url", f"http://127.0.0.1:{PORT}"],
                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
     print("Ouverture du tunnel (quelques secondes)...")
-    adresse = None
-    for ligne in tunnel.stderr:
+    lignes: queue.Queue = queue.Queue()
+    threading.Thread(target=lambda: [lignes.put(l) for l in tunnel.stderr] + [lignes.put(None)], daemon=True).start()
+    adresse, relie, erreurs, fin = None, False, [], time.monotonic() + 90
+    while not relie and time.monotonic() < fin:
+        try:
+            ligne = lignes.get(timeout=1)
+        except queue.Empty:
+            continue
+        if ligne is None:
+            break
         if m := re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", ligne):
             adresse = m.group(0)
-            break
-    if not adresse:
+        relie = "Registered tunnel connection" in ligne
+        if " ERR " in ligne:
+            erreurs.append(ligne.strip())
+    if not (adresse and relie):
         print("Le tunnel ne s'est pas ouvert. Vérifiez la connexion Internet, puis relancez.")
+        for e in erreurs[-3:]:
+            print("   ", e[:200])
+        tunnel.terminate()
         serveur.shutdown()
         return 1
-    threading.Thread(target=lambda: [None for _ in tunnel.stderr], daemon=True).start()   # vide les messages de cloudflared
+    threading.Thread(target=lambda: [lignes.get() for _ in iter(int, 1)], daemon=True).start()   # vide les messages de cloudflared
 
     print()
     print("Tunnel ouvert. Dans Render (vigie-djibouti, Environment), donnez à OLLAMA_URL la valeur :")
