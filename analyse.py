@@ -203,6 +203,14 @@ def _gemini_appel(systeme: str, contenu: str, schema: dict, niveau: str, trace: 
                 raise
             print(f"    Quota Gemini atteint, nouvel essai dans {config.GEMINI_ATTENTE_QUOTA_S} s", flush=True)
             time.sleep(config.GEMINI_ATTENTE_QUOTA_S)
+        except errors.ServerError as exc:   # 500, 503 : Google est surchargé, c'est en général passager
+            if essai == config.GEMINI_ESSAIS:
+                raise
+            pause = config.GEMINI_ATTENTE_SURCHARGE_S * essai
+            print(f"    Gemini surchargé ({exc.code}), essai {essai + 1}/{config.GEMINI_ESSAIS} dans {pause} s", flush=True)
+            if SUIVI:
+                SUIVI(f"Gemini surchargé, nouvel essai dans {pause} s")
+            time.sleep(pause)
 
     candidat = reponse.candidates[0] if reponse.candidates else None
     parties = (candidat.content.parts if candidat and candidat.content else None) or []

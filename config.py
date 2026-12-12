@@ -139,7 +139,8 @@ REFLEXION_GEMINI_ANALYSE = "medium"       # minimal | low | medium | high
 REFLEXION_GEMINI_VERIFICATION = "low"
 GEMINI_PAUSE_S = 5                        # délai minimal entre deux appels
 GEMINI_ATTENTE_QUOTA_S = 60               # attente après une erreur 429, puis nouvel essai
-GEMINI_ESSAIS = 3
+GEMINI_ATTENTE_SURCHARGE_S = 20           # après une erreur 503 (Google surchargé) : 20 s, puis 40, 60, 80
+GEMINI_ESSAIS = 5
 
 MAX_ARTICLES_LLM = 250    # plafond d'articles envoyés au LLM par exécution
 MAX_TOKENS = 16000
