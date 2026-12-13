@@ -2,6 +2,8 @@
 
 La presse ne parle presque jamais de météo à Djibouti : c'était un angle mort de l'agent. Quatre services publics, gratuits et sans clé :
   - Open-Meteo : vent, vagues et poussière, mesurés et prévus ;
+  - MET Norway (institut météorologique norvégien) : la météo de secours, quand Open-Meteo refuse le serveur
+    (la version en ligne partage son adresse avec beaucoup d'autres sites, et Open-Meteo limite les appels par adresse) ;
   - USGS : les séismes (Djibouti est posé sur le rift de l'Afar) ;
   - NASA GIBS : la région vue du ciel, photographiée chaque jour par le satellite NOAA-20.
 
@@ -22,6 +24,9 @@ DOSSIER = Path(__file__).resolve().parent / "rapports" / "capteurs"
 DUREE_CACHE_S = 30 * 60
 PORT, DETROIT = (11.60, 43.14), (12.60, 43.33)
 FUSEAU = "Africa/Djibouti"
+DUREE_CACHE_PANNE_S = 5 * 60          # une météo manquante est redemandée plus tôt
+AGENT_HTTP = {"User-Agent": "vigie-djibouti/1.0 (+https://vigie-djibouti.onrender.com)"}   # MET Norway exige un nom d'application
+FACTEUR_RAFALE = 1.4                  # MET Norway ne donne pas les rafales hors de Scandinavie : rafale estimée = vent moyen x 1,4 (valeur courante en mer)
 
 # Seuils d'alerte, choisis par nous et à valider avec la capitainerie : (gêne, perturbation, arrêt probable)
 SEUILS = {"rafale": (25, 34, 48), "vague": (1.5, 2.5, 4.0), "poussiere": (200, 400, 800), "seisme": (4.5, 5.5, 6.5)}
@@ -33,7 +38,7 @@ _CIELS = ((0, "Ciel dégagé", "soleil"), (2, "Peu nuageux", "soleil-nuage"), (3
 
 
 def _json(url: str, **params) -> dict:
-    r = requests.get(url, params=params, timeout=15)
+    r = requests.get(url, params=params, timeout=15, headers=AGENT_HTTP)
     r.raise_for_status()
     return r.json()
 
@@ -53,10 +58,54 @@ def _meteo() -> dict:
         "heure": c["time"][11:16], "temperature": round(c["temperature_2m"]), "vent": round(c["wind_speed_10m"]), "rafale": round(c["wind_gusts_10m"]),
         "cap": round(c["wind_direction_10m"]), "direction": _VENTS[round(c["wind_direction_10m"] / 45) % 8], "humidite": round(c["relative_humidity_2m"]),
         "visibilite": round(min(c.get("visibility") or 0, 24000) / 1000), "ciel": ciel(c["weather_code"])[0], "icone": ciel(c["weather_code"])[1],
-        "jour": bool(c["is_day"]),
+        "jour": bool(c["is_day"]), "source": "Open-Meteo",
         "prevision": [{"date": x, "ciel": ciel(w)[0], "icone": ciel(w)[1], "temperature": round(t), "rafale": round(g)}
                       for x, w, t, g in zip(j["time"], j["weather_code"], j["temperature_2m_max"], j["wind_gusts_10m_max"])],
     }
+
+
+_SYMBOLES = (("thunder", "Orage", "orage"), ("showers", "Averses", "pluie"), ("rain", "Pluie", "pluie"), ("sleet", "Pluie", "pluie"),
+             ("fog", "Brume", "brume"), ("cloudy", "Couvert", "nuage"), ("partlycloudy", "Peu nuageux", "soleil-nuage"),
+             ("fair", "Peu nuageux", "soleil-nuage"), ("clearsky", "Ciel dégagé", "soleil"))
+
+
+def _ciel_met(symbole: str) -> tuple[str, str]:
+    base = symbole.split("_")[0]
+    return next(((nom, icone) for cle, nom, icone in _SYMBOLES if cle in base and (cle != "cloudy" or base == "cloudy")), ("Peu nuageux", "soleil-nuage"))
+
+
+def _meteo_met() -> dict:
+    """La même mesure que _meteo(), lue chez MET Norway."""
+    d = _json("https://api.met.no/weatherapi/locationforecast/2.0/compact", lat=PORT[0], lon=PORT[1])
+    serie = d["properties"]["timeseries"]
+    local = lambda x: datetime.fromisoformat(x["time"].replace("Z", "+00:00")) + timedelta(hours=3)    # Djibouti : UTC+3, sans heure d'été
+    symbole = lambda x: next((x["data"][k]["summary"]["symbol_code"] for k in ("next_1_hours", "next_6_hours", "next_12_hours") if k in x["data"]), "fair_day")
+    noeuds = lambda x: x["data"]["instant"]["details"]["wind_speed"] * 1.94384
+    maintenant, c = serie[0], serie[0]["data"]["instant"]["details"]
+    jours: dict[str, list] = {}
+    for x in serie:
+        jours.setdefault(local(x).date().isoformat(), []).append(x)
+    prevision = []
+    for jour, points in list(jours.items())[:5]:
+        midi = min(points, key=lambda x: abs(local(x).hour - 12))
+        ciel = _ciel_met(symbole(midi))
+        prevision.append({"date": jour, "ciel": ciel[0], "icone": ciel[1],
+                          "temperature": round(max(x["data"]["instant"]["details"]["air_temperature"] for x in points)),
+                          "rafale": round(max(map(noeuds, points)) * FACTEUR_RAFALE)})
+    ciel, heure = _ciel_met(symbole(maintenant)), local(maintenant)
+    return {
+        "heure": heure.strftime("%H:%M"), "temperature": round(c["air_temperature"]), "vent": round(noeuds(maintenant)),
+        "rafale": round(noeuds(maintenant) * FACTEUR_RAFALE), "cap": round(c["wind_from_direction"]),
+        "direction": _VENTS[round(c["wind_from_direction"] / 45) % 8], "humidite": round(c["relative_humidity"]), "visibilite": None,
+        "ciel": ciel[0], "icone": ciel[1], "jour": 6 <= heure.hour < 18, "prevision": prevision, "source": "MET Norway",
+    }
+
+
+def _cause(e: Exception) -> str:
+    """Pourquoi un service n'a pas répondu, en peu de mots (affiché sous la météo)."""
+    if isinstance(e, requests.HTTPError) and e.response is not None:
+        return "trop d'appels depuis ce serveur (429)" if e.response.status_code == 429 else f"erreur {e.response.status_code}"
+    return "délai dépassé" if isinstance(e, requests.Timeout) else type(e).__name__
 
 
 def _mer(lieu: tuple[float, float]) -> dict:
@@ -120,18 +169,25 @@ def relever(force: bool = False) -> dict:
     try:
         garde = json.loads(cache.read_text(encoding="utf-8"))
         age = (datetime.now(timezone.utc) - datetime.fromisoformat(garde["releve_le"])).total_seconds()
-        if not force and age < DUREE_CACHE_S:
+        if not force and age < (DUREE_CACHE_S if garde.get("meteo") else DUREE_CACHE_PANNE_S):
             return garde
     except (OSError, ValueError, KeyError):
         pass
-    resultat, pannes = {}, []
+    resultat, pannes, causes = {}, [], {}
     for nom, fonction, args in (("meteo", _meteo, ()), ("mer", _mer, (DETROIT,)), ("air", _air, ()), ("seismes", _seismes, ())):
         try:
             resultat[nom] = fonction(*args)
-        except (requests.RequestException, KeyError, ValueError, TypeError):
+        except (requests.RequestException, KeyError, ValueError, TypeError) as e:
+            causes[nom] = _cause(e)
+            if nom == "meteo":
+                try:
+                    resultat[nom] = _meteo_met()
+                    continue
+                except (requests.RequestException, KeyError, ValueError, TypeError, IndexError) as e2:
+                    causes[nom] += f" ; secours MET Norway : {_cause(e2)}"
             resultat[nom] = [] if nom == "seismes" else None
             pannes.append(nom)
-    resultat |= {"alertes": _alertes(resultat["meteo"], resultat["mer"], resultat["air"], resultat["seismes"]), "pannes": pannes,
+    resultat |= {"alertes": _alertes(resultat["meteo"], resultat["mer"], resultat["air"], resultat["seismes"]), "pannes": pannes, "causes": causes,
                  "satellite": satellite(), "releve_le": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if len(pannes) < 4:
         cache.write_text(json.dumps(resultat, ensure_ascii=False, indent=1), encoding="utf-8")
