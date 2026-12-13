@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import api, views
 
 urlpatterns = [
     path("", views.accueil, name="accueil"),
@@ -19,4 +19,14 @@ urlpatterns = [
     path("execution/<str:ident>/decider/", views.decider, name="decider"),
     path("execution/<str:ident>/signer/", views.signer, name="signer"),
     path("execution/<str:ident>/rapport/", views.rapport_html, name="rapport_html"),
+    # L'API de l'application mobile (suivi/api.py)
+    path("api/accueil/", api.accueil),
+    path("api/capteurs/", api.capteurs),
+    path("api/navires/", api.navires),
+    path("api/analyses/", api.analyses),
+    path("api/analyses/<str:ident>/", api.analyse),
+    path("api/analyses/<str:ident>/statut/", api.statut),
+    path("api/question/", api.question),
+    path("api/epreuve/", api.epreuve),
+    path("api/lancer/", api.lancer),
 ]

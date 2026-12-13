@@ -1,0 +1,76 @@
+// Vigie Djibouti, l'application : l'état du port de Djibouti à partir de l'actualité.
+// Elle lit le site Vigie Djibouti (interface_web) par son API : /api/accueil/, /api/capteurs/, /api/navires/…
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'api.dart';
+import 'ecrans/analyses.dart';
+import 'ecrans/epreuve.dart';
+import 'ecrans/meteo.dart';
+import 'ecrans/navires.dart';
+import 'ecrans/port.dart';
+import 'theme.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Api.charger();
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent));
+  runApp(const Vigie());
+}
+
+class Vigie extends StatelessWidget {
+  const Vigie({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Vigie Djibouti',
+      debugShowCheckedModeBanner: false,
+      theme: theme(),
+      home: const Navigation(),
+    );
+  }
+}
+
+class Navigation extends StatefulWidget {
+  const Navigation({super.key});
+  @override
+  State<Navigation> createState() => _NavigationState();
+}
+
+class _NavigationState extends State<Navigation> {
+  int _onglet = 0;
+  // Chaque onglet est construit à sa première visite, puis gardé.
+  final _vus = <int>{0};
+
+  static const _ecrans = [EcranPort(), EcranMeteo(), EcranNavires(), EcranAnalyses(), EcranEpreuve()];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(children: [
+        for (var i = 0; i < _ecrans.length; i++)
+          if (_vus.contains(i))
+            AnimatedOpacity(
+              opacity: _onglet == i ? 1 : 0,
+              duration: const Duration(milliseconds: 280),
+              child: IgnorePointer(ignoring: _onglet != i, child: TickerMode(enabled: _onglet == i, child: _ecrans[i])),
+            ),
+      ]),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _onglet,
+        onDestinationSelected: (i) => setState(() {
+          _onglet = i;
+          _vus.add(i);
+        }),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.anchor_outlined), selectedIcon: Icon(Icons.anchor), label: 'Le port'),
+          NavigationDestination(icon: Icon(Icons.wb_sunny_outlined), selectedIcon: Icon(Icons.wb_sunny), label: 'Météo'),
+          NavigationDestination(icon: Icon(Icons.directions_boat_outlined), selectedIcon: Icon(Icons.directions_boat), label: 'Navires'),
+          NavigationDestination(icon: Icon(Icons.fact_check_outlined), selectedIcon: Icon(Icons.fact_check), label: 'Analyses'),
+          NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'Épreuve'),
+        ],
+      ),
+    );
+  }
+}
