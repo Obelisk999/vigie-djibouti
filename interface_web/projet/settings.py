@@ -23,7 +23,8 @@ if HOTE := os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
 _FICHIER_COMPTES = AGENT_DIR / "comptes.txt"
 COMPTES_TEXTE = os.environ.get("VIGIE_COMPTES") or (_FICHIER_COMPTES.read_text(encoding="utf-8") if _FICHIER_COMPTES.exists() else "")
 # VIGIE_PRIVE=1 : les visiteurs sans compte ne voient plus rien (par défaut, la lecture reste ouverte)
-LECTURE_PUBLIQUE = os.environ.get("VIGIE_PRIVE") != "1"
+# Site réservé aux comptes : la page de connexion vient avant tout le reste. VIGIE_PUBLIC=1 rouvrirait la lecture aux visiteurs.
+LECTURE_PUBLIQUE = os.environ.get("VIGIE_PUBLIC") == "1"
 # Les modèles locaux en ligne : l'Ollama du PC du projet, joint par le tunnel (tunnel_ollama.py)
 OLLAMA_DISTANT = bool(os.environ.get("OLLAMA_URL"))
 

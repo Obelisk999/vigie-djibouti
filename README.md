@@ -107,7 +107,7 @@ Tout est servi en local (polices comprises) ; « Couper les animations » se tro
 
 ### Comptes et rôles
 
-Le site sert quatre métiers du port (capitainerie, sûreté, exploitation, direction commerciale). Chacun se connecte (bouton « Connexion ») et ne voit que les boutons de son rôle :
+Le site sert quatre métiers du port (capitainerie, sûreté, exploitation, direction commerciale). Il est réservé aux comptes : la page de connexion vient avant le tableau de bord, et chacun ne voit ensuite que les boutons de son rôle :
 
 | Rôle | Pour qui | Droits |
 |---|---|---|
@@ -121,7 +121,7 @@ La signature porte le nom du compte connecté (plus de champ « Nom » à rempli
 
 Créer les comptes : double-cliquer sur `gerer_comptes.bat` (ou `python comptes.py`). Le mot de passe est demandé sans s'afficher ; `comptes.txt` ne garde que son empreinte (PBKDF2) et n'est jamais envoyé sur GitHub.
 Changer un mot de passe déconnecte les anciennes sessions. Sur ce PC, **sans aucun compte**, le site reste ouvert comme avant (poste unique, pour la soutenance).
-Les visiteurs non connectés gardent la lecture ; `VIGIE_PRIVE=1` ferme tout le site (lecture comprise) à qui n'a pas de compte.
+Sans connexion, on ne voit que la page de connexion (le compte `jury`, en lecture, est prévu pour la professeure). `VIGIE_PUBLIC=1` rouvrirait la lecture aux visiteurs.
 
 ### Version en ligne (Render)
 
@@ -131,8 +131,8 @@ Les variables se règlent dans Render (service vigie-djibouti, Environment) ; ch
 
 | Variable | Rôle |
 |---|---|
-| `VIGIE_COMPTES` | les comptes : la ligne affichée par `python comptes.py render` (empreintes, pas de mot de passe) ; sans elle, le site reste en consultation |
-| `VIGIE_PRIVE` | facultatif : `1` réserve tout le site aux comptes |
+| `VIGIE_COMPTES` | les comptes : la ligne affichée par `python comptes.py render` (empreintes, pas de mot de passe) ; sans elle, personne ne peut entrer |
+| `VIGIE_PUBLIC` | facultatif : `1` rouvre la lecture aux visiteurs sans compte |
 | `GEMINI_API_KEY` | clé gratuite de Google AI Studio (aistudio.google.com) |
 | `OLLAMA_URL` | facultatif : l'adresse affichée par `lancer_tunnel.bat` |
 

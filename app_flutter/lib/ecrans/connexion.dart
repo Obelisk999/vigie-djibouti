@@ -5,6 +5,7 @@ import '../api.dart';
 import '../theme.dart';
 import '../widgets/commun.dart';
 import '../widgets/mer.dart';
+import 'reglages.dart';
 
 /// Ouvre l'écran de connexion ; renvoie true si l'on s'est connecté.
 Future<bool> seConnecter(BuildContext context) async =>
@@ -54,9 +55,9 @@ Future<void> montrerCompte(BuildContext context) async {
           ),
         const SizedBox(height: 18),
         OutlinedButton.icon(
-          onPressed: () async {
-            await Session.oublier();
-            if (context.mounted) Navigator.pop(context);
+          onPressed: () {
+            Navigator.pop(context);
+            Session.oublier(); // l'application revient à la page de connexion
           },
           icon: const Icon(Icons.logout_rounded),
           label: const Text('Se déconnecter'),
@@ -74,7 +75,9 @@ IconData iconeRole(String role) => switch (role) {
     };
 
 class EcranConnexion extends StatefulWidget {
-  const EcranConnexion({super.key});
+  /// Obligatoire : la porte d'entrée de l'application, sans « continuer sans compte ».
+  final bool obligatoire;
+  const EcranConnexion({super.key, this.obligatoire = false});
   @override
   State<EcranConnexion> createState() => _EcranConnexionState();
 }
@@ -83,6 +86,13 @@ class _EcranConnexionState extends State<EcranConnexion> {
   final _id = TextEditingController(), _mdp = TextEditingController();
   bool _envoi = false, _voir = false;
   String? _erreur;
+
+  @override
+  void initState() {
+    super.initState();
+    // Un site sans aucun compte (le PC du projet seul) laisse entrer : Api.moi met alors Session.entree à vrai.
+    if (widget.obligatoire) Api.moi().catchError((_) {});
+  }
 
   @override
   void dispose() {
@@ -101,7 +111,7 @@ class _EcranConnexionState extends State<EcranConnexion> {
       await Api.connexion(_id.text.trim(), _mdp.text);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Bienvenue à bord, ${Session.compte.value?.t('nom')}.')));
-      Navigator.pop(context, true);
+      if (!widget.obligatoire) Navigator.pop(context, true);
     } on ErreurApi catch (e) {
       setState(() {
         _erreur = e.message;
@@ -117,7 +127,16 @@ class _EcranConnexionState extends State<EcranConnexion> {
       body: Stack(children: [
         const Positioned.fill(child: SceneMer(mer: Mer.brume, hauteur: double.infinity)),
         SafeArea(
-          child: Align(alignment: Alignment.topLeft, child: CloseButton(color: C.encre, onPressed: () => Navigator.pop(context, false))),
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: widget.obligatoire
+                ? IconButton(
+                    tooltip: 'Adresse du site',
+                    icon: const Icon(Icons.tune_rounded, color: C.encre),
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const EcranReglages())),
+                  )
+                : CloseButton(color: C.encre, onPressed: () => Navigator.pop(context, false)),
+          ),
         ),
         Center(
           child: SingleChildScrollView(
@@ -180,7 +199,14 @@ class _EcranConnexionState extends State<EcranConnexion> {
                               : const Icon(Icons.login_rounded),
                           label: Text(_envoi ? 'Vérification…' : 'Se connecter'),
                         ),
-                        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Continuer sans compte, en lecture seule')),
+                        if (widget.obligatoire)
+                          const Padding(
+                            padding: EdgeInsets.only(top: 12),
+                            child: Text('Accès réservé à l\'équipage du port. Pas de compte ? Demandez-le à l\'administrateur.',
+                                textAlign: TextAlign.center, style: TextStyle(color: C.encre2, fontSize: 13)),
+                          )
+                        else
+                          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Plus tard')),
                       ]),
                     ),
                   ),

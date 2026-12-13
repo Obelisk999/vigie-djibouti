@@ -12,4 +12,4 @@ def compte(request):
     from . import comptes
     c = getattr(request, "compte", None)
     return {"compte": c if c is not comptes.POSTE_LOCAL else None, "droits": comptes.droits(c), "comptes_actifs": comptes.actifs(),
-            "poste_local": c is comptes.POSTE_LOCAL}
+            "poste_local": c is comptes.POSTE_LOCAL, "lecture_publique": settings.LECTURE_PUBLIQUE}

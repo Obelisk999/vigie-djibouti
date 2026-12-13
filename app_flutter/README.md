@@ -16,8 +16,8 @@ changent l'adresse du site lu : le site en ligne par défaut, ou le PC du projet
 
 ## Comptes
 
-Sans compte, l'application lit tout. Pour agir, se connecter (icône de profil en haut de l'accueil, ou Réglages) avec un compte
-créé par `gerer_comptes.bat` : l'officier de permanence lance, arrête, trie les faits et signe un niveau vert ; le validateur
+L'application s'ouvre sur la page de connexion : sans compte, on n'entre pas (l'icône en haut à gauche règle l'adresse du site).
+Les comptes sont ceux du site, créés par `gerer_comptes.bat` ; le lecteur lit tout, l'officier de permanence lance, arrête, trie les faits et signe un niveau vert ; le validateur
 (commandant de port, agent de sûreté) signe aussi l'orange, et le rouge à deux. Les rôles sont ceux du site (README principal).
 Le site donne un jeton de 30 jours (`/api/connexion/`), gardé sur le téléphone ; le mot de passe n'est pas gardé.
 Se déconnecter, ou changer d'adresse de site, efface le jeton.

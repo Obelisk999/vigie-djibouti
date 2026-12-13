@@ -16,6 +16,10 @@ class ErreurApi implements Exception {
 /// Le compte connecté et ses droits. Les écrans écoutent [compte] pour montrer les bons boutons.
 class Session {
   static final compte = ValueNotifier<Map<String, dynamic>?>(null);
+
+  /// Ouvre les onglets : vrai une fois connecté (ou sur un site sans aucun compte, le poste unique du PC).
+  static final entree = ValueNotifier<bool>(false);
+  static void _porte() => entree.value = jeton != null || !comptesActifs;
   static Map<String, dynamic> droits = const {};
   static bool comptesActifs = true;
   static String? jeton;
@@ -35,12 +39,15 @@ class Session {
       oublier();
     }
     compte.value = c;
+    _porte();
   }
 
   static Future<void> oublier() async {
     jeton = null;
     compte.value = null;
     droits = const {};
+    comptesActifs = true;
+    _porte();
     final p = await SharedPreferences.getInstance();
     await p.remove('jeton');
   }
@@ -55,6 +62,7 @@ class Api {
     final p = await SharedPreferences.getInstance();
     adresse = p.getString('adresse') ?? enLigne;
     Session.jeton = p.getString('jeton');
+    Session._porte();
     // Qui suis-je ? Sans attendre : le site peut dormir une minute
     if (Session.jeton != null) moi().ignore();
   }
@@ -65,6 +73,7 @@ class Api {
     final p = await SharedPreferences.getInstance();
     await p.setString('adresse', adresse);
     await Session.oublier(); // un jeton ne vaut que pour le site qui l'a donné
+    moi().ignore(); // un site sans aucun compte laisse entrer
   }
 
   static Uri _uri(String chemin, [Map<String, String>? params]) => Uri.parse('$adresse$chemin').replace(queryParameters: params);
@@ -82,6 +91,8 @@ class Api {
     } on Exception {
       throw ErreurApi('Le site ne répond pas. Vérifiez la connexion, puis réessayez.');
     }
+    // Jeton refusé (mot de passe changé, compte supprimé) : retour à la page de connexion
+    if (r.statusCode == 401 && Session.jeton != null) await Session.oublier();
     dynamic d;
     try {
       d = jsonDecode(utf8.decode(r.bodyBytes));

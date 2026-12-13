@@ -368,6 +368,8 @@ def _suivant(request) -> str:
 
 def connexion(request):
     erreur = ""
+    if request.method == "GET" and getattr(request, "compte", None) is not None and comptes.actifs():
+        return redirect(_suivant(request))   # déjà à bord
     if request.method == "POST":
         c = comptes.verifier(request.POST.get("identifiant", ""), request.POST.get("mot_de_passe", ""))
         if c:
@@ -381,7 +383,7 @@ def connexion(request):
 
 @require_POST
 def deconnexion(request):
-    r = redirect("accueil")
+    r = redirect("connexion")
     r.delete_cookie(comptes.COOKIE)
     return r
 

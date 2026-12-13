@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'api.dart';
 import 'ecrans/analyses.dart';
+import 'ecrans/connexion.dart';
 import 'ecrans/epreuve.dart';
 import 'ecrans/meteo.dart';
 import 'ecrans/navires.dart';
@@ -18,12 +19,48 @@ Future<void> main() async {
   runApp(const Vigie());
 }
 
-class Vigie extends StatelessWidget {
+final _navigateur = GlobalKey<NavigatorState>();
+
+class Vigie extends StatefulWidget {
   const Vigie({super.key});
+  @override
+  State<Vigie> createState() => _VigieState();
+}
+
+/// La connexion d'abord : tant qu'on n'est pas à bord, l'application ne montre que la page de connexion.
+class _VigieState extends State<Vigie> {
+  @override
+  void initState() {
+    super.initState();
+    Session.entree.addListener(_porte);
+  }
+
+  @override
+  void dispose() {
+    Session.entree.removeListener(_porte);
+    super.dispose();
+  }
+
+  // Déconnecté (ou jeton refusé) : on referme tous les écrans ouverts par-dessus.
+  void _porte() {
+    if (!Session.entree.value) _navigateur.currentState?.popUntil((r) => r.isFirst);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'Vigie Djibouti', debugShowCheckedModeBanner: false, theme: theme(), home: const Navigation());
+    return MaterialApp(
+      title: 'Vigie Djibouti',
+      debugShowCheckedModeBanner: false,
+      theme: theme(),
+      navigatorKey: _navigateur,
+      home: ValueListenableBuilder(
+        valueListenable: Session.entree,
+        builder: (context, dedans, _) => AnimatedSwitcher(
+          duration: const Duration(milliseconds: 500),
+          child: dedans ? const Navigation(key: ValueKey('bord')) : const EcranConnexion(key: ValueKey('porte'), obligatoire: true),
+        ),
+      ),
+    );
   }
 }
 
