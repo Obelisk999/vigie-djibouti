@@ -1,0 +1,17 @@
+{# Le tableau de bord : une tuile-conteneur par rubrique, chacune ouvre sa page #}
+<section class="contenu salles" id="salles">
+  <div class="largeur">
+    <h2 class="grand" data-entre>Le tableau de bord</h2>
+    <p class="salles-phrase" data-entre>Chaque rubrique a sa page. Choisissez un conteneur.</p>
+    <div class="salles-grille">
+      {% for s in salles %}
+      <a class="salle-tuile" href="{{ s.adresse }}" data-entre="grue" style="--i:{{ forloop.counter0 }};--k:{{ s.couleur }};--t:{{ s.encre }}">
+        <span class="salle-icone"><svg viewBox="0 0 24 24" aria-hidden="true">{{ s.icone|safe }}</svg></span>
+        <b>{{ s.label }}</b>
+        <span class="salle-resume">{{ s.resume }}</span>
+        <span class="salle-fleche" aria-hidden="true">→</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

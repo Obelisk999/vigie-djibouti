@@ -1,0 +1,12 @@
+{% load static %}<section class="contenu detroit" id="detroit">
+  <div class="largeur">
+    <h2 class="grand" data-entre>Le détroit sous surveillance</h2>
+    <div class="detroit-grille">
+      <div data-entre>{% if derniere %}{% url 'execution' derniere.id as page %}{% include "suivi/_carte.html" with lien=page %}{% else %}{% include "suivi/_carte.html" with lien="" %}{% endif %}</div>
+      <div class="carte" data-entre style="--i:1">
+        <h3>Score par catégorie</h3>
+        {% if barres %}{% include "suivi/_barres.html" %}{% else %}<p class="muet">Les scores apparaîtront après la première analyse.</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>

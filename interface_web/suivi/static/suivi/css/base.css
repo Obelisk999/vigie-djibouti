@@ -65,7 +65,7 @@ ul { margin: .4rem 0 0; padding-left: 1.1rem; } li + li { margin-top: .35rem; }
 .barre nav a { color: inherit; text-decoration: none; font-weight: 600; font-size: .95rem; padding: .3rem 0; background: linear-gradient(currentColor 0 0) 0 100%/0 2px no-repeat; transition: background-size .3s var(--sortie); }
 .barre nav a:hover { background-size: 100% 2px; }
 .anim-bascule { border: 0; background: none; color: inherit; cursor: pointer; font: 600 .95rem var(--texte); padding: .3rem 0; }
-@media (max-width: 860px) { .barre nav a { display: none; } }
+@media (max-width: 860px) { html:not(.js) .barre nav a { display: none; } }
 
 /* Chariot de portique : avance avec la lecture de la page */
 .portique { position: fixed; z-index: 40; inset: 0 0 auto; height: 7px; background: repeating-linear-gradient(-45deg, var(--soleil) 0 12px, var(--basalte) 12px 24px); transform: translateY(-90px); transition: transform .35s var(--sortie); pointer-events: none; }

@@ -1,0 +1,28 @@
+{% load static %}{% if previsions %}
+<section class="contenu prevoir" id="prevoir">
+  <div class="largeur">
+    <h2 class="grand" data-entre>Les trois prochaines semaines</h2>
+    <p class="prevoir-phrase" data-entre>Combien de navires par jour ? La ligne pleine montre les dix dernières semaines ; le cône, la prévision et sa marge d'erreur, qui s'élargit avec le temps.</p>
+    <p class="prevoir-alerte prevoir-alerte--{{ previsions.niveau|default:'vert' }}" data-entre><b>{% if previsions.niveau == "rouge" or previsions.niveau == "orange" %}Avec l'actualité.{% else %}Sans alerte.{% endif %}</b> {{ previsions.phrase }}</p>
+    <div class="prevoir-grille">
+      {% for l in previsions.lieux %}
+      <div class="carte prevoir-carte" data-entre style="--i:{{ forloop.counter0 }}">
+        <h3>{{ l.nom }}</h3><p class="unite">{{ l.unite|capfirst }}</p>
+        <svg class="graph eventail" viewBox="0 0 320 112" role="img" aria-label="{{ l.nom }} : les dix dernières semaines et la prévision des trois suivantes">
+          <line class="axe" x1="0" x2="320" y1="98" y2="98"/><line class="aujourdhui" x1="{{ l.x_auj }}" x2="{{ l.x_auj }}" y1="6" y2="98"/>
+          <path class="cone" d="{{ l.cone }}"/><path class="ref" d="{{ l.ref }}"/>{% if l.act %}<path class="act" d="{{ l.act }}"/>{% endif %}<path class="ligne" d="{{ l.reel }}"/>
+          <line class="curseur" x1="0" x2="0" y1="4" y2="98"/>
+          {% for p in l.points %}<rect class="cible" x="{{ p.gauche }}" y="0" width="{{ l.pas }}" height="100" data-x="{{ p.x }}" data-tip="{{ p.tip }}"/>{% endfor %}
+        </svg>
+        <ol class="horizons">
+          {% for h in l.horizons %}
+          <li><span class="quand">{{ h.dates }}</span><strong>{{ h.valeur }}</strong><span class="marge">entre {{ h.bas }} et {{ h.haut }}</span>{% if h.corrige %}<span class="avec">{{ h.act }} avec l'actualité</span>{% endif %}</li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="prevoir-source">Référence : la moyenne des quatre dernières semaines ; marge : là où sont tombées huit prévisions sur dix l'année passée. PortWatch publie avec quelques jours de retard : la première semaine est déjà en cours. Méthode et résultats sur la page <a href="{% url 'epreuve' %}">À l'épreuve</a>. La météo des cinq prochains jours est dans « En ce moment ».</p>
+  </div>
+</section>
+{% endif %}

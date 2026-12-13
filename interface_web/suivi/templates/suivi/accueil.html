@@ -1,7 +1,6 @@
 {% extends "suivi/base.html" %}
 {% load static %}
 {% block titre %}Vigie Djibouti : état de situation du port{% endblock %}
-{% block nav %}<a href="#maintenant">En ce moment</a><a href="#detroit">Le détroit</a>{% if trafic %}<a href="#navires">Les navires</a>{% endif %}{% if previsions %}<a href="#prevoir">Prévisions</a>{% endif %}{% if evenements %}<a href="#conteneurs">Événements</a>{% endif %}<a href="{% url 'epreuve' %}">À l'épreuve</a><a href="#journal">Journal de bord</a>{% endblock %}
 {% block contenu %}
 <section class="scene scene--plein" data-scene>
   {% include "suivi/_ciel.html" %}
@@ -60,128 +59,6 @@
   </div>
 </section>
 
-{% include "suivi/_maintenant.html" %}
+{% include "suivi/_salles.html" %}
 
-<section class="contenu detroit" id="detroit">
-  <div class="largeur">
-    <h2 class="grand" data-entre>Le détroit sous surveillance</h2>
-    <div class="detroit-grille">
-      <div data-entre>{% if derniere %}{% url 'execution' derniere.id as page %}{% include "suivi/_carte.html" with lien=page %}{% else %}{% include "suivi/_carte.html" with lien="" %}{% endif %}</div>
-      <div class="carte" data-entre style="--i:1">
-        <h3>Score par catégorie</h3>
-        {% if barres %}{% include "suivi/_barres.html" %}{% else %}<p class="muet">Les scores apparaîtront après la première analyse.</p>{% endif %}
-      </div>
-    </div>
-  </div>
-</section>
-
-{% if trafic.bab %}
-<section class="contenu navires" id="navires">
-  <div class="largeur">
-    <h2 class="grand" data-entre>{{ trafic.titre }}</h2>
-    <p class="navires-phrase" data-entre><b>{{ trafic.bab.recent_txt }} navires</b> traversent Bab el-Mandeb chaque jour. Avant la crise de 2023, ils étaient <b>{{ trafic.bab.avant_txt }}</b>.</p>
-    {% include "suivi/_flotte.html" %}
-    <div class="navires-grille">
-      {% for x in trafic.lieux %}
-      <div class="carte compteur" data-entre style="--i:{{ forloop.counter0 }}">
-        <h3>{{ x.nom }}</h3>
-        <p><strong>{{ x.recent_txt }}</strong> {{ x.unite }}</p>
-        <svg class="graph" viewBox="-4 0 328 112" role="img" aria-label="{{ x.nom }}, moyenne par mois depuis {{ x.debut }}">
-          <line class="axe" x1="0" x2="320" y1="92" y2="92"/><line class="seuil" x1="0" x2="320" y1="{{ x.y_avant }}" y2="{{ x.y_avant }}" stroke-dasharray="3 5"/>
-          <line class="curseur" x1="0" x2="0" y1="4" y2="92"/><path class="ligne" d="{{ x.chemin }}"/>
-          <text x="0" y="109">{{ x.debut }}</text><text x="320" y="109" text-anchor="end">{{ x.fin_an }}</text>
-          {% for p in x.points %}<rect class="cible" x="{{ p.gauche }}" y="0" width="{{ x.pas }}" height="96" data-x="{{ p.x }}" data-tip="{{ p.mois }} : {{ p.nombre }} navires par jour"/>{% endfor %}
-        </svg>
-        <p class="muet">Pointillés : {{ x.avant_txt }} avant la crise. {{ x.constat }}{% if x.prevision %} Semaine prochaine : entre {{ x.prevision.bas_txt }} et {{ x.prevision.haut_txt }}, huit chances sur dix.{% endif %}</p>
-      </div>
-      {% endfor %}
-    </div>
-    <p class="navires-source">Comptage par satellite de <a href="{{ trafic.source }}" target="_blank" rel="noopener">PortWatch</a>, un service du FMI, jusqu'au {{ trafic.fin_txt }}. Un navire qui éteint son signal n'est pas compté.</p>
-  </div>
-</section>
-{% endif %}
-
-{% if previsions %}
-<section class="contenu prevoir" id="prevoir">
-  <div class="largeur">
-    <h2 class="grand" data-entre>Les trois prochaines semaines</h2>
-    <p class="prevoir-phrase" data-entre>Combien de navires par jour ? La ligne pleine montre les dix dernières semaines ; le cône, la prévision et sa marge d'erreur, qui s'élargit avec le temps.</p>
-    <p class="prevoir-alerte prevoir-alerte--{{ previsions.niveau|default:'vert' }}" data-entre><b>{% if previsions.niveau == "rouge" or previsions.niveau == "orange" %}Avec l'actualité.{% else %}Sans alerte.{% endif %}</b> {{ previsions.phrase }}</p>
-    <div class="prevoir-grille">
-      {% for l in previsions.lieux %}
-      <div class="carte prevoir-carte" data-entre style="--i:{{ forloop.counter0 }}">
-        <h3>{{ l.nom }}</h3><p class="unite">{{ l.unite|capfirst }}</p>
-        <svg class="graph eventail" viewBox="0 0 320 112" role="img" aria-label="{{ l.nom }} : les dix dernières semaines et la prévision des trois suivantes">
-          <line class="axe" x1="0" x2="320" y1="98" y2="98"/><line class="aujourdhui" x1="{{ l.x_auj }}" x2="{{ l.x_auj }}" y1="6" y2="98"/>
-          <path class="cone" d="{{ l.cone }}"/><path class="ref" d="{{ l.ref }}"/>{% if l.act %}<path class="act" d="{{ l.act }}"/>{% endif %}<path class="ligne" d="{{ l.reel }}"/>
-          <line class="curseur" x1="0" x2="0" y1="4" y2="98"/>
-          {% for p in l.points %}<rect class="cible" x="{{ p.gauche }}" y="0" width="{{ l.pas }}" height="100" data-x="{{ p.x }}" data-tip="{{ p.tip }}"/>{% endfor %}
-        </svg>
-        <ol class="horizons">
-          {% for h in l.horizons %}
-          <li><span class="quand">{{ h.dates }}</span><strong>{{ h.valeur }}</strong><span class="marge">entre {{ h.bas }} et {{ h.haut }}</span>{% if h.corrige %}<span class="avec">{{ h.act }} avec l'actualité</span>{% endif %}</li>
-          {% endfor %}
-        </ol>
-      </div>
-      {% endfor %}
-    </div>
-    <p class="prevoir-source">Référence : la moyenne des quatre dernières semaines ; marge : là où sont tombées huit prévisions sur dix l'année passée. PortWatch publie avec quelques jours de retard : la première semaine est déjà en cours. Méthode et résultats sur la page <a href="{% url 'epreuve' %}">À l'épreuve</a>. La météo des cinq prochains jours est dans « En ce moment ».</p>
-  </div>
-</section>
-{% endif %}
-
-{% if evenements %}
-<section class="contenu parc" id="conteneurs">
-  <div class="largeur">
-    <div class="parc-tete"><h2 class="grand" data-entre>Un fait,<br>un conteneur</h2>
-      <p data-entre>Chaque conteneur est un événement. Ses {{ min_sources }} verrous s'allument un à un, un par média indépendant qui le confirme.</p>
-      <a class="bouton clair" href="{% url 'briefing' derniere.id %}">Mode présentation</a></div>
-    <div class="pile">
-      {% for ev in evenements %}
-      <a class="boite {{ ev.effet }}" data-entre="grue" style="--i:{{ forloop.counter0 }}" href="{% url 'execution' derniere.id %}#evt-{{ ev.numero }}">{% include "suivi/_boite.html" %}</a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<section class="contenu" id="journal">
-  <div class="largeur">
-    <h2 class="grand" data-entre>Journal de bord</h2>
-    <div class="journal-grille">
-    {% if graph %}
-    <div class="carte" data-entre>
-      <h3>Score global, analyse après analyse</h3>
-      <svg class="graph" viewBox="0 0 {{ graph.largeur }} {{ graph.hauteur }}" role="img" aria-label="Évolution du score global de risque">
-        {% for g in graph.grille %}<line class="{% if g.valeur == 0 %}axe{% else %}grille{% endif %}" x1="{{ graph.x0 }}" x2="{{ graph.x1 }}" y1="{{ g.y }}" y2="{{ g.y }}"/><text x="{{ graph.x0|add:-8 }}" y="{{ g.y }}" dy="4" text-anchor="end">{{ g.valeur }}</text>{% endfor %}
-        {% for s in graph.seuils %}<line class="seuil" x1="{{ graph.x0 }}" x2="{{ graph.x1 }}" y1="{{ s.y }}" y2="{{ s.y }}"/><text x="{{ graph.x1|add:8 }}" y="{{ s.y }}" dy="4">{{ s.label }}</text>{% endfor %}
-        <line class="curseur" x1="0" x2="0" y1="{{ graph.y_haut }}" y2="{{ graph.y_bas }}"/><path class="ligne" d="{{ graph.chemin }}"/>
-        {% for p in graph.points %}<circle class="point" cx="{{ p.x }}" cy="{{ p.y }}" r="4.500"/>{% endfor %}
-        {% for p in graph.points %}<circle class="cible" cx="{{ p.x }}" cy="{{ p.y }}" r="14" data-x="{{ p.x }}" data-tip="{{ p.date }} UTC : score {{ p.score }} sur 100, niveau {{ p.niveau.label }}"/>{% endfor %}
-        <text x="{{ graph.x0 }}" y="{{ graph.label_y }}">{{ graph.debut }}</text>{% if graph.debut != graph.fin %}<text x="{{ graph.x1 }}" y="{{ graph.label_y }}" text-anchor="end">{{ graph.fin }}</text>{% endif %}
-      </svg>
-      <details><summary class="muet">Voir les valeurs</summary><table class="liste"><thead><tr><th>Date (UTC)</th><th class="num">Score</th><th>Niveau</th></tr></thead><tbody>{% for h in historique %}<tr><td>{{ h.date }}</td><td class="num">{{ h.score }}</td><td>{{ h.niveau }}</td></tr>{% endfor %}</tbody></table></details>
-    </div>
-    {% endif %}
-    <div class="carte defile" data-entre>
-      {% if executions %}
-      <table class="liste">
-        <thead><tr><th>Date</th><th>État</th><th>Niveau</th><th class="num">Score</th><th class="num">Articles</th><th class="num">Événements</th><th></th></tr></thead>
-        <tbody>
-        {% for e in executions %}
-          <tr>
-            <td style="white-space:nowrap">{{ e.date }}</td>
-            <td><span class="pastille {{ e.etat_aff.classe }}"><span class="icone">{{ e.etat_aff.icone }}</span>{{ e.etat_aff.label }}</span>{% if e.etat == "en_cours" %} <span class="muet">étape {{ e.etape }} sur 5</span>{% elif e.collecte_seule %} <span class="muet">collecte seule</span>{% endif %}</td>
-            <td>{% if e.niveau_aff and e.incomplet %}<span class="muet">incomplet</span>{% elif e.niveau_aff %}<span class="pastille {{ e.niveau_aff.classe }}"><span class="icone">{{ e.niveau_aff.icone }}</span>{{ e.niveau_aff.label }}</span>{% else %}<span class="muet">—</span>{% endif %}</td>
-            <td class="num">{% if e.score is None %}—{% else %}{{ e.score|floatformat:"-1" }}{% endif %}</td><td class="num">{{ e.nb_articles }}</td><td class="num">{{ e.nb_evenements }}</td>
-            <td><a href="{% url 'execution' e.id %}">Ouvrir</a></td>
-          </tr>
-        {% endfor %}
-        </tbody>
-      </table>
-      {% else %}<p class="muet">Aucune analyse pour l'instant. Lancez l'équipage pour écrire la première page.</p>{% endif %}
-    </div>
-    </div>
-  </div>
-</section>
 {% endblock %}

@@ -1,0 +1,21 @@
+{% extends "suivi/base.html" %}
+{% load static %}
+{% block titre %}{{ page.titre }}, Vigie Djibouti{% endblock %}
+{% block contenu %}
+<section class="scene scene--bandeau" data-scene>
+  {% include "suivi/_ciel.html" %}
+  <div class="vague v1"></div><div class="vague v2 inverse"></div><div class="vague v3"></div>
+  <div class="bandeau-titre">
+    <p class="surtitre">{{ page.surtitre }}</p>
+    <h1>{{ page.titre }}</h1>
+    {% if page.phrase %}<p class="bandeau-phrase">{{ page.phrase }}</p>{% endif %}
+  </div>
+</section>
+<div class="page-seule">
+{% if page.gabarit %}{% include page.gabarit %}{% else %}<section class="contenu"><div class="largeur"><p class="muet vide">{{ page.vide }}</p></div></section>{% endif %}
+</div>
+<nav class="suite" aria-label="Pages voisines">
+  {% if precedente %}<a class="suite-lien" href="{{ precedente.adresse }}"><small>← Page précédente</small><b>{{ precedente.label }}</b></a>{% else %}<span></span>{% endif %}
+  {% if suivante %}<a class="suite-lien suivante" href="{{ suivante.adresse }}"><small>Page suivante →</small><b>{{ suivante.label }}</b></a>{% endif %}
+</nav>
+{% endblock %}

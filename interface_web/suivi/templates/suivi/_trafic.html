@@ -1,0 +1,25 @@
+{% load static %}{% if trafic.bab %}
+<section class="contenu navires" id="navires">
+  <div class="largeur">
+    <h2 class="grand" data-entre>{{ trafic.titre }}</h2>
+    <p class="navires-phrase" data-entre><b>{{ trafic.bab.recent_txt }} navires</b> traversent Bab el-Mandeb chaque jour. Avant la crise de 2023, ils étaient <b>{{ trafic.bab.avant_txt }}</b>.</p>
+    {% include "suivi/_flotte.html" %}
+    <div class="navires-grille">
+      {% for x in trafic.lieux %}
+      <div class="carte compteur" data-entre style="--i:{{ forloop.counter0 }}">
+        <h3>{{ x.nom }}</h3>
+        <p><strong>{{ x.recent_txt }}</strong> {{ x.unite }}</p>
+        <svg class="graph" viewBox="-4 0 328 112" role="img" aria-label="{{ x.nom }}, moyenne par mois depuis {{ x.debut }}">
+          <line class="axe" x1="0" x2="320" y1="92" y2="92"/><line class="seuil" x1="0" x2="320" y1="{{ x.y_avant }}" y2="{{ x.y_avant }}" stroke-dasharray="3 5"/>
+          <line class="curseur" x1="0" x2="0" y1="4" y2="92"/><path class="ligne" d="{{ x.chemin }}"/>
+          <text x="0" y="109">{{ x.debut }}</text><text x="320" y="109" text-anchor="end">{{ x.fin_an }}</text>
+          {% for p in x.points %}<rect class="cible" x="{{ p.gauche }}" y="0" width="{{ x.pas }}" height="96" data-x="{{ p.x }}" data-tip="{{ p.mois }} : {{ p.nombre }} navires par jour"/>{% endfor %}
+        </svg>
+        <p class="muet">Pointillés : {{ x.avant_txt }} avant la crise. {{ x.constat }}{% if x.prevision %} Semaine prochaine : entre {{ x.prevision.bas_txt }} et {{ x.prevision.haut_txt }}, huit chances sur dix.{% endif %}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="navires-source">Comptage par satellite de <a href="{{ trafic.source }}" target="_blank" rel="noopener">PortWatch</a>, un service du FMI, jusqu'au {{ trafic.fin_txt }}. Un navire qui éteint son signal n'est pas compté.</p>
+  </div>
+</section>
+{% endif %}

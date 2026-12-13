@@ -1,0 +1,14 @@
+{% load static %}{% if evenements %}
+<section class="contenu parc" id="conteneurs">
+  <div class="largeur">
+    <div class="parc-tete"><h2 class="grand" data-entre>Un fait,<br>un conteneur</h2>
+      <p data-entre>Chaque conteneur est un événement. Ses {{ min_sources }} verrous s'allument un à un, un par média indépendant qui le confirme.</p>
+      <a class="bouton clair" href="{% url 'briefing' derniere.id %}">Mode présentation</a></div>
+    <div class="pile">
+      {% for ev in evenements %}
+      <a class="boite {{ ev.effet }}" data-entre="grue" style="--i:{{ forloop.counter0 }}" href="{% url 'execution' derniere.id %}#evt-{{ ev.numero }}">{% include "suivi/_boite.html" %}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

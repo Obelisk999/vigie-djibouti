@@ -1,0 +1,39 @@
+{% load static %}<section class="contenu" id="journal">
+  <div class="largeur">
+    <h2 class="grand" data-entre>Journal de bord</h2>
+    <div class="journal-grille">
+    {% if graph %}
+    <div class="carte" data-entre>
+      <h3>Score global, analyse après analyse</h3>
+      <svg class="graph" viewBox="0 0 {{ graph.largeur }} {{ graph.hauteur }}" role="img" aria-label="Évolution du score global de risque">
+        {% for g in graph.grille %}<line class="{% if g.valeur == 0 %}axe{% else %}grille{% endif %}" x1="{{ graph.x0 }}" x2="{{ graph.x1 }}" y1="{{ g.y }}" y2="{{ g.y }}"/><text x="{{ graph.x0|add:-8 }}" y="{{ g.y }}" dy="4" text-anchor="end">{{ g.valeur }}</text>{% endfor %}
+        {% for s in graph.seuils %}<line class="seuil" x1="{{ graph.x0 }}" x2="{{ graph.x1 }}" y1="{{ s.y }}" y2="{{ s.y }}"/><text x="{{ graph.x1|add:8 }}" y="{{ s.y }}" dy="4">{{ s.label }}</text>{% endfor %}
+        <line class="curseur" x1="0" x2="0" y1="{{ graph.y_haut }}" y2="{{ graph.y_bas }}"/><path class="ligne" d="{{ graph.chemin }}"/>
+        {% for p in graph.points %}<circle class="point" cx="{{ p.x }}" cy="{{ p.y }}" r="4.500"/>{% endfor %}
+        {% for p in graph.points %}<circle class="cible" cx="{{ p.x }}" cy="{{ p.y }}" r="14" data-x="{{ p.x }}" data-tip="{{ p.date }} UTC : score {{ p.score }} sur 100, niveau {{ p.niveau.label }}"/>{% endfor %}
+        <text x="{{ graph.x0 }}" y="{{ graph.label_y }}">{{ graph.debut }}</text>{% if graph.debut != graph.fin %}<text x="{{ graph.x1 }}" y="{{ graph.label_y }}" text-anchor="end">{{ graph.fin }}</text>{% endif %}
+      </svg>
+      <details><summary class="muet">Voir les valeurs</summary><table class="liste"><thead><tr><th>Date (UTC)</th><th class="num">Score</th><th>Niveau</th></tr></thead><tbody>{% for h in historique %}<tr><td>{{ h.date }}</td><td class="num">{{ h.score }}</td><td>{{ h.niveau }}</td></tr>{% endfor %}</tbody></table></details>
+    </div>
+    {% endif %}
+    <div class="carte defile" data-entre>
+      {% if executions %}
+      <table class="liste">
+        <thead><tr><th>Date</th><th>État</th><th>Niveau</th><th class="num">Score</th><th class="num">Articles</th><th class="num">Événements</th><th></th></tr></thead>
+        <tbody>
+        {% for e in executions %}
+          <tr>
+            <td style="white-space:nowrap">{{ e.date }}</td>
+            <td><span class="pastille {{ e.etat_aff.classe }}"><span class="icone">{{ e.etat_aff.icone }}</span>{{ e.etat_aff.label }}</span>{% if e.etat == "en_cours" %} <span class="muet">étape {{ e.etape }} sur 5</span>{% elif e.collecte_seule %} <span class="muet">collecte seule</span>{% endif %}</td>
+            <td>{% if e.niveau_aff and e.incomplet %}<span class="muet">incomplet</span>{% elif e.niveau_aff %}<span class="pastille {{ e.niveau_aff.classe }}"><span class="icone">{{ e.niveau_aff.icone }}</span>{{ e.niveau_aff.label }}</span>{% else %}<span class="muet">—</span>{% endif %}</td>
+            <td class="num">{% if e.score is None %}—{% else %}{{ e.score|floatformat:"-1" }}{% endif %}</td><td class="num">{{ e.nb_articles }}</td><td class="num">{{ e.nb_evenements }}</td>
+            <td><a href="{% url 'execution' e.id %}">Ouvrir</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}<p class="muet">Aucune analyse pour l'instant. Lancez l'équipage pour écrire la première page.</p>{% endif %}
+    </div>
+    </div>
+  </div>
+</section>

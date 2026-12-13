@@ -204,5 +204,39 @@
     r.addEventListener("input", afficher); afficher();
   });
 
+  // --- La barre du haut : les liens tant qu'ils tiennent ; sinon « Menu » ouvre le tiroir -----------------------
+  const barre = document.getElementById("barre"), tiroir = document.getElementById("tiroir");
+  const burger = barre && barre.querySelector(".burger");
+  if (barre && tiroir && burger) {
+    const deborde = () => {
+      const droite = barre.getBoundingClientRect().right - parseFloat(getComputedStyle(barre).paddingRight) + 1;
+      return barre.scrollWidth > barre.clientWidth + 1 || [...barre.children].some((e) => e.offsetParent && e.getBoundingClientRect().right > droite);
+    };
+    const mesurer = () => {
+      barre.classList.remove("repliee", "repliee-tout");
+      if (deborde()) barre.classList.add("repliee");
+      if (deborde()) barre.classList.add("repliee-tout");
+    };
+    let attente = 0;
+    addEventListener("resize", () => { cancelAnimationFrame(attente); attente = requestAnimationFrame(mesurer); });
+    mesurer();
+    if (document.fonts) document.fonts.ready.then(mesurer);
+    const ouvrir = () => {
+      tiroir.hidden = false; document.documentElement.classList.add("tiroir-ouvert");
+      requestAnimationFrame(() => requestAnimationFrame(() => tiroir.classList.add("ouvert")));
+      burger.setAttribute("aria-expanded", "true");
+      (tiroir.querySelector("[aria-current=page]") || tiroir.querySelector("nav a")).focus({ preventScroll: true });
+    };
+    const fermer = () => {
+      if (tiroir.hidden) return;
+      tiroir.classList.remove("ouvert"); document.documentElement.classList.remove("tiroir-ouvert");
+      burger.setAttribute("aria-expanded", "false");
+      setTimeout(() => { if (!tiroir.classList.contains("ouvert")) tiroir.hidden = true; }, document.documentElement.dataset.anim === "off" ? 0 : 450);
+    };
+    burger.addEventListener("click", ouvrir);
+    tiroir.addEventListener("click", (e) => { if (e.target.closest("[data-ferme-tiroir]")) fermer(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") fermer(); });
+  }
+
   window.Vigie = { observer, animees };
 })();

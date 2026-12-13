@@ -13,7 +13,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
-from . import carte
+from . import carte, contexte
 from . import comptes
 from . import executions as ex
 from . import moteur
@@ -246,7 +246,8 @@ def _bilan_equipage(e: dict) -> list[str]:
     ]
 
 
-def accueil(request):
+def _tableau(request) -> dict:
+    """Tout ce que montrent l'accueil et les pages des rubriques : la dernière analyse, le trafic, les prévisions."""
     executions = ex.lister()
     for e in executions:
         e["niveau_aff"] = _niveau(e["niveau"])
@@ -283,7 +284,7 @@ def accueil(request):
         "meteo": meteo,
         "score_css": f"{scores['global']:.1f}" if scores else "0",
         "barres": _barres(scores),
-        "evenements": evenements[:12],
+        "evenements": evenements,
         "trafic": trafic,
         "previsions": previsions,
         "reperes": carte.reperes(evenements[:12]),
@@ -296,7 +297,66 @@ def accueil(request):
         "erreur": request.GET.get("erreur", ""),
         **_formulaire(request),
     }
-    return render(request, "suivi/accueil.html", contexte)
+    return contexte
+
+
+# Les pages des rubriques : intitulé, phrase, morceau de page, et ce qu'on dit quand il n'y a encore rien à montrer
+PAGES = {
+    "maintenant": {"titre": "En ce moment", "surtitre": "Le port à l'instant", "gabarit": "suivi/_maintenant.html",
+                   "phrase": "Le temps et la mer au port, ce qui a changé depuis la dernière analyse, et vos questions à la Vigie."},
+    "detroit": {"titre": "Le détroit sous surveillance", "surtitre": "Bab el-Mandeb et le golfe d'Aden", "gabarit": "suivi/_detroit.html",
+                "phrase": "Où se passent les faits relevés, et ce que pèse chaque catégorie dans le score."},
+    "les_navires": {"titre": "Les navires", "surtitre": "Trafic mesuré par satellite", "gabarit": "suivi/_trafic.html",
+                    "vide": "Les mesures de trafic apparaîtront après la première analyse."},
+    "previsions": {"titre": "Les trois prochaines semaines", "surtitre": "Prévisions", "gabarit": "suivi/_prevoir.html",
+                   "phrase": "Combien de navires par jour à Djibouti et à Bab el-Mandeb, avec la marge d'erreur.",
+                   "vide": "Les prévisions apparaîtront après la première analyse."},
+    "evenements": {"titre": "Les événements", "surtitre": "La dernière analyse", "gabarit": "suivi/_evenements.html",
+                   "phrase": "Chaque fait relevé dans la presse, rangé dans son conteneur.",
+                   "vide": "Aucun événement pour l'instant : lancez l'équipage pour une première analyse."},
+    "journal": {"titre": "Journal de bord", "surtitre": "Toutes les analyses", "gabarit": "suivi/_journal.html",
+                "phrase": "Le score analyse après analyse, et chaque sortie de l'équipage."},
+}
+COULEURS = {"maintenant": ("var(--lagon)", "#fff"), "detroit": ("var(--corail)", "#fff"), "les_navires": ("#1f5f8b", "#fff"),
+            "previsions": ("var(--soleil)", "var(--encre)"), "evenements": ("#2f7d4f", "#fff"), "epreuve": ("#5b4a8b", "#fff"),
+            "journal": ("var(--fond)", "#fff")}
+
+
+def _salles(t: dict) -> list[dict]:
+    """Les tuiles du tableau de bord, chacune avec une phrase tirée des données du moment."""
+    d, ch, tr, pr = t["derniere"], t["changements"], (t["trafic"] or {}).get("bab"), (t["previsions"] or {}).get("lieux")
+    h = pr[0]["horizons"][0] if pr and pr[0].get("horizons") else None
+    resumes = {
+        "maintenant": f"{ch['nb']} nouveau{'x' if ch['nb'] > 1 else ''} fait{'s' if ch['nb'] > 1 else ''} depuis la dernière fois" if ch else "Météo, mer et image satellite du port",
+        "detroit": f"Score {str(d['score']).replace('.', ',')} sur 100, niveau {d['niveau_aff']['label'].lower()}" if d and d.get("niveau_aff") else "La carte de la crise",
+        "les_navires": f"{tr['recent_txt']} navires par jour à Bab el-Mandeb" if tr else "Le trafic mesuré par satellite",
+        "previsions": f"{pr[0]['nom']} : {h['valeur']} par jour ({h['dates']})" if h else "Les trois prochaines semaines",
+        "evenements": f"{len(t['evenements'])} faits relevés dans la dernière analyse" if t["evenements"] else "Les faits de la dernière analyse",
+        "epreuve": "La crise de 2023 rejouée, semaine après semaine",
+        "journal": f"{len(t['executions'])} analyse{'s' if len(t['executions']) > 1 else ''} de l'équipage",
+    }
+    return [{**l, "resume": resumes[l["nom"]], "couleur": COULEURS[l["nom"]][0], "encre": COULEURS[l["nom"]][1]}
+            for l in contexte.liens() if l["nom"] != "accueil"]
+
+
+def accueil(request):
+    t = _tableau(request)
+    return render(request, "suivi/accueil.html", {**t, "salles": _salles(t)})
+
+
+def page(request, nom: str):
+    """Une rubrique sur sa propre page : un bandeau de mer, le morceau de page, et les pages voisines."""
+    t = _tableau(request)
+    p = dict(PAGES[nom])
+    if nom == "les_navires" and t["trafic"]:
+        p["phrase"] = t["trafic"].get("titre", "")
+    vide = {"les_navires": not (t["trafic"] or {}).get("bab"), "previsions": not t["previsions"], "evenements": not t["evenements"]}
+    if vide.get(nom):
+        p["gabarit"] = None
+    tous = contexte.liens(nom)
+    k = next(i for i, l in enumerate(tous) if l["nom"] == nom)
+    return render(request, "suivi/page.html", {**t, "page": p, "precedente": tous[k - 1] if k else None,
+                                                "suivante": tous[k + 1] if k + 1 < len(tous) else None})
 
 
 def navires(request):

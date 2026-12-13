@@ -46,7 +46,7 @@ TEMPLATES = [
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [],
         "APP_DIRS": True,
-        "OPTIONS": {"context_processors": ["django.template.context_processors.request", "suivi.contexte.en_ligne", "suivi.contexte.compte"]},
+        "OPTIONS": {"context_processors": ["django.template.context_processors.request", "suivi.contexte.en_ligne", "suivi.contexte.compte", "suivi.contexte.navigation"]},
     }
 ]
 
