@@ -8,6 +8,8 @@ import '../theme.dart';
 import '../widgets/analyse.dart';
 import '../widgets/commun.dart';
 import '../widgets/mer.dart';
+import '../widgets/salle.dart';
+import 'connexion.dart';
 
 const etapes = [
   ('Le Guetteur', 'Collecte', Icons.visibility_rounded),
@@ -154,7 +156,7 @@ class EcranAnalyse extends StatelessWidget {
     return Scaffold(
       body: Chargeur(
         charger: () => Api.analyse(id),
-        construire: (context, d, _) {
+        construire: (context, d, recharger) {
           final meteo = d.m('meteo') ?? {};
           final mer = Mer.de(meteo.t('mer'));
           final minSources = (d.n('min_sources') ?? 5).toInt();
@@ -209,6 +211,8 @@ class EcranAnalyse extends StatelessWidget {
                     ),
                   if (d.m('synthese') != null) BlocSynthese(d.m('synthese')!, rang: rang++),
                   if (d.l('barres').isNotEmpty) BlocCategories(d.l('barres'), rang: rang++),
+                  if (d.m('validation') != null)
+                    SalleValidation(id: id, validation: d.m('validation')!, faits: d.l('evenements'), recharger: recharger, rang: rang++),
                   if (d.l('evenements').isNotEmpty)
                     Bloc(
                       intitule: 'Tous les faits (${d.l('evenements').length})',
@@ -247,8 +251,19 @@ class EcranAnalyse extends StatelessWidget {
   }
 }
 
-/// La fenêtre de lancement : modèle, période, exigence de sources, et le code d'accès en ligne.
+/// La fenêtre de lancement : modèle, période, exigence de sources. Il faut un compte d'officier ou de validateur.
 Future<void> lancerAnalyse(BuildContext context, Map<String, dynamic> f) async {
+  if (!Session.peut('lancer')) {
+    if (Session.compte.value == null && Session.comptesActifs) {
+      if (!await seConnecter(context) || !context.mounted) return;
+    }
+    if (!Session.peut('lancer')) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Votre rôle (${Session.roleLabel.toLowerCase()}) ne permet pas de lancer une analyse.')));
+      }
+      return;
+    }
+  }
   await showModalBottomSheet(
     context: context,
     isScrollControlled: true,
@@ -277,15 +292,8 @@ class _LancementState extends State<_Lancement> {
   late double sources = (defauts.n('min_sources') ?? 5);
   bool collecteSeule = false, envoi = false;
   String? erreur;
-  final code = TextEditingController();
 
   static const noms = {'local': 'Modèles locaux', 'gemini': 'Gemini', 'claude': 'Claude'};
-
-  @override
-  void dispose() {
-    code.dispose();
-    super.dispose();
-  }
 
   Future<void> _lancer() async {
     setState(() {
@@ -294,7 +302,6 @@ class _LancementState extends State<_Lancement> {
     });
     try {
       final r = await Api.lancer({
-        'code': code.text,
         'fournisseur': fournisseur,
         'jours': jours.round(),
         'min_sources': sources.round(),
@@ -314,14 +321,6 @@ class _LancementState extends State<_Lancement> {
   @override
   Widget build(BuildContext context) {
     final f = widget.f;
-    if (f['analyses_ouvertes'] != true) {
-      return const Padding(
-        padding: EdgeInsets.fromLTRB(24, 0, 24, 40),
-        child: Text(
-          'Sur la version en ligne, les analyses ne sont pas encore ouvertes : le code d\'accès n\'est pas réglé. On peut consulter les analyses déjà faites.',
-        ),
-      );
-    }
     final modeles = f.m('modeles') ?? {};
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 30),
@@ -352,13 +351,8 @@ class _LancementState extends State<_Lancement> {
             value: collecteSeule,
             onChanged: (v) => setState(() => collecteSeule = v),
           ),
-          if (f['code_requis'] == true) ...[
-            const SizedBox(height: 6),
-            TextField(
-              controller: code,
-              obscureText: true,
-              decoration: const InputDecoration(labelText: 'Code d\'accès', border: OutlineInputBorder(), prefixIcon: Icon(Icons.key_rounded)),
-            ),
+          if (Api.adresse == Api.enLigne) ...[
+            Text('Lancée par ${Session.compte.value?.t('nom') ?? 'le poste du projet'}.', style: const TextStyle(color: C.encre2)),
             const Padding(
               padding: EdgeInsets.only(top: 6),
               child: Text(
@@ -450,6 +444,34 @@ class _EcranDirectState extends State<EcranDirect> {
         backgroundColor: C.basalte,
         foregroundColor: Colors.white,
         title: Text(fini ? 'Analyse ${d.t('etat') == 'termine' ? 'terminée' : 'arrêtée'}' : 'En direct', style: titre(26, couleur: Colors.white)),
+        actions: [
+          if (d != null && !fini && Session.peut('arreter'))
+            IconButton(
+              tooltip: 'Arrêter l\'analyse',
+              icon: const Icon(Icons.stop_circle_rounded, color: C.corail, size: 30),
+              onPressed: () async {
+                final oui = await showDialog<bool>(
+                  context: context,
+                  builder: (c) => AlertDialog(
+                    title: const Text('Arrêter l\'analyse ?'),
+                    content: const Text('L\'équipage rentre au port : ce qui est fait est gardé, le reste est abandonné.'),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Continuer')),
+                      FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Arrêter')),
+                    ],
+                  ),
+                );
+                if (oui == true) {
+                  try {
+                    await Api.arreter(widget.id);
+                    _lire();
+                  } on ErreurApi catch (e) {
+                    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+                  }
+                }
+              },
+            ),
+        ],
       ),
       body: d == null
           ? (erreur != null ? Erreur(message: erreur!, reessayer: _lire) : const Center(child: CircularProgressIndicator(color: C.soleil)))

@@ -4,6 +4,8 @@ from . import api, views
 
 urlpatterns = [
     path("", views.accueil, name="accueil"),
+    path("connexion/", views.connexion, name="connexion"),
+    path("deconnexion/", views.deconnexion, name="deconnexion"),
     path("lancer/", views.lancer, name="lancer"),
     path("navires/", views.navires, name="navires"),
     path("capteurs/", views.capteurs, name="capteurs"),
@@ -29,4 +31,10 @@ urlpatterns = [
     path("api/question/", api.question),
     path("api/epreuve/", api.epreuve),
     path("api/lancer/", api.lancer),
+    path("api/connexion/", api.connexion),
+    path("api/moi/", api.moi),
+    path("api/analyses/<str:ident>/decider/", api.decider),
+    path("api/analyses/<str:ident>/signer/", api.signer),
+    path("api/analyses/<str:ident>/rouvrir/", api.rouvrir),
+    path("api/analyses/<str:ident>/arreter/", api.arreter),
 ]

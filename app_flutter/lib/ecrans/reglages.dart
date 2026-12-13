@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../api.dart';
 import '../theme.dart';
+import 'connexion.dart';
 
 class EcranReglages extends StatefulWidget {
   const EcranReglages({super.key});
@@ -32,6 +33,23 @@ class _EcranReglagesState extends State<EcranReglages> {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
+          Text('Mon compte', style: titre(24)),
+          const SizedBox(height: 8),
+          ValueListenableBuilder(
+            valueListenable: Session.compte,
+            builder: (context, c, _) => Card(
+              child: ListTile(
+                leading: CircleAvatar(backgroundColor: C.fond, child: Icon(c == null ? Icons.person_outline_rounded : iconeRole(c.t('role')), color: C.soleil)),
+                title: Text(c == null ? 'Visiteur, lecture seule' : c.t('nom')),
+                subtitle: Text(c == null ? 'Connectez-vous pour lancer, trier ou signer.' : '${c.t('role_label')} · ${c.t('fonction')}'),
+                trailing: c == null
+                    ? FilledButton(onPressed: () => seConnecter(context), child: const Text('Connexion'))
+                    : TextButton(onPressed: Session.oublier, child: const Text('Déconnexion')),
+                onTap: c == null ? null : () => montrerCompte(context),
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
           Text('Le site lu par l\'application', style: titre(24)),
           const SizedBox(height: 8),
           const Text(

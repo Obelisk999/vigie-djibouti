@@ -8,11 +8,19 @@ L'application mobile du site Vigie Djibouti. Elle ne refait aucun calcul : elle 
 | Le port | La mer du jour (calme, agitée, tempête), le score, le journal de bord, les faits et leurs sources, le trafic, les prévisions, l'équipage, l'historique | `/api/accueil/` |
 | Météo | Temps, vent, vagues, cinq jours, alertes, séismes, image satellite | `/api/capteurs/` |
 | Navires | Les navires à quai, par famille, et ceux qu'on attend à Doraleh | `/api/navires/` |
-| Analyses | Toutes les analyses, le détail de chacune, le lancement d'une nouvelle et son suivi en direct | `/api/analyses/`, `/api/lancer/` |
+| Analyses | Toutes les analyses, le détail de chacune, la salle de validation, le lancement d'une nouvelle et son suivi en direct | `/api/analyses/`, `/api/lancer/` |
 | Épreuve | La crise de 2023 rejouée et les mesures des modèles | `/api/epreuve/` |
 
 « Demander à la Vigie » (loupe en haut de l'accueil) utilise `/api/question/`. Les réglages (curseurs en haut de l'accueil)
 changent l'adresse du site lu : le site en ligne par défaut, ou le PC du projet sur le même réseau.
+
+## Comptes
+
+Sans compte, l'application lit tout. Pour agir, se connecter (icône de profil en haut de l'accueil, ou Réglages) avec un compte
+créé par `gerer_comptes.bat` : l'officier de permanence lance, arrête, trie les faits et signe un niveau vert ; le validateur
+(commandant de port, agent de sûreté) signe aussi l'orange, et le rouge à deux. Les rôles sont ceux du site (README principal).
+Le site donne un jeton de 30 jours (`/api/connexion/`), gardé sur le téléphone ; le mot de passe n'est pas gardé.
+Se déconnecter, ou changer d'adresse de site, efface le jeton.
 
 ## Installer sur un téléphone Android
 

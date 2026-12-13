@@ -4,30 +4,40 @@
     <div class="salle-tete">
       <div><h2>Qui valide ? Vous.</h2><p>L'agent propose, un responsable décide. Écartez un fait douteux&nbsp;: le niveau se recalcule aussitôt, et l'agent s'en souviendra.</p></div>
       <div class="cadran {{ validation.scores.niveau|default:scores.niveau }}" id="cadran"><b id="v-score">{{ validation.scores.global|default:scores.global|floatformat:"-1" }}</b><span id="v-niveau">niveau {{ validation.scores.niveau|default:scores.niveau }}</span></div>
-      {% if validation.signature %}<div class="tampon"><b>Validé</b><span>{{ validation.signature.nom }}<br>{{ validation.signature.le }}</span></div>{% endif %}
+      {% if validation.signature %}<div class="tampon"><b>Validé</b><span>{{ validation.signature.nom }}{% if validation.signature.visa %} et {{ validation.signature.visa.nom }}{% endif %}<br>{{ validation.signature.le }}</span></div>
+      {% elif validation.visa %}<div class="tampon visa"><b>1er visa</b><span>{{ validation.visa.nom }}<br>{{ validation.visa.le }}</span></div>{% endif %}
     </div>
     <ul class="dossiers">
       {% for ev in evenements %}
       <li class="dossier {{ ev.effet }}" data-fait="{{ ev.numero }}" data-decision="{{ ev.decision|default:'' }}">
         <span class="mono">{{ ev.numero|stringformat:"02d" }}</span>
         <div><a href="#evt-{{ ev.numero }}" dir="auto">{{ ev.titre }}</a><small>{{ ev.effet_label }}, {{ ev.nb_sources|default:0 }} média{{ ev.nb_sources|pluralize }}{% if ev.poids %}, pèse {{ ev.poids|floatformat:2 }} dans le score{% else %}, ne pèse pas dans le score{% endif %}</small></div>
-        {% if not validation.signature %}<div class="choix-fait"><button type="button" data-choix="accepte" aria-label="Accepter ce fait">✓</button><button type="button" data-choix="refuse" aria-label="Écarter ce fait">✕</button></div>{% endif %}
+        {% if not validation.signature and not validation.visa and droits.decider %}<div class="choix-fait"><button type="button" data-choix="accepte" aria-label="Accepter ce fait">✓</button><button type="button" data-choix="refuse" aria-label="Écarter ce fait">✕</button></div>{% endif %}
       </li>
       {% endfor %}
     </ul>
     {% if validation.signature %}
     <form method="post" action="{% url 'signer' ident %}" class="signature-faite">{% csrf_token %}
-      <p><b>{{ validation.signature.nom }}</b>{% if validation.signature.fonction %}, {{ validation.signature.fonction }}{% endif %}, a validé cette analyse le {{ validation.signature.le }}.{% if validation.signature.remarque %} « {{ validation.signature.remarque }} »{% endif %}</p>
-      <a class="bouton" href="{% url 'fiche' ident %}">Fiche à imprimer</a><button class="bouton petit" name="rouvrir" value="1">Rouvrir</button>
+      {% with s=validation.signature %}<p>{% if s.visa %}<b>{{ s.visa.nom }}</b>{% if s.visa.fonction %}, {{ s.visa.fonction }}{% endif %}, puis <b>{{ s.nom }}</b>{% if s.fonction %}, {{ s.fonction }}{% endif %}, ont validé cette analyse ; dernière signature le {{ s.le }}.{% else %}<b>{{ s.nom }}</b>{% if s.fonction %}, {{ s.fonction }}{% endif %}, a validé cette analyse le {{ s.le }}.{% endif %}{% if s.remarque %} « {{ s.remarque }} »{% endif %}{% if s.visa.remarque %} « {{ s.visa.remarque }} »{% endif %}</p>{% endwith %}
+      <a class="bouton" href="{% url 'fiche' ident %}">Fiche à imprimer</a>{% if droits.rouvrir %}<button class="bouton petit" name="rouvrir" value="1">Rouvrir</button>{% endif %}
     </form>
+    {% else %}
+    {% if validation.visa %}<form method="post" action="{% url 'signer' ident %}" class="signature-faite">{% csrf_token %}
+      <p>Niveau rouge : <b>{{ validation.visa.nom }}</b>{% if validation.visa.fonction %}, {{ validation.visa.fonction }}{% endif %}, a posé un premier visa le {{ validation.visa.le }}. Il faut la signature d'un second validateur.</p>
+      {% if droits.rouvrir %}<button class="bouton petit" name="rouvrir" value="1">Retirer le visa</button>{% endif %}
+    </form>{% endif %}
+    {% if not signature_etat.permise %}<p class="signer-refus">{{ signature_etat.raison }}{% if not compte and comptes_actifs %} <a class="bouton petit" href="{% url 'connexion' %}?suivant={{ request.get_full_path|urlencode }}">Se connecter</a>{% endif %}</p>
     {% else %}
     <form method="post" action="{% url 'signer' ident %}" class="signer" id="signer">{% csrf_token %}
       <h3>Contrôle avant signature</h3>
       <div class="controle">{% for cle, texte in controle %}<label><input type="checkbox" name="coche" value="{{ cle }}"><span>{{ texte }}</span></label>{% endfor %}</div>
       <p class="officiels">Avis officiels du jour : <a href="https://www.ukmto.org/" target="_blank" rel="noopener">UKMTO</a> <a href="https://www.maritime.dot.gov/msci-advisories" target="_blank" rel="noopener">MARAD</a> <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">PortWatch</a></p>
-      <div class="signer-champs"><label>Nom<input name="nom" maxlength="60" required></label><label>Fonction<input name="fonction" maxlength="60" placeholder="Capitainerie"></label><label>Remarque<input name="remarque" maxlength="400"></label></div>
-      <button class="bouton" id="v-signer" disabled>Tamponner et valider</button> <span class="muet" id="v-reste"></span>
+      {% if poste_local %}<div class="signer-champs"><label>Nom<input name="nom" maxlength="60" required></label><label>Fonction<input name="fonction" maxlength="60" placeholder="Capitainerie"></label><label>Remarque<input name="remarque" maxlength="400"></label></div>
+      {% else %}<p class="signer-qui">Vous signez en tant que <b>{{ compte.nom }}</b>, {{ compte.fonction|default:compte.role_label|lower }}. Niveau à valider : {{ signature_etat.niveau }}.</p>
+      <div class="signer-champs"><label>Remarque<input name="remarque" maxlength="400"></label></div>{% endif %}
+      <button class="bouton" id="v-signer" disabled>{% if signature_etat.niveau == "rouge" and not validation.visa %}Poser le premier visa{% else %}Tamponner et valider{% endif %}</button> <span class="muet" id="v-reste"></span>
     </form>
+    {% endif %}
     {% endif %}
   </div>
 </section>

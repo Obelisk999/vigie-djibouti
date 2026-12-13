@@ -1,14 +1,13 @@
 """L'API de l'application mobile (Flutter) : les mêmes données que les pages, en JSON.
 
-Lecture libre, comme le site. Une seule écriture : lancer une analyse, qui demande le code d'accès en ligne.
+Lecture libre, comme le site (sauf en mode privé, VIGIE_PRIVE=1). Les actions suivent les rôles de suivi/comptes.py :
+l'application se connecte par /api/connexion/ et envoie ensuite son jeton dans l'en-tête Authorization: Bearer.
 Les réponses portent un en-tête CORS ouvert : l'application web (Flutter web) peut lire l'API depuis une autre adresse.
 """
 
 from __future__ import annotations
 
-import hmac
 import json
-import time
 from datetime import datetime
 
 from django.conf import settings
@@ -16,6 +15,7 @@ from django.http import Http404, JsonResponse
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 
+from . import comptes
 from . import executions as ex
 from . import moteur
 from . import views as v
@@ -29,7 +29,7 @@ def _json(donnees: dict, status: int = 200) -> JsonResponse:
 
 def _cors(r):
     r["Access-Control-Allow-Origin"] = "*"
-    r["Access-Control-Allow-Headers"] = "Content-Type"
+    r["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     r["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
     return r
 
@@ -92,10 +92,22 @@ def _resume(e: dict) -> dict:
             "message": e.get("message", "")}
 
 
-def _formulaire() -> dict:
-    f = v._formulaire()
-    return {"analyses_ouvertes": f["analyses"], "code_requis": settings.EN_LIGNE, "choix": f["choix"], "modeles": f["modeles"],
-            "defauts": f["defauts"], "en_cours": f["en_cours"]}
+def _formulaire(request) -> dict:
+    f = v._formulaire(request)
+    return {"analyses_ouvertes": f["analyses"], "choix": f["choix"], "modeles": f["modeles"], "defauts": f["defauts"], "en_cours": f["en_cours"]}
+
+
+def _moi(request) -> dict:
+    c = request.compte
+    return {"compte": c.public() if c and c is not comptes.POSTE_LOCAL else None, "droits": comptes.droits(c),
+            "comptes_actifs": comptes.actifs(), "lecture_publique": settings.LECTURE_PUBLIQUE}
+
+
+def _corps(request) -> dict:
+    try:
+        return json.loads(request.body or b"{}")
+    except ValueError:
+        return {}
 
 
 @_ouvert
@@ -124,8 +136,8 @@ def accueil(request):
             "signature": ex.lire_validation(derniere["id"]).get("signature"),
         }
     sortie |= {"historique": [{**h, "niveau": h["niveau"]} for h in ex.historique()], "min_sources": ex.AGENT.MIN_SOURCES,
-               "direct": next((e["id"] for e in executions if e["etat"] == "en_cours"), None), "formulaire": _formulaire(),
-               "en_ligne": settings.EN_LIGNE}
+               "direct": next((e["id"] for e in executions if e["etat"] == "en_cours"), None), "formulaire": _formulaire(request),
+               "en_ligne": settings.EN_LIGNE, "moi": _moi(request)}
     return _json(sortie)
 
 
@@ -147,7 +159,7 @@ def navires(request):
 
 @_ouvert
 def analyses(request):
-    return _json({"analyses": [_resume(e) for e in ex.lister()], "formulaire": _formulaire()})
+    return _json({"analyses": [_resume(e) for e in ex.lister()], "formulaire": _formulaire(request), "moi": _moi(request)})
 
 
 @_ouvert
@@ -172,8 +184,21 @@ def analyse(request, ident: str):
         "nb_articles": len(donnees["articles"]), "nb_medias": ex.nb_medias(ident), "min_sources": min_sources,
         "etapes": [{"nom": e["nom"], "tache": e["tache"], "etat": e["etat"]} for e in v._etapes(prog)],
         "rapport": _absolu(request, reverse("rapport_html", args=[ident])) if (ex.dossier(ident) / "rapport.html").exists() else None,
+        "validation": _validation(request, ident, scores, donnees["validation"]) if scores else None,
+        "arretable": ex.arretable(ident), "moi": _moi(request),
         "page": _absolu(request, reverse("execution", args=[ident])),
     })
+
+
+def _validation(request, ident: str, scores: dict | None, val: dict) -> dict:
+    """La salle de validation : décisions, visa, signature, et ce que ce compte peut y faire."""
+    s = v._signature(request, ident, scores, val)
+    sc = val.get("scores") or scores or {}
+    return {"decisions": val.get("decisions", {}), "signature": val.get("signature"), "visa": val.get("visa"),
+            "score": sc.get("global"), "niveau": _niveau(sc.get("niveau")), "niveau_exige": s["niveau"],
+            "peut_signer": s["permise"], "raison": s["raison"], "controle": [{"cle": k, "texte": t} for k, t in moteur.CONTROLE],
+            "peut_decider": comptes.droits(request.compte)["decider"] and not val.get("signature") and not val.get("visa"),
+            "peut_rouvrir": comptes.droits(request.compte)["rouvrir"] and bool(val.get("signature") or val.get("visa"))}
 
 
 @_ouvert
@@ -196,20 +221,12 @@ def epreuve(request):
 
 
 @_ouvert
+@comptes.exige("lancer")
 def lancer(request):
-    """Lance une analyse. Corps JSON : {code, fournisseur, jours, min_sources, collecte_seule}."""
+    """Lance une analyse. Corps JSON : {fournisseur, jours, min_sources, collecte_seule}."""
     if request.method != "POST":
         return _json({"erreur": "Utilisez POST."}, status=405)
-    try:
-        corps = json.loads(request.body or b"{}")
-    except ValueError:
-        return _json({"erreur": "Requête illisible."}, status=400)
-    if settings.EN_LIGNE:
-        if not settings.CODE_ACCES:
-            return _json({"erreur": v.EN_LIGNE_MSG}, status=403)
-        if not hmac.compare_digest(str(corps.get("code", "")).encode(), settings.CODE_ACCES.encode()):
-            time.sleep(2)   # freine les essais au hasard
-            return _json({"erreur": "Code d'accès incorrect : aucune analyse lancée."}, status=403)
+    corps = _corps(request)
     fournisseur = corps.get("fournisseur") if corps.get("fournisseur") in v._choix() else v._choix()[0]
 
     def entier(nom: str, defaut: int, mini: int, maxi: int) -> int:
@@ -224,3 +241,82 @@ def lancer(request):
     except RuntimeError as exc:
         return _json({"erreur": str(exc)}, status=409)
     return _json({"id": ident, "fournisseur": fournisseur})
+
+
+# --- Comptes et validation ---------------------------------------------------------------------
+
+@_ouvert
+def connexion(request):
+    """{identifiant, mot_de_passe} -> {jeton, compte, droits}. Le jeton dure 30 jours."""
+    if request.method != "POST":
+        return _json({"erreur": "Utilisez POST."}, status=405)
+    corps = _corps(request)
+    c = comptes.verifier(str(corps.get("identifiant", "")), str(corps.get("mot_de_passe", "")))
+    if not c:
+        return _json({"erreur": "Identifiant ou mot de passe incorrect."}, status=401)
+    return _json({"jeton": comptes.jeton(c), "compte": c.public(), "droits": comptes.droits(c)})
+
+
+@_ouvert
+def moi(request):
+    return _json(_moi(request))
+
+
+def _poste(request, ident: str) -> dict | None:
+    if request.method != "POST":
+        return None
+    if not ex.dossier(ident).exists():
+        raise Http404
+    return _corps(request)
+
+
+@_ouvert
+@comptes.exige("decider")
+def decider(request, ident: str):
+    corps = _poste(request, ident)
+    if corps is None:
+        return _json({"erreur": "Utilisez POST."}, status=405)
+    try:
+        moteur.decider(ident, int(corps.get("numero", 0)), str(corps.get("decision", "")))
+    except (ValueError, TypeError) as exc:
+        return _json({"erreur": str(exc)}, status=400)
+    return _json(_validation(request, ident, ex.scores(ident), ex.lire_validation(ident)))
+
+
+@_ouvert
+@comptes.exige("signer_vert")
+def signer(request, ident: str):
+    """{coches: [...les six clés...], remarque}. Signe sous le nom du compte connecté."""
+    corps = _poste(request, ident)
+    if corps is None:
+        return _json({"erreur": "Utilisez POST."}, status=405)
+    val = ex.lire_validation(ident)
+    s = v._signature(request, ident, ex.scores(ident), val)
+    if not s["permise"]:
+        return _json({"erreur": s["raison"]}, status=403)
+    coches = [k for k, _ in moteur.CONTROLE if k in (corps.get("coches") or [])]
+    if len(coches) != len(moteur.CONTROLE):
+        return _json({"erreur": "Cochez les six points de contrôle avant de signer."}, status=400)
+    c = request.compte
+    nom = c.nom if c is not comptes.POSTE_LOCAL else (str(corps.get("nom", "")).strip() or "Poste du projet")
+    moteur.signer(ident, nom, c.fonction or c.role_label if c is not comptes.POSTE_LOCAL else str(corps.get("fonction", "")).strip(),
+                  coches, str(corps.get("remarque", "")).strip(), identifiant=c.identifiant, double=s["niveau"] == "rouge")
+    return _json(_validation(request, ident, ex.scores(ident), ex.lire_validation(ident)))
+
+
+@_ouvert
+@comptes.exige("rouvrir")
+def rouvrir(request, ident: str):
+    if _poste(request, ident) is None:
+        return _json({"erreur": "Utilisez POST."}, status=405)
+    moteur.rouvrir(ident)
+    return _json(_validation(request, ident, ex.scores(ident), ex.lire_validation(ident)))
+
+
+@_ouvert
+@comptes.exige("arreter")
+def arreter(request, ident: str):
+    if _poste(request, ident) is None:
+        return _json({"erreur": "Utilisez POST."}, status=405)
+    ex.arreter(ident)
+    return _json({"ok": True})

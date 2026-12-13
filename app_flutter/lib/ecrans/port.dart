@@ -9,6 +9,7 @@ import '../widgets/analyse.dart';
 import '../widgets/commun.dart';
 import '../widgets/mer.dart';
 import 'analyses.dart';
+import 'connexion.dart';
 import 'question.dart';
 import 'reglages.dart';
 
@@ -45,6 +46,17 @@ class EcranPort extends StatelessWidget {
                               tooltip: 'Demander à la Vigie',
                               icon: Icon(Icons.travel_explore_rounded, color: mer.texte),
                               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const EcranQuestion())),
+                            ),
+                            ValueListenableBuilder(
+                              valueListenable: Session.compte,
+                              builder: (context, c, _) => IconButton(
+                                tooltip: c == null ? 'Se connecter' : '${c.t('nom')} · ${c.t('role_label')}',
+                                icon: Icon(c == null ? Icons.account_circle_outlined : iconeRole(c.t('role')), color: mer.texte),
+                                onPressed: () async {
+                                  await montrerCompte(context);
+                                  recharger();
+                                },
+                              ),
                             ),
                             IconButton(
                               tooltip: 'Réglages',

@@ -3,9 +3,12 @@
     <button type="button" class="fermer" data-ferme="depart" aria-label="Fermer">✕</button></div>
   {% if not analyses %}
   <div class="en-ligne">
-    <p>Cette version en ligne présente les analyses déjà faites par l'agent : journal de bord, briefings, fiches, prévisions et rejeu de la crise de 2023.</p>
-    <p class="muet">Les nouvelles analyses s'ouvrent quand le code d'accès est réglé dans Render. Sur le poste du projet, elles se lancent avec lancer_interface.bat.</p>
+    {% if compte %}<p>Votre rôle, {{ compte.role_label|lower }}, permet de consulter les analyses, pas d'en lancer.</p>
+    <p class="muet">Les analyses se lancent avec un compte d'officier de permanence ou de validateur.</p>
     <button type="button" class="bouton" data-ferme="depart">Compris</button>
+    {% else %}<p>Lancer une analyse demande un compte : officier de permanence (capitainerie) ou validateur (commandant de port, sûreté).</p>
+    <p class="muet">Sans compte, on consulte les analyses déjà faites : journal de bord, briefings, fiches, prévisions et rejeu de la crise de 2023.</p>
+    <a class="bouton" href="{% url 'connexion' %}?suivant={{ request.get_full_path|urlencode }}">Se connecter</a>{% endif %}
   </div>
   {% else %}
   <form method="post" action="{% url 'lancer' %}">
@@ -33,13 +36,7 @@
       <label><input type="checkbox" name="sans_relance"> Ne pas rechercher de sources supplémentaires</label>
       <label><input type="checkbox" name="collecte_seule"> Collecter seulement, sans le modèle</label>
     </div>
-    {% if en_ligne %}
-    <div>
-      <label class="etiquette" for="code"><span>Code d'accès</span></label>
-      <input id="code" name="code" type="password" required autocomplete="current-password">
-      <p class="muet">Une analyse faite ici reste visible jusqu'à ce que le site s'endorme, après 15 minutes sans visite. Gardez la page ouverte pendant l'analyse.</p>
-    </div>
-    {% endif %}
+    {% if en_ligne %}<p class="muet">Une analyse faite ici reste visible jusqu'à ce que le site s'endorme, après 15 minutes sans visite. Gardez la page ouverte pendant l'analyse.</p>{% endif %}
     <button type="submit" class="bouton" {% if en_cours %}disabled{% endif %}>Lancer l'analyse</button>
   </form>
   {% endif %}

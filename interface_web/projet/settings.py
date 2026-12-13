@@ -19,7 +19,11 @@ if HOTE := os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
     ALLOWED_HOSTS.append(HOTE)
     CSRF_TRUSTED_ORIGINS = [f"https://{HOTE}"]
 # En ligne, lancer une analyse demande ce code, choisi par le propriétaire dans Render : sans lui, pas d'analyse
-CODE_ACCES = os.environ.get("VIGIE_CODE", "")
+# Les comptes (suivi/comptes.py) : variable VIGIE_COMPTES en ligne, fichier comptes.txt sur le PC (jamais envoyé sur GitHub)
+_FICHIER_COMPTES = AGENT_DIR / "comptes.txt"
+COMPTES_TEXTE = os.environ.get("VIGIE_COMPTES") or (_FICHIER_COMPTES.read_text(encoding="utf-8") if _FICHIER_COMPTES.exists() else "")
+# VIGIE_PRIVE=1 : les visiteurs sans compte ne voient plus rien (par défaut, la lecture reste ouverte)
+LECTURE_PUBLIQUE = os.environ.get("VIGIE_PRIVE") != "1"
 # Les modèles locaux en ligne : l'Ollama du PC du projet, joint par le tunnel (tunnel_ollama.py)
 OLLAMA_DISTANT = bool(os.environ.get("OLLAMA_URL"))
 
@@ -30,6 +34,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "suivi.comptes.Intendant",
 ]
 
 ROOT_URLCONF = "projet.urls"
@@ -40,7 +45,7 @@ TEMPLATES = [
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [],
         "APP_DIRS": True,
-        "OPTIONS": {"context_processors": ["django.template.context_processors.request", "suivi.contexte.en_ligne"]},
+        "OPTIONS": {"context_processors": ["django.template.context_processors.request", "suivi.contexte.en_ligne", "suivi.contexte.compte"]},
     }
 ]
 

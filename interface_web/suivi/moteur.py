@@ -64,6 +64,8 @@ def decider(ident: str, numero: int, decision: str) -> dict:
     v = validation(ident)
     if v.get("signature"):
         raise ValueError("analyse déjà signée")
+    if v.get("visa"):
+        raise ValueError("un premier visa est posé : rouvrez l'analyse pour changer les faits")
     avant = v["decisions"].get(str(numero))
     if decision in ("accepte", "refuse"):
         v["decisions"][str(numero)] = decision
@@ -82,11 +84,18 @@ def decider(ident: str, numero: int, decision: str) -> dict:
     return v
 
 
-def signer(ident: str, nom: str, fonction: str, coches: list[str], remarque: str) -> dict:
+def signer(ident: str, nom: str, fonction: str, coches: list[str], remarque: str, identifiant: str = "", double: bool = False) -> dict:
+    """Signe l'analyse. Niveau rouge (double=True) : la première signature n'est qu'un visa, la seconde, d'un autre validateur, valide."""
     v = validation(ident)
     v["scores"] = recalculer(ident, v["decisions"])
-    v["signature"] = {"nom": nom[:60], "fonction": fonction[:60], "remarque": remarque[:400], "coches": coches,
-                      "le": datetime.now(timezone.utc).strftime("%d/%m/%Y à %H:%M UTC")}
+    tampon = {"nom": nom[:60], "fonction": fonction[:60], "remarque": remarque[:400], "coches": coches,
+              "le": datetime.now(timezone.utc).strftime("%d/%m/%Y à %H:%M UTC"), "identifiant": identifiant}
+    if double and not v.get("visa"):
+        v["visa"] = tampon
+    else:
+        if v.get("visa"):
+            tampon["visa"] = v.pop("visa")
+        v["signature"] = tampon
     _ecrire(ident, v)
     return v
 
@@ -94,6 +103,7 @@ def signer(ident: str, nom: str, fonction: str, coches: list[str], remarque: str
 def rouvrir(ident: str) -> None:
     v = validation(ident)
     v.pop("signature", None)
+    v.pop("visa", None)
     _ecrire(ident, v)
 
 

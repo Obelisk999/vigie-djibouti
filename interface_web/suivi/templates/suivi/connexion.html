@@ -1,0 +1,20 @@
+{% extends "suivi/base.html" %}
+{% block titre %}Connexion, Vigie Djibouti{% endblock %}
+{% block contenu %}
+<section class="scene scene--connexion" data-scene data-mer="brume">
+  {% include "suivi/_ciel.html" %}
+  <div class="vague v1"></div><div class="vague v2 inverse"></div>
+  <form method="post" class="carte-connexion" action="{% url 'connexion' %}">{% csrf_token %}
+    <p class="surtitre">Salle de veille du port</p>
+    <h1>Montez à bord</h1>
+    <p class="muet">Officier de permanence, commandant de port, agent de sûreté ou lecteur : chacun voit les boutons de son rôle.</p>
+    {% if erreur %}<p class="alerte" role="alert">{{ erreur }}</p>{% endif %}
+    {% if sans_comptes %}<p class="alerte">Aucun compte n'est encore créé. Sur le PC du projet : gerer_comptes.bat. En ligne : la variable VIGIE_COMPTES dans Render.</p>{% endif %}
+    <input type="hidden" name="suivant" value="{{ suivant }}">
+    <label>Identifiant<input name="identifiant" autocomplete="username" required autofocus maxlength="40"></label>
+    <label>Mot de passe<input name="mot_de_passe" type="password" autocomplete="current-password" required></label>
+    <button class="bouton">Se connecter</button>
+    <a class="sans-compte" href="{{ suivant }}">Continuer sans compte, en lecture seule</a>
+  </form>
+</section>
+{% endblock %}

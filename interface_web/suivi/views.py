@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import hmac
 import json
 import re
-import time
 from datetime import datetime, timezone
 from urllib.parse import urlencode
 
@@ -16,6 +14,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from . import carte
+from . import comptes
 from . import executions as ex
 from . import moteur
 
@@ -79,11 +78,11 @@ def _choix() -> list[str]:
     return ["gemini", "local"] if settings.OLLAMA_DISTANT else ["gemini"]
 
 
-def _formulaire() -> dict:
+def _formulaire(request) -> dict:
     """Ce dont a besoin la fenêtre de lancement, présente sur toutes les pages."""
     return {
         "cles": ex.cles_disponibles(),
-        "analyses": not settings.EN_LIGNE or bool(settings.CODE_ACCES),
+        "analyses": comptes.droits(request.compte)["lancer"],
         "choix": _choix(),
         "defauts": {"jours": ex.AGENT.JOURS, "min_sources": ex.AGENT.MIN_SOURCES,
                     "fournisseur": "gemini" if settings.EN_LIGNE else ex.AGENT.FOURNISSEUR},
@@ -295,7 +294,7 @@ def accueil(request):
         "min_sources": ex.AGENT.MIN_SOURCES,
         "direct": next((e["id"] for e in executions if e["etat"] == "en_cours"), None),
         "erreur": request.GET.get("erreur", ""),
-        **_formulaire(),
+        **_formulaire(request),
     }
     return render(request, "suivi/accueil.html", contexte)
 
@@ -356,10 +355,43 @@ def epreuve(request):
     grille = lambda cas: [{"jours": j, "cases": [{**c, "aff": _niveau(c["niveau"])} for c in cas if c["jours"] == j]} for j in sorted({c["jours"] for c in cas})]
     return render(request, "suivi/epreuve.html", {
         "meteo": {"mer": "vert"}, "rejeu": rejeu["semaines"], "chemin": "M" + " L".join(f"{s['x']} {s['y']}" for s in rejeu["semaines"]),
-        "avant": grille(p["avant"] or []), "apres": grille(p["apres"] or []), "mesures": p["mesures"], "medias": (1, 3, 5, 10), **_formulaire()})
+        "avant": grille(p["avant"] or []), "apres": grille(p["apres"] or []), "mesures": p["mesures"], "medias": (1, 3, 5, 10), **_formulaire(request)})
 
 
-EN_LIGNE_MSG = "Version en ligne : les analyses ne sont pas encore ouvertes (code d'accès non réglé). On y consulte les analyses déjà faites."
+# --- Connexion ---------------------------------------------------------------------------------
+
+def _suivant(request) -> str:
+    """Où revenir après la connexion : seulement une adresse de ce site."""
+    s = request.POST.get("suivant") or request.GET.get("suivant") or "/"
+    return s if s.startswith("/") and not s.startswith("//") else "/"
+
+
+def connexion(request):
+    erreur = ""
+    if request.method == "POST":
+        c = comptes.verifier(request.POST.get("identifiant", ""), request.POST.get("mot_de_passe", ""))
+        if c:
+            r = redirect(_suivant(request))
+            comptes.poser_cookie(r, c)
+            return r
+        erreur = "Identifiant ou mot de passe incorrect."
+    return render(request, "suivi/connexion.html", {"erreur": erreur, "suivant": _suivant(request), "meteo": {"mer": "brume"},
+                                                    "sans_comptes": not comptes.comptes()})
+
+
+@require_POST
+def deconnexion(request):
+    r = redirect("accueil")
+    r.delete_cookie(comptes.COOKIE)
+    return r
+
+
+def _signature(request, ident: str, scores: dict | None, validation: dict) -> dict:
+    """Qui peut signer cette analyse, et pourquoi pas."""
+    agent = ((ex.etat_final(ex.dossier(ident)).get("scores") or ex._lire_json(ex.dossier(ident) / "scores.json")) or {}).get("niveau")
+    niveau = comptes.niveau_exige(agent, (validation.get("scores") or scores or {}).get("niveau"))
+    ok, raison = comptes.peut_signer(request.compte, niveau, validation)
+    return {"permise": ok, "raison": raison, "niveau": niveau, "visa": validation.get("visa")}
 
 
 def sante(request):
@@ -368,13 +400,8 @@ def sante(request):
 
 
 @require_POST
+@comptes.exige("lancer")
 def lancer(request):
-    if settings.EN_LIGNE:
-        if not settings.CODE_ACCES:
-            return redirect(f"{reverse('accueil')}?{urlencode({'erreur': EN_LIGNE_MSG})}")
-        if not hmac.compare_digest(request.POST.get("code", "").encode(), settings.CODE_ACCES.encode()):
-            time.sleep(2)   # freine les essais au hasard
-            return redirect(f"{reverse('accueil')}?{urlencode({'erreur': 'Code d’accès incorrect : aucune analyse lancée.'})}")
     fournisseur = request.POST.get("fournisseur", ex.AGENT.FOURNISSEUR)
     if fournisseur not in _choix():
         fournisseur = _choix()[0]
@@ -400,6 +427,7 @@ def lancer(request):
 
 
 @require_POST
+@comptes.exige("arreter")
 def arreter(request, ident: str):
     ex.arreter(ident)
     return redirect("execution", ident=ident)
@@ -549,12 +577,13 @@ def execution(request, ident: str):
         "souvenirs": sorted(donnees["souvenirs"] or [], key=lambda f: -(f.get("poids") or 0)),
         "capteurs": donnees["capteurs"],
         "validation": donnees["validation"],
+        "signature_etat": _signature(request, ident, donnees["scores"], donnees["validation"]) if donnees["scores"] else None,
         "controle": moteur.CONTROLE,
         "bulletin": moteur.bulletin(ident, min_sources) if prog["etat"] == "termine" else [],
         "arretable": ex.arretable(ident),
         "min_sources": min_sources,
         **ex.compteurs(ident),
-        **_formulaire(),
+        **_formulaire(request),
     }
     return render(request, "suivi/execution.html", contexte)
 
@@ -594,6 +623,7 @@ def _bilan_validation(v: dict) -> dict:
 
 
 @require_POST
+@comptes.exige("decider")
 def decider(request, ident: str):
     try:
         return JsonResponse(_bilan_validation(moteur.decider(ident, int(request.POST.get("numero", 0)), request.POST.get("decision", ""))))
@@ -602,11 +632,23 @@ def decider(request, ident: str):
 
 
 @require_POST
+@comptes.exige("signer_vert")
 def signer(request, ident: str):
+    c = request.compte
     if "rouvrir" in request.POST:
+        if not comptes.droits(c)["rouvrir"]:
+            return render(request, "suivi/refus.html", {"message": "Seul un validateur peut rouvrir une analyse signée."}, status=403)
         moteur.rouvrir(ident)
-    elif request.POST.get("nom", "").strip():
-        moteur.signer(ident, request.POST["nom"].strip(), request.POST.get("fonction", "").strip(), request.POST.getlist("coche"), request.POST.get("remarque", "").strip())
+        return redirect(reverse("execution", args=[ident]) + "#validation")
+    v = ex.lire_validation(ident)
+    s = _signature(request, ident, ex.scores(ident), v)
+    if not s["permise"]:
+        return render(request, "suivi/refus.html", {"message": s["raison"]}, status=403)
+    # Avec des comptes, on signe sous son nom ; sur le poste unique, on tape son nom
+    nom, fonction = (request.POST.get("nom", "").strip(), request.POST.get("fonction", "").strip()) if c is comptes.POSTE_LOCAL else (c.nom, c.fonction or c.role_label)
+    if nom and len(request.POST.getlist("coche")) == len(moteur.CONTROLE):
+        moteur.signer(ident, nom, fonction, request.POST.getlist("coche"), request.POST.get("remarque", "").strip(),
+                      identifiant=c.identifiant, double=s["niveau"] == "rouge")
     return redirect(reverse("execution", args=[ident]) + "#validation")
 
 

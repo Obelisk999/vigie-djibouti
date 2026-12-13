@@ -68,14 +68,14 @@
     corps.set("csrfmiddlewaretoken", document.querySelector("[name=csrfmiddlewaretoken]").value);
     try {
       const r = await fetch(salle.dataset.decider, { method: "POST", body: corps });
-      const d = await r.json();
+      const d = await r.json().catch(() => ({ ok: false, erreur: r.status === 403 ? "rôle sans ce droit" : "" }));
       if (!d.ok) throw new Error(d.erreur);
       $("v-score").textContent = d.score.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
       $("v-niveau").textContent = `niveau ${d.niveau.label.toLowerCase()}`;
       $("cadran").className = `cadran ${d.niveau.code} bouge`;
       document.body.dataset.mer = d.niveau.code; // la mer change sous les yeux du responsable
       setTimeout(() => $("cadran").classList.remove("bouge"), 700);
-    } catch (err) { fait.dataset.decision = avant; $("v-niveau").textContent = "décision non enregistrée"; }
+    } catch (err) { fait.dataset.decision = avant; $("v-niveau").textContent = err.message || "décision non enregistrée"; }
   });
 
   // --- Bulletin radio : lu par la voix du navigateur --------------------------------------------------

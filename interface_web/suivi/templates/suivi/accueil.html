@@ -23,7 +23,7 @@
   <div class="pluie"></div>
   <div class="manchette">
     <div class="etat">{{ meteo.nom }}{% if derniere and derniere.incomplet %}<span class="pastille warning"><span class="icone">!</span>Analyse incomplète</span>{% elif derniere %}<span class="pastille {{ derniere.niveau_aff.classe }}"><span class="icone">{{ derniere.niveau_aff.icone }}</span>Niveau {{ derniere.niveau_aff.label|lower }}</span>{% endif %}</div>
-    <p>{{ meteo.phrase }}{% if derniere %} Analyse du {{ derniere.date }}{% if signature %}, validée par {{ signature.nom }}{% endif %}.{% endif %}</p>
+    <p>{{ meteo.phrase }}{% if derniere %} Analyse du {{ derniere.date }}{% if signature %}, validée par {{ signature.nom }}{% if signature.visa %} et {{ signature.visa.nom }}{% endif %}{% endif %}.{% endif %}</p>
     {% if fourchette and not derniere.incomplet %}<p class="fourchette-mini">{% if fourchette.solide %}Niveau solide : il ne change pas si l'agent se trompe un peu ({{ fourchette.bas|floatformat:"0" }} à {{ fourchette.haut|floatformat:"0" }}).{% else %}Niveau à confirmer : entre {{ fourchette.bas|floatformat:"0" }} et {{ fourchette.haut|floatformat:"0" }} selon les hypothèses.{% endif %}</p>{% endif %}
     <div class="actions">
       {% if direct %}<a class="bouton" href="{% url 'execution' direct %}">Suivre l'équipage en direct</a>{% else %}<button type="button" class="bouton" data-ouvre="depart">Lancer l'équipage</button>{% endif %}

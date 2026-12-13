@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../api.dart';
+import '../ecrans/connexion.dart';
 import '../theme.dart';
 
 /// Charge des données du site et les affiche ; tirer vers le bas recharge.
@@ -33,7 +34,7 @@ class _ChargeurState extends State<Chargeur> {
       builder: (context, snap) {
         Widget corps;
         if (snap.hasError) {
-          corps = Erreur(message: '${snap.error}', reessayer: _recharger);
+          corps = Erreur(message: '${snap.error}', reessayer: _recharger, connexion: snap.error is ErreurApi && (snap.error as ErreurApi).statut == 401);
         } else if (!snap.hasData) {
           corps = const Chargement();
         } else {
@@ -114,7 +115,8 @@ class _ChargementState extends State<Chargement> with SingleTickerProviderStateM
 class Erreur extends StatelessWidget {
   final String message;
   final VoidCallback reessayer;
-  const Erreur({super.key, required this.message, required this.reessayer});
+  final bool connexion;
+  const Erreur({super.key, required this.message, required this.reessayer, this.connexion = false});
 
   @override
   Widget build(BuildContext context) {
@@ -124,9 +126,9 @@ class Erreur extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cloud_off_rounded, size: 56, color: C.coque),
+            Icon(connexion ? Icons.lock_rounded : Icons.cloud_off_rounded, size: 56, color: C.coque),
             const SizedBox(height: 12),
-            Text('Pas de liaison avec le port', style: titre(26)),
+            Text(connexion ? 'Site réservé à l\'équipage' : 'Pas de liaison avec le port', style: titre(26)),
             const SizedBox(height: 8),
             Text(
               message,
@@ -134,7 +136,16 @@ class Erreur extends StatelessWidget {
               style: const TextStyle(color: C.encre2),
             ),
             const SizedBox(height: 18),
-            FilledButton.icon(onPressed: reessayer, icon: const Icon(Icons.refresh), label: const Text('Réessayer')),
+            if (connexion)
+              FilledButton.icon(
+                onPressed: () async {
+                  if (await seConnecter(context)) reessayer();
+                },
+                icon: const Icon(Icons.login_rounded),
+                label: const Text('Se connecter'),
+              )
+            else
+              FilledButton.icon(onPressed: reessayer, icon: const Icon(Icons.refresh), label: const Text('Réessayer')),
           ],
         ),
       ),

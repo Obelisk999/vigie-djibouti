@@ -1,0 +1,14 @@
+{% extends "suivi/base.html" %}
+{% block titre %}Accès refusé, Vigie Djibouti{% endblock %}
+{% block contenu %}
+<section class="scene scene--connexion" data-scene data-mer="brume">
+  {% include "suivi/_ciel.html" %}
+  <div class="vague v1"></div><div class="vague v2 inverse"></div>
+  <div class="carte-connexion">
+    <p class="surtitre">Accès refusé</p>
+    <h1>Pas de ce rôle</h1>
+    <p>{{ message }}</p>
+    <a class="bouton" href="javascript:history.back()">Revenir</a>
+  </div>
+</section>
+{% endblock %}

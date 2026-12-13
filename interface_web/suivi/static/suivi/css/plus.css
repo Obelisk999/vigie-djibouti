@@ -199,3 +199,28 @@ html[data-anim=off] .satellite::after { display: none; }
 .mesures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.2rem; margin-top: 1.6rem; }
 .mesure { margin: .8rem 0 .4rem; }
 .mesure strong { font: 900 3.4rem/1 var(--titre); margin-right: .5rem; }
+
+/* --- Comptes : la connexion et le compte dans la barre ------------------------------------------- */
+.qui { display: flex; align-items: center; gap: .6rem; margin: 0; }
+.qui-nom { display: flex; flex-direction: column; line-height: 1.1; text-align: right; }
+.qui-nom b { white-space: nowrap; }
+.qui-nom small { opacity: .75; font-size: .75rem; white-space: nowrap; }
+.qui .sortir { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; }
+.barre nav a { white-space: nowrap; }
+@media (max-width: 1380px) { .barre { gap: 1rem; } .barre nav { gap: .9rem; } .barre nav a { font-size: .9rem; } .qui-nom small { display: none; } }
+@media (max-width: 1180px) { .barre:has(.qui) nav a { display: none; } }
+.scene--connexion { min-height: 100vh; display: grid; place-items: center; padding: 6rem var(--marge) 3rem; }
+.carte-connexion { position: relative; z-index: 5; width: min(420px, 100%); display: grid; gap: .9rem; padding: 2rem; border-radius: 26px;
+  background: rgba(255, 255, 255, .92); color: var(--encre); box-shadow: 0 24px 60px rgba(5, 60, 72, .25); backdrop-filter: blur(6px);
+  animation: monter .7s var(--sortie) both; }
+.carte-connexion h1 { margin: 0; font: 900 clamp(2.4rem, 6vw, 3.2rem)/1 var(--titre); }
+.carte-connexion .surtitre { margin: 0; font: .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lagon-fonce); }
+.carte-connexion label { display: grid; gap: .35rem; font-weight: 600; }
+.carte-connexion input { padding: .75rem .9rem; border: 2px solid var(--trait); border-radius: 12px; font: inherit; background: #fff; color: var(--encre); }
+.carte-connexion input:focus { outline: none; border-color: var(--lagon); }
+.carte-connexion .sans-compte { text-align: center; color: var(--encre-2); font-size: .9rem; }
+.signer-refus { padding: .9rem 1rem; border-radius: 12px; background: rgba(241, 138, 89, .14); }
+.signer-qui { margin: .4rem 0; }
+.tampon.visa { opacity: .8; transform: rotate(4deg); }
+@keyframes monter { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
+[data-anim=off] .carte-connexion { animation: none; }

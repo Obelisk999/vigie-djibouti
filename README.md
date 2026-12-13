@@ -105,6 +105,24 @@ Puis ouvrir http://127.0.0.1:8000/.
 
 Tout est servi en local (polices comprises) ; « Couper les animations » se trouve en bas de page.
 
+### Comptes et rôles
+
+Le site sert quatre métiers du port (capitainerie, sûreté, exploitation, direction commerciale). Chacun se connecte (bouton « Connexion ») et ne voit que les boutons de son rôle :
+
+| Rôle | Pour qui | Droits |
+|---|---|---|
+| Lecteur | exploitation, direction commerciale | tout lire ; ne change rien |
+| Officier de permanence | capitainerie | lancer et arrêter une analyse, accepter ou écarter les faits, signer un niveau vert |
+| Validateur | commandant de port, agent de sûreté | en plus : signer un niveau orange, rouvrir une analyse validée |
+| Administrateur | équipe du projet | tous les droits |
+
+Un niveau rouge demande **deux validateurs différents** : le premier pose un visa, le second contresigne. Le niveau qui décide est le plus haut entre celui de l'agent et celui recalculé après le tri : écarter des faits ne permet pas de signer seul un niveau rouge.
+La signature porte le nom du compte connecté (plus de champ « Nom » à remplir).
+
+Créer les comptes : double-cliquer sur `gerer_comptes.bat` (ou `python comptes.py`). Le mot de passe est demandé sans s'afficher ; `comptes.txt` ne garde que son empreinte (PBKDF2) et n'est jamais envoyé sur GitHub.
+Changer un mot de passe déconnecte les anciennes sessions. Sur ce PC, **sans aucun compte**, le site reste ouvert comme avant (poste unique, pour la soutenance).
+Les visiteurs non connectés gardent la lecture ; `VIGIE_PRIVE=1` ferme tout le site (lecture comprise) à qui n'a pas de compte.
+
 ### Version en ligne (Render)
 
 Le site est aussi hébergé sur Render, offre gratuite : https://vigie-djibouti.onrender.com (réglages dans `render.yaml`).
@@ -113,7 +131,8 @@ Les variables se règlent dans Render (service vigie-djibouti, Environment) ; ch
 
 | Variable | Rôle |
 |---|---|
-| `VIGIE_CODE` | code d'accès demandé pour lancer une analyse ; sans lui, le site reste en consultation |
+| `VIGIE_COMPTES` | les comptes : la ligne affichée par `python comptes.py render` (empreintes, pas de mot de passe) ; sans elle, le site reste en consultation |
+| `VIGIE_PRIVE` | facultatif : `1` réserve tout le site aux comptes |
 | `GEMINI_API_KEY` | clé gratuite de Google AI Studio (aistudio.google.com) |
 | `OLLAMA_URL` | facultatif : l'adresse affichée par `lancer_tunnel.bat` |
 
@@ -127,7 +146,7 @@ En ligne, Open-Meteo refuse souvent la météo (erreur 429 : l'adresse du serveu
 ### Application mobile (Flutter)
 
 `app_flutter/` : l'application Android (et web, Windows) du site. Elle lit l'API JSON du site, `/api/…` (`suivi/api.py`), ouverte en lecture comme les pages ;
-lancer une analyse demande le code d'accès en ligne. Détails et compilation : `app_flutter/README.md`.
+elle se connecte avec les mêmes comptes (`/api/connexion/` donne un jeton de 30 jours) pour lancer, trier, signer ou arrêter. Détails et compilation : `app_flutter/README.md`.
 
 ## Pipeline
 

@@ -20,7 +20,7 @@
   </div>
   {% if synthese.recommandations %}<section><h2>Mesures proposées</h2><ul class="mesures">{% for r in synthese.recommandations %}<li>{{ r }}</li>{% endfor %}</ul></section>{% endif %}
   <footer>
-    <div class="visa">{% if signature %}<b class="tampon">Validé</b><p>par {{ signature.nom }}{% if signature.fonction %}, {{ signature.fonction }}{% endif %}<br>le {{ signature.le }}</p>{% else %}<b class="tampon attente">À valider</b><p>Nom, fonction et signature du responsable :</p>{% endif %}</div>
+    <div class="visa">{% if signature %}<b class="tampon">Validé</b><p>par {{ signature.nom }}{% if signature.fonction %}, {{ signature.fonction }}{% endif %}{% if signature.visa %}<br>et {{ signature.visa.nom }}{% if signature.visa.fonction %}, {{ signature.visa.fonction }}{% endif %}{% endif %}<br>le {{ signature.le }}</p>{% else %}<b class="tampon attente">À valider</b><p>Nom, fonction et signature du responsable :</p>{% endif %}</div>
     <p>{{ nb_articles }} articles de {{ nb_medias }} médias, règle des {{ min_sources }} sources. Projet universitaire de Master 2 : ce document n'engage ni le port de Djibouti ni ses exploitants. À comparer aux avis officiels (UKMTO, JMIC).</p>
   </footer>
 </article></body></html>

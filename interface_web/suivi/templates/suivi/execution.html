@@ -18,7 +18,7 @@
       {% if evenements %}<a class="bouton petit" href="{% url 'briefing' ident %}">Mode présentation</a>{% endif %}
       {% if rapport_html %}<a class="bouton petit" href="{% url 'rapport_html' ident %}" target="_blank" rel="noopener">Rapport HTML</a>{% endif %}
       {% if scores %}<a class="bouton petit" href="{% url 'fiche' ident %}">Fiche A4</a>{% endif %}
-      {% if arretable %}<form method="post" action="{% url 'arreter' ident %}">{% csrf_token %}<button type="submit" class="bouton petit">■ Arrêter</button></form>{% endif %}
+      {% if arretable and droits.arreter %}<form method="post" action="{% url 'arreter' ident %}">{% csrf_token %}<button type="submit" class="bouton petit">■ Arrêter</button></form>{% endif %}
     </div>
   </div>
   <div class="quai">
