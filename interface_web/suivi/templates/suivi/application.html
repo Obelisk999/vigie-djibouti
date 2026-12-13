@@ -1,0 +1,38 @@
+{% extends "suivi/base.html" %}
+{% load static %}
+{% block titre %}L'application, Vigie Djibouti{% endblock %}
+{% block contenu %}
+<section class="scene scene--bandeau scene--appli" data-scene>
+  {% include "suivi/_ciel.html" %}
+  <div class="vague v1"></div><div class="vague v2 inverse"></div><div class="vague v3"></div>
+  <div class="bandeau-titre">
+    <p class="surtitre">Sur téléphone Android</p>
+    <h1>L'application Vigie Djibouti</h1>
+    <p class="bandeau-phrase">{% if version %}Version {{ version.version }} du {{ version.date }}, {{ version.taille }}.{% else %}Pas encore de version publiée.{% endif %} Mêmes comptes que le site.</p>
+  </div>
+</section>
+<section class="contenu appli">
+  <div class="largeur appli-grille">
+    <div class="carte appli-carte" data-entre>
+      <img class="appli-logo" src="{% static 'suivi/img/favicon.svg' %}" alt="">
+      <h2>Installer l'application</h2>
+      <img class="qr" src="{% static 'suivi/img/qr_apk.svg' %}" alt="QR code : télécharger l'application Android">
+      {% if version %}<a class="bouton" href="{% url 'apk' %}">Télécharger l'APK ({{ version.taille }})</a>{% endif %}
+      <ol>
+        <li>Scannez le code avec l'appareil photo du téléphone, ou touchez le bouton.</li>
+        <li>Ouvrez le fichier téléchargé, puis autorisez l'installation depuis le navigateur si Android le demande.</li>
+        <li>Connectez-vous avec votre compte.</li>
+      </ol>
+      <p class="muet">Les nouvelles versions sont proposées dans l'application, au lancement : elles s'installent par-dessus, sans rien perdre.</p>
+      {% if version.notes %}<p class="appli-notes"><b>Nouveautés :</b> {{ version.notes }}</p>{% endif %}
+    </div>
+    <div class="carte appli-carte" data-entre style="--i:1">
+      <img class="appli-logo" src="{% static 'suivi/img/favicon.svg' %}" alt="">
+      <h2>Ouvrir le site</h2>
+      <img class="qr" src="{% static 'suivi/img/qr_site.svg' %}" alt="QR code : ouvrir le site Vigie Djibouti">
+      <a class="bouton clair" href="{% url 'accueil' %}">vigie-djibouti.onrender.com</a>
+      <p class="muet">Le site gratuit s'endort après 15 minutes sans visite : la première page peut mettre une minute à s'afficher.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

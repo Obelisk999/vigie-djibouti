@@ -1,3 +1,13 @@
+import java.io.FileInputStream
+import java.util.Properties
+
+// La clé de signature (android/key.properties, jamais envoyée) : toutes les versions sont signées pareil,
+// ce qui permet d'installer chaque mise à jour par-dessus la précédente.
+val cle = Properties().apply {
+    val f = rootProject.file("key.properties")
+    if (f.exists()) FileInputStream(f).use { load(it) }
+}
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -30,11 +40,21 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (!cle.isEmpty) {
+            create("vigie") {
+                keyAlias = cle.getProperty("keyAlias")
+                keyPassword = cle.getProperty("keyPassword")
+                storeFile = file(cle.getProperty("storeFile"))
+                storePassword = cle.getProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Sans key.properties (autre PC), on retombe sur la clé de débogage : l'APK s'installe, mais pas par-dessus l'officiel
+            signingConfig = if (cle.isEmpty) signingConfigs.getByName("debug") else signingConfigs.getByName("vigie")
         }
     }
 }

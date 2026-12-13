@@ -14,6 +14,7 @@
     <label>Identifiant<input name="identifiant" autocomplete="username" required autofocus maxlength="40"></label>
     <label>Mot de passe<input name="mot_de_passe" type="password" autocomplete="current-password" required></label>
     <button class="bouton">Se connecter</button>
+    <a class="sans-compte appli" href="{% url 'application' %}">📱 Installer l'application Android</a>
     {% if lecture_publique %}<a class="sans-compte" href="{{ suivant }}">Continuer sans compte, en lecture seule</a>{% else %}<p class="sans-compte">Accès réservé à l'équipage du port. Pas de compte ? Demandez-le à l'administrateur.</p>{% endif %}
   </form>
 </section>

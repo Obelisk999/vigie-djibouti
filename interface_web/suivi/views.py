@@ -735,3 +735,28 @@ def rapport_html(request, ident: str):
     if not chemin.exists():
         raise Http404("Rapport pas encore généré")
     return FileResponse(chemin.open("rb"), content_type="text/html; charset=utf-8")
+
+
+# --- L'application Android : la version publiée, le fichier, et la page pour l'installer -----------------
+
+def version_publiee() -> dict | None:
+    """La dernière version de l'APK, écrite par publier_apk.py dans telechargement/version.json."""
+    f, apk = settings.TELECHARGEMENT_DIR / "version.json", settings.TELECHARGEMENT_DIR / "vigie_djibouti.apk"
+    if not f.exists() or not apk.exists():
+        return None
+    v = json.loads(f.read_text(encoding="utf-8"))
+    v["taille"] = f"{apk.stat().st_size / 1e6:.1f} Mo".replace(".", ",")
+    return v
+
+
+def apk(request):
+    """Le fichier d'installation : un téléphone Android l'installe par-dessus la version précédente."""
+    f = settings.TELECHARGEMENT_DIR / "vigie_djibouti.apk"
+    if not f.exists():
+        raise Http404("Pas encore d'application publiée")
+    return FileResponse(f.open("rb"), as_attachment=True, filename="Vigie_Djibouti.apk", content_type="application/vnd.android.package-archive")
+
+
+def application(request):
+    """Installer l'application : le QR code de l'APK, celui du site, et la marche à suivre."""
+    return render(request, "suivi/application.html", {"version": version_publiee(), "meteo": {"mer": "vert"}})

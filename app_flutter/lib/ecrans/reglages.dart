@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 
 import '../api.dart';
 import '../theme.dart';
+import '../mise_a_jour.dart';
+import '../version.dart';
 import 'connexion.dart';
 
 class EcranReglages extends StatefulWidget {
@@ -75,6 +77,15 @@ class _EcranReglagesState extends State<EcranReglages> {
           const SizedBox(height: 30),
           Text('À propos', style: titre(24)),
           const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: Image.asset('assets/logo.png', width: 40),
+              title: const Text('Vigie Djibouti $versionApp'),
+              subtitle: const Text('Les nouvelles versions sont proposées au lancement.'),
+              trailing: TextButton(onPressed: () => verifierMiseAJour(context, discret: false), child: const Text('Vérifier')),
+            ),
+          ),
+          const SizedBox(height: 12),
           const Text(
             'Vigie Djibouti suit l\'état du port de Djibouti à partir de l\'actualité : un agent IA lit la presse en quatre langues, '
             'vérifie chaque fait auprès de plusieurs médias indépendants, compte les navires et calcule un niveau de risque.\n\n'

@@ -208,7 +208,8 @@ def exige(droit: str):
     return decorateur
 
 
-LIBRES = ("/connexion/", "/api/connexion/", "/static/", "/favicon")
+# Ouverts à tous : la connexion, et de quoi installer l'application (page, APK, numéro de version)
+LIBRES = ("/connexion/", "/api/connexion/", "/static/", "/favicon", "/application/", "/app/", "/api/version/")
 
 
 class Intendant:

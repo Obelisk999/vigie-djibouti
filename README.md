@@ -148,6 +148,15 @@ En ligne, Open-Meteo refuse souvent la météo (erreur 429 : l'adresse du serveu
 `app_flutter/` : l'application Android (et web, Windows) du site. Elle lit l'API JSON du site, `/api/…` (`suivi/api.py`), ouverte en lecture comme les pages ;
 elle se connecte avec les mêmes comptes (`/api/connexion/` donne un jeton de 30 jours) pour lancer, trier, signer ou arrêter. Détails et compilation : `app_flutter/README.md`.
 
+Installer : la page `/application/` du site (ouverte à tous) montre le QR code de l'APK et celui du site ; les mêmes, à imprimer, sont dans `livrables/QR_codes`.
+L'APK est servi à `/app/vigie_djibouti.apk`.
+
+**Mettre à jour l'application** : double-cliquer sur `publier_apk.bat`. Il monte le numéro de version, compile l'APK, le dépose dans
+`interface_web/telechargement/` (avec `version.json`) et l'envoie sur le site. Au lancement suivant, chaque téléphone voit
+« Nouvelle version » et l'installe par-dessus, sans perdre sa connexion. Toutes les versions sont signées par la même clé :
+`app_flutter/android/vigie-djibouti.jks` et `key.properties`, jamais envoyés sur GitHub ni dans le zip. **Gardez-en une copie** :
+sans eux, une nouvelle version ne pourra plus s'installer par-dessus (il faudrait désinstaller l'application).
+
 ## Pipeline
 
 1. `collecte.py` : Google News (français, anglais, arabe, somali), GDELT, flux RSS maritimes ; dédoublonnage.

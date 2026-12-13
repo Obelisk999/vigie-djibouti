@@ -151,7 +151,11 @@ class _EcranConnexionState extends State<EcranConnexion> {
                     padding: const EdgeInsets.all(24),
                     child: AutofillGroup(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                        Text('SALLE DE VEILLE DU PORT', style: mono(11.5, couleur: C.lagonFonce)),
+                        Row(children: [
+                          Image.asset('assets/logo.png', width: 46, semanticLabel: 'Vigie Djibouti'),
+                          const SizedBox(width: 12),
+                          Expanded(child: Text('SALLE DE VEILLE DU PORT', style: mono(11.5, couleur: C.lagonFonce))),
+                        ]),
                         const SizedBox(height: 6),
                         Text('Montez à bord', style: titre(44)),
                         const SizedBox(height: 8),

@@ -320,3 +320,12 @@ def arreter(request, ident: str):
         return _json({"erreur": "Utilisez POST."}, status=405)
     ex.arreter(ident)
     return _json({"ok": True})
+
+
+@_ouvert
+def version(request):
+    """La dernière version de l'application, pour qu'elle propose la mise à jour. Ouvert à tous."""
+    vp = v.version_publiee()
+    if not vp:
+        return _json({"erreur": "Pas encore d'application publiée."}, status=404)
+    return _json({**vp, "apk": _absolu(request, reverse("apk"))})

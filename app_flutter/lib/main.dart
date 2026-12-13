@@ -10,6 +10,7 @@ import 'ecrans/epreuve.dart';
 import 'ecrans/meteo.dart';
 import 'ecrans/navires.dart';
 import 'ecrans/port.dart';
+import 'mise_a_jour.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -33,6 +34,11 @@ class _VigieState extends State<Vigie> {
   void initState() {
     super.initState();
     Session.entree.addListener(_porte);
+    // Une nouvelle version ? On regarde une fois, au lancement (le site peut mettre une minute à se réveiller).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final c = _navigateur.currentContext;
+      if (c != null) verifierMiseAJour(c);
+    });
   }
 
   @override

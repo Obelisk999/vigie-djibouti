@@ -118,6 +118,7 @@ class Api {
   static Future<Map<String, dynamic>> analyse(String id) => get('/api/analyses/$id/');
   static Future<Map<String, dynamic>> statut(String id) => get('/api/analyses/$id/statut/');
   static Future<Map<String, dynamic>> epreuve() => get('/api/epreuve/');
+  static Future<Map<String, dynamic>> version() => get('/api/version/');
   static Future<Map<String, dynamic>> question(String q) => get('/api/question/', {'q': q});
   static Future<Map<String, dynamic>> lancer(Map<String, dynamic> options) => post('/api/lancer/', options);
 

@@ -24,7 +24,14 @@ Se déconnecter, ou changer d'adresse de site, efface le jeton.
 
 ## Installer sur un téléphone Android
 
-Copier `Vigie_Djibouti.apk` (dossier `livrables`) sur le téléphone, l'ouvrir, et accepter l'installation d'une source inconnue.
+Scanner le QR code « Installer l'application » (page `/application/` du site, ou `livrables/QR_codes`), ou copier
+`Vigie_Djibouti.apk` (dossier `livrables`) sur le téléphone ; l'ouvrir, et accepter l'installation d'une source inconnue.
+
+## Mises à jour
+
+Au lancement, l'application lit `/api/version/` ; si le site publie un numéro plus grand que le sien (`lib/version.dart`),
+elle propose la nouvelle version, qui s'installe par-dessus. Publier une version : `publier_apk.bat` (dossier `agent_djibouti`).
+L'icône est la bouée-hublot du site (`interface_web/suivi/static/suivi/img/favicon.svg`), en icône adaptative Android.
 
 ## Compiler
 

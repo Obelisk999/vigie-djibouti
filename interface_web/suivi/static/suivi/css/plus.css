@@ -304,3 +304,14 @@ html.tiroir-ouvert { overflow: hidden; }
 .salle-resume { grid-column: 2; font-size: .93rem; font-weight: 600; opacity: .92; }
 .salle-fleche { grid-column: 3; grid-row: 1 / span 2; font-size: 1.5rem; transition: transform .3s var(--sortie); }
 .salle-tuile:hover .salle-fleche { transform: translateX(6px); }
+
+
+/* --- La page de l'application : deux QR codes ------------------------------------------------------- */
+.appli-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; }
+.appli-carte { display: grid; justify-items: center; gap: .9rem; text-align: center; padding: 2rem 1.6rem; }
+.appli-carte h2 { margin: 0; font: 900 2rem/1 var(--titre); }
+.appli-logo { width: 54px; height: 54px; }
+.appli-carte .qr { width: min(260px, 70vw); aspect-ratio: 1; padding: 10px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 3px var(--trait), 0 14px 30px rgba(6, 38, 46, .14); image-rendering: pixelated; }
+.appli-carte ol { margin: .3rem 0 0; padding-left: 1.2rem; text-align: left; line-height: 1.5; }
+.appli-notes { margin: 0; padding: .7rem 1rem; border-radius: 12px; background: rgba(10, 166, 160, .1); text-align: left; }
+.sans-compte.appli { font-weight: 700; color: var(--lagon-fonce); }
