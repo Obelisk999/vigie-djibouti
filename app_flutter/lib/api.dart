@@ -61,11 +61,8 @@ class Api {
   static Future<Map<String, dynamic>> epreuve() => get('/api/epreuve/');
   static Future<Map<String, dynamic>> question(String q) => get('/api/question/', {'q': q});
 
-  static Future<Map<String, dynamic>> lancer(Map<String, dynamic> options) async => (await _lire(() => http.post(
-        _uri('/api/lancer/'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(options),
-      ))) as Map<String, dynamic>;
+  static Future<Map<String, dynamic>> lancer(Map<String, dynamic> options) async =>
+      (await _lire(() => http.post(_uri('/api/lancer/'), headers: {'Content-Type': 'application/json'}, body: jsonEncode(options)))) as Map<String, dynamic>;
 }
 
 // Petits outils pour lire le JSON sans fâcher le typage.

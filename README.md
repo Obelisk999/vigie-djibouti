@@ -122,6 +122,13 @@ Le relais n'accepte que les requêtes portant le jeton tiré à chaque lancement
 
 Le disque de Render n'est pas permanent : une analyse faite en ligne disparaît quand le site s'endort (15 minutes sans visite) ou redémarre. Un envoi sur la branche `main` du dépôt redéploie le site.
 
+En ligne, Open-Meteo refuse souvent la météo (erreur 429 : l'adresse du serveur est partagée avec beaucoup d'autres sites) : le temps vient alors de MET Norway, et la page le signale.
+
+### Application mobile (Flutter)
+
+`app_flutter/` : l'application Android (et web, Windows) du site. Elle lit l'API JSON du site, `/api/…` (`suivi/api.py`), ouverte en lecture comme les pages ;
+lancer une analyse demande le code d'accès en ligne. Détails et compilation : `app_flutter/README.md`.
+
 ## Pipeline
 
 1. `collecte.py` : Google News (français, anglais, arabe, somali), GDELT, flux RSS maritimes ; dédoublonnage.

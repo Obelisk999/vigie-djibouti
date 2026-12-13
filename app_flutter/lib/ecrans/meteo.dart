@@ -22,12 +22,17 @@ class EcranMeteo extends StatelessWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top + 12, bottom: 24),
           children: [
-            Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 14), child: Entete('Port de Djibouti · en ce moment', 'La météo du port', couleur: C.encre)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+              child: Entete('Port de Djibouti · en ce moment', 'La météo du port', couleur: C.encre),
+            ),
             if (m == null)
               Bloc(
                 intitule: 'Météo indisponible',
                 icone: Icons.cloud_off_rounded,
-                child: Text('Les services météo ne répondent pas pour l\'instant${causes['meteo'] != null ? ' (${causes['meteo']})' : ''}. Tirez vers le bas pour réessayer.'),
+                child: Text(
+                  'Les services météo ne répondent pas pour l\'instant${causes['meteo'] != null ? ' (${causes['meteo']})' : ''}. Tirez vers le bas pour réessayer.',
+                ),
               )
             else ...[
               Apparition(child: _Maintenant(m, mer)),
@@ -35,21 +40,37 @@ class EcranMeteo extends StatelessWidget {
                 intitule: 'Les cinq jours',
                 icone: Icons.date_range_rounded,
                 rang: 1,
-                child: Column(children: [
-                  for (final (i, j) in m.l('prevision').indexed)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Row(children: [
-                        SizedBox(width: 96, child: Text(i == 0 ? 'Aujourd\'hui' : _majuscule(j.t('jour')), style: const TextStyle(fontWeight: FontWeight.w700))),
-                        IconeCiel(j.t('icone'), taille: 30),
-                        const SizedBox(width: 10),
-                        Expanded(child: Text(j.t('ciel'), style: const TextStyle(color: C.encre2))),
-                        Text('${j.t('temperature')}°', style: titre(24)),
-                        const SizedBox(width: 12),
-                        SizedBox(width: 74, child: Text('${j.t('rafale')} nœuds', textAlign: TextAlign.right, style: mono(11, couleur: C.encre2))),
-                      ]),
-                    ),
-                ]),
+                child: Column(
+                  children: [
+                    for (final (i, j) in m.l('prevision').indexed)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 96,
+                              child: Text(i == 0 ? 'Aujourd\'hui' : _majuscule(j.t('jour')), style: const TextStyle(fontWeight: FontWeight.w700)),
+                            ),
+                            IconeCiel(j.t('icone'), taille: 30),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(j.t('ciel'), style: const TextStyle(color: C.encre2)),
+                            ),
+                            Text('${j.t('temperature')}°', style: titre(24)),
+                            const SizedBox(width: 12),
+                            SizedBox(
+                              width: 74,
+                              child: Text(
+                                '${j.t('rafale')} nœuds',
+                                textAlign: TextAlign.right,
+                                style: mono(11, couleur: C.encre2),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ],
             Bloc(
@@ -57,15 +78,23 @@ class EcranMeteo extends StatelessWidget {
               icone: Icons.notifications_active_rounded,
               rang: 2,
               child: c.l('alertes').isEmpty
-                  ? const Row(children: [
-                      Icon(Icons.check_circle_rounded, color: C.good),
-                      SizedBox(width: 10),
-                      Expanded(child: Text('Aucune alerte : ni coup de vent, ni forte houle, ni tempête de poussière, ni séisme.')),
-                    ])
-                  : Column(children: [
-                      for (final a in c.l('alertes'))
-                        ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.warning_rounded, color: C.serious), title: Text(a.t('texte'))),
-                    ]),
+                  ? const Row(
+                      children: [
+                        Icon(Icons.check_circle_rounded, color: C.good),
+                        SizedBox(width: 10),
+                        Expanded(child: Text('Aucune alerte : ni coup de vent, ni forte houle, ni tempête de poussière, ni séisme.')),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        for (final a in c.l('alertes'))
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            leading: const Icon(Icons.warning_rounded, color: C.serious),
+                            title: Text(a.t('texte')),
+                          ),
+                      ],
+                    ),
             ),
             if (c.l('seismes').isNotEmpty)
               Bloc(
@@ -73,15 +102,20 @@ class EcranMeteo extends StatelessWidget {
                 sous: 'Moins de 400 km, deux dernières semaines (USGS). Djibouti est posé sur le rift de l\'Afar.',
                 icone: Icons.waves_rounded,
                 rang: 3,
-                child: Column(children: [
-                  for (final s in c.l('seismes'))
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: CircleAvatar(backgroundColor: C.sable, child: Text(nb(s.n('magnitude')), style: const TextStyle(fontWeight: FontWeight.w800))),
-                      title: Text(s.t('lieu')),
-                      subtitle: Text(s.t('date')),
-                    ),
-                ]),
+                child: Column(
+                  children: [
+                    for (final s in c.l('seismes'))
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: CircleAvatar(
+                          backgroundColor: C.sable,
+                          child: Text(nb(s.n('magnitude')), style: const TextStyle(fontWeight: FontWeight.w800)),
+                        ),
+                        title: Text(s.t('lieu')),
+                        subtitle: Text(s.t('date')),
+                      ),
+                  ],
+                ),
               ),
             if (c.m('satellite')?.t('url').isNotEmpty ?? false)
               Bloc(
@@ -107,8 +141,8 @@ class EcranMeteo extends StatelessWidget {
                 m == null
                     ? ''
                     : m.t('source') == 'MET Norway'
-                        ? 'Temps : MET Norway (Open-Meteo refuse le serveur pour l\'instant, rafales estimées). Séismes : USGS. Relevé à ${m.t('heure')}.'
-                        : 'Open-Meteo pour le temps et la mer, USGS pour les séismes. Relevé à ${m.t('heure')}, heure de Djibouti.',
+                    ? 'Temps : MET Norway (Open-Meteo refuse le serveur pour l\'instant, rafales estimées). Séismes : USGS. Relevé à ${m.t('heure')}.'
+                    : 'Open-Meteo pour le temps et la mer, USGS pour les séismes. Relevé à ${m.t('heure')}, heure de Djibouti.',
                 style: mono(11, couleur: C.encre2),
               ),
             ),
@@ -140,32 +174,58 @@ class _Maintenant extends StatelessWidget {
             colors: m['jour'] == true ? const [Color(0xFF5FD6E2), Color(0xFF0A8F97)] : const [Color(0xFF132A32), Color(0xFF053C48)],
           ),
         ),
-        child: Column(children: [
-          Row(children: [
-            IconeCiel(m.t('icone'), taille: 92),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Compteur(m.n('temperature') ?? 0, suffixe: '°', style: titre(76, couleur: Colors.white)),
-                Text(m.t('ciel'), style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)),
-              ]),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                IconeCiel(m.t('icone'), taille: 92),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Compteur(
+                        m.n('temperature') ?? 0,
+                        suffixe: '°',
+                        style: titre(76, couleur: Colors.white),
+                      ),
+                      Text(
+                        m.t('ciel'),
+                        style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-          ]),
-          const SizedBox(height: 18),
-          Row(children: [
-            Expanded(child: _Case(enfant: RoseVent(m.n('cap') ?? 0), valeur: '${m.t('vent')} nœuds', legende: 'vent ${_de(m.t('direction'))}, rafales ${m.t('rafale')}')),
-            const SizedBox(width: 10),
-            Expanded(
-              child: mer != null
-                  ? _Case(enfant: const Houle(), valeur: '${nb(mer!.n('vague'))} m', legende: 'de vagues au détroit')
-                  : _Case(enfant: const Icon(Icons.water_drop_rounded, color: Colors.white, size: 40), valeur: '${m.t('humidite')} %', legende: 'd\'humidité'),
+            const SizedBox(height: 18),
+            Row(
+              children: [
+                Expanded(
+                  child: _Case(
+                    enfant: RoseVent(m.n('cap') ?? 0),
+                    valeur: '${m.t('vent')} nœuds',
+                    legende: 'vent ${_de(m.t('direction'))}, rafales ${m.t('rafale')}',
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: mer != null
+                      ? _Case(enfant: const Houle(), valeur: '${nb(mer!.n('vague'))} m', legende: 'de vagues au détroit')
+                      : _Case(
+                          enfant: const Icon(Icons.water_drop_rounded, color: Colors.white, size: 40),
+                          valeur: '${m.t('humidite')} %',
+                          legende: 'd\'humidité',
+                        ),
+                ),
+              ],
             ),
-          ]),
-          if (m['visibilite'] != null) ...[
-            const SizedBox(height: 10),
-            Text('Visibilité ${m.t('visibilite')} km', style: const TextStyle(color: Colors.white70)),
+            if (m['visibilite'] != null) ...[
+              const SizedBox(height: 10),
+              Text('Visibilité ${m.t('visibilite')} km', style: const TextStyle(color: Colors.white70)),
+            ],
           ],
-        ]),
+        ),
       ),
     );
   }
@@ -183,11 +243,17 @@ class _Case extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(color: Colors.white.withValues(alpha: .14), borderRadius: BorderRadius.circular(18)),
-      child: Column(children: [
-        SizedBox(height: 64, child: Center(child: enfant)),
-        Text(valeur, style: titre(26, couleur: Colors.white)),
-        Text(legende, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 12.5)),
-      ]),
+      child: Column(
+        children: [
+          SizedBox(height: 64, child: Center(child: enfant)),
+          Text(valeur, style: titre(26, couleur: Colors.white)),
+          Text(
+            legende,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white70, fontSize: 12.5),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -233,7 +299,13 @@ class _Rose extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6;
     canvas.drawCircle(c, s.width / 2 - 2, blanc);
-    final tp = TextPainter(text: const TextSpan(text: 'N', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800)), textDirection: TextDirection.ltr)..layout();
+    final tp = TextPainter(
+      text: const TextSpan(
+        text: 'N',
+        style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
     tp.paint(canvas, Offset(c.dx - tp.width / 2, 3));
     canvas.save();
     canvas.translate(c.dx, c.dy);
@@ -269,7 +341,10 @@ class _HouleState extends State<Houle> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(animation: _a, builder: (_, _) => CustomPaint(size: const Size(70, 44), painter: _Vaguelettes(_a.value)));
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _a,
+    builder: (_, _) => CustomPaint(size: const Size(70, 44), painter: _Vaguelettes(_a.value)),
+  );
 }
 
 class _Vaguelettes extends CustomPainter {
@@ -283,11 +358,14 @@ class _Vaguelettes extends CustomPainter {
         final y = s.height * (.4 + k * .3) + 5 * sin((x / s.width * 2 + t * (k == 0 ? 1 : -1)) * 2 * pi);
         x == 0 ? p.moveTo(x, y) : p.lineTo(x, y);
       }
-      canvas.drawPath(p, Paint()
-        ..color = Colors.white.withValues(alpha: k == 0 ? .95 : .6)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round);
+      canvas.drawPath(
+        p,
+        Paint()
+          ..color = Colors.white.withValues(alpha: k == 0 ? .95 : .6)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3
+          ..strokeCap = StrokeCap.round,
+      );
     }
   }
 
@@ -314,11 +392,11 @@ class _IconeCielState extends State<IconeCiel> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) => RepaintBoundary(
-        child: AnimatedBuilder(
-          animation: _a,
-          builder: (_, _) => CustomPaint(size: Size.square(widget.taille), painter: _Ciel(widget.icone, _a.value)),
-        ),
-      );
+    child: AnimatedBuilder(
+      animation: _a,
+      builder: (_, _) => CustomPaint(size: Size.square(widget.taille), painter: _Ciel(widget.icone, _a.value)),
+    ),
+  );
 }
 
 class _Ciel extends CustomPainter {
@@ -339,7 +417,9 @@ class _Ciel extends CustomPainter {
     }
   }
 
-  void _nuage(Canvas c, Offset o, double r, Color couleur) {
+  void _nuage(Canvas c, Offset o, double r, Color couleur, {bool ombre = true}) {
+    // Une ombre légère d'abord : le nuage blanc reste visible sur une carte blanche
+    if (ombre) _nuage(c, o + Offset(0, r * .1), r * 1.06, const Color(0x40053C48), ombre: false);
     final p = Paint()..color = couleur;
     c.drawCircle(o + Offset(-r * .55, r * .1), r * .55, p);
     c.drawCircle(o + Offset(r * .05, -r * .2), r * .72, p);
@@ -361,20 +441,27 @@ class _Ciel extends CustomPainter {
         _nuage(canvas, Offset(w * .5 + derive, w * .5), w * .3, const Color(0xFFE6EEF0));
       case 'brume':
         for (var k = 0; k < 3; k++) {
-          canvas.drawLine(Offset(w * .15 + derive * (k.isEven ? 1 : -1), w * (.35 + k * .15)), Offset(w * .85 + derive * (k.isEven ? 1 : -1), w * (.35 + k * .15)),
-              Paint()
-                ..color = Colors.white.withValues(alpha: .85)
-                ..strokeWidth = w * .07
-                ..strokeCap = StrokeCap.round);
+          canvas.drawLine(
+            Offset(w * .15 + derive * (k.isEven ? 1 : -1), w * (.35 + k * .15)),
+            Offset(w * .85 + derive * (k.isEven ? 1 : -1), w * (.35 + k * .15)),
+            Paint()
+              ..color = Colors.white.withValues(alpha: .85)
+              ..strokeWidth = w * .07
+              ..strokeCap = StrokeCap.round,
+          );
         }
       case 'pluie' || 'orage':
         _nuage(canvas, Offset(w * .5, w * .38), w * .27, const Color(0xFFCFDDE2));
         for (var k = 0; k < 3; k++) {
           final y = w * .62 + ((t * 4 + k * .33) % 1) * w * .3;
-          canvas.drawLine(Offset(w * (.32 + k * .18), y), Offset(w * (.29 + k * .18), y + w * .09), Paint()
-            ..color = C.info
-            ..strokeWidth = w * .045
-            ..strokeCap = StrokeCap.round);
+          canvas.drawLine(
+            Offset(w * (.32 + k * .18), y),
+            Offset(w * (.29 + k * .18), y + w * .09),
+            Paint()
+              ..color = C.info
+              ..strokeWidth = w * .045
+              ..strokeCap = StrokeCap.round,
+          );
         }
         if (icone == 'orage' && (t * 4) % 1 < .15) {
           final eclair = Path()

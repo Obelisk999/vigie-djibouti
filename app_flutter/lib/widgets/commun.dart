@@ -39,7 +39,10 @@ class _ChargeurState extends State<Chargeur> {
         } else {
           corps = RefreshIndicator(color: C.lagonFonce, onRefresh: _recharger, child: widget.construire(context, snap.data!, _recharger));
         }
-        return AnimatedSwitcher(duration: const Duration(milliseconds: 450), child: KeyedSubtree(key: ValueKey(snap.connectionState == ConnectionState.done ? snap.hasError : null), child: corps));
+        return AnimatedSwitcher(
+          duration: const Duration(milliseconds: 450),
+          child: KeyedSubtree(key: ValueKey(snap.connectionState == ConnectionState.done ? snap.hasError : null), child: corps),
+        );
       },
     );
   }
@@ -73,27 +76,36 @@ class _ChargementState extends State<Chargement> with SingleTickerProviderStateM
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          AnimatedBuilder(
-            animation: _a,
-            builder: (_, _) => Transform.translate(
-              offset: Offset(0, 6 * sin(_a.value * pi)),
-              child: Transform.rotate(angle: .12 * (_a.value - .5), child: const Icon(Icons.directions_boat_filled, size: 64, color: C.lagonFonce)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedBuilder(
+              animation: _a,
+              builder: (_, _) => Transform.translate(
+                offset: Offset(0, 6 * sin(_a.value * pi)),
+                child: Transform.rotate(
+                  angle: .12 * (_a.value - .5),
+                  child: const Icon(Icons.directions_boat_filled, size: 64, color: C.lagonFonce),
+                ),
+              ),
             ),
-          ),
-          const SizedBox(height: 18),
-          Text('La vigie scrute l\'horizon…', style: titre(24, couleur: C.encre)),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 400),
-            child: _long
-                ? const Padding(
-                    padding: EdgeInsets.only(top: 10),
-                    child: Text('Le site en ligne se réveille après une pause : la première visite peut prendre une minute.',
-                        textAlign: TextAlign.center, style: TextStyle(color: C.encre2)),
-                  )
-                : const SizedBox(width: 260),
-          ),
-        ]),
+            const SizedBox(height: 18),
+            Text('La vigie scrute l\'horizon…', style: titre(24, couleur: C.encre)),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 400),
+              child: _long
+                  ? const Padding(
+                      padding: EdgeInsets.only(top: 10),
+                      child: Text(
+                        'Le site en ligne se réveille après une pause : la première visite peut prendre une minute.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: C.encre2),
+                      ),
+                    )
+                  : const SizedBox(width: 260),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -109,15 +121,22 @@ class Erreur extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.cloud_off_rounded, size: 56, color: C.coque),
-          const SizedBox(height: 12),
-          Text('Pas de liaison avec le port', style: titre(26)),
-          const SizedBox(height: 8),
-          Text(message, textAlign: TextAlign.center, style: const TextStyle(color: C.encre2)),
-          const SizedBox(height: 18),
-          FilledButton.icon(onPressed: reessayer, icon: const Icon(Icons.refresh), label: const Text('Réessayer')),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.cloud_off_rounded, size: 56, color: C.coque),
+            const SizedBox(height: 12),
+            Text('Pas de liaison avec le port', style: titre(26)),
+            const SizedBox(height: 8),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: C.encre2),
+            ),
+            const SizedBox(height: 18),
+            FilledButton.icon(onPressed: reessayer, icon: const Icon(Icons.refresh), label: const Text('Réessayer')),
+          ],
+        ),
       ),
     );
   }
@@ -138,7 +157,10 @@ class Apparition extends StatelessWidget {
       builder: (_, v, enfant) {
         final retard = (min(rang, 8) * 90) / (520 + 90 * min(rang, 8));
         final p = ((v - retard) / (1 - retard)).clamp(0.0, 1.0);
-        return Opacity(opacity: p, child: Transform.translate(offset: Offset(0, 28 * (1 - p)), child: enfant));
+        return Opacity(
+          opacity: p,
+          child: Transform.translate(offset: Offset(0, 28 * (1 - p)), child: enfant),
+        );
       },
       child: child,
     );
@@ -163,22 +185,31 @@ class Bloc extends StatelessWidget {
         child: Card(
           child: Padding(
             padding: const EdgeInsets.all(18),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                if (icone != null) ...[
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: const BoxDecoration(color: C.ecume, shape: BoxShape.circle),
-                    child: Icon(icone, size: 20, color: C.lagonFonce),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    if (icone != null) ...[
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: const BoxDecoration(color: C.ecume, shape: BoxShape.circle),
+                        child: Icon(icone, size: 20, color: C.lagonFonce),
+                      ),
+                      const SizedBox(width: 10),
+                    ],
+                    Expanded(child: Text(intitule, style: titre(24))),
+                  ],
+                ),
+                if (sous != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(sous!, style: const TextStyle(color: C.encre2)),
                   ),
-                  const SizedBox(width: 10),
-                ],
-                Expanded(child: Text(intitule, style: titre(24))),
-              ]),
-              if (sous != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(sous!, style: const TextStyle(color: C.encre2))),
-              const SizedBox(height: 14),
-              child,
-            ]),
+                const SizedBox(height: 14),
+                child,
+              ],
+            ),
           ),
         ),
       ),
@@ -201,7 +232,10 @@ class Pastille extends StatelessWidget {
         borderRadius: BorderRadius.circular(99),
         border: Border.all(color: couleur.withValues(alpha: .5)),
       ),
-      child: Text(texte, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: plein ? Colors.white : Color.lerp(couleur, C.encre, .45))),
+      child: Text(
+        texte,
+        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: plein ? Colors.white : Color.lerp(couleur, C.encre, .45)),
+      ),
     );
   }
 }
@@ -225,7 +259,10 @@ class Barre extends StatelessWidget {
           tween: Tween(begin: 0, end: valeur.clamp(0, 1)),
           duration: const Duration(milliseconds: 1100),
           curve: Curves.easeOutCubic,
-          builder: (_, v, _) => FractionallySizedBox(widthFactor: max(v, .015), child: Container(color: couleur)),
+          builder: (_, v, _) => FractionallySizedBox(
+            widthFactor: max(v, .015),
+            child: Container(color: couleur),
+          ),
         ),
       ),
     );
@@ -265,7 +302,11 @@ class Courbe extends StatelessWidget {
       tween: Tween(begin: 0, end: 1),
       duration: const Duration(milliseconds: 1300),
       curve: Curves.easeInOutCubic,
-      builder: (_, p, _) => SizedBox(height: hauteur, width: double.infinity, child: CustomPaint(painter: _Courbe(valeurs, couleur, reference, p))),
+      builder: (_, p, _) => SizedBox(
+        height: hauteur,
+        width: double.infinity,
+        child: CustomPaint(painter: _Courbe(valeurs, couleur, reference, p)),
+      ),
     );
   }
 }
@@ -290,9 +331,13 @@ class _Courbe extends CustomPainter {
     if (ref != null) {
       final y = s.height - 4 - (ref! - mini) / (maxi - mini) * (s.height - 8);
       for (var x = 0.0; x < s.width; x += 8) {
-        canvas.drawLine(Offset(x, y), Offset(x + 4, y), Paint()
-          ..color = C.encre2.withValues(alpha: .5)
-          ..strokeWidth = 1.2);
+        canvas.drawLine(
+          Offset(x, y),
+          Offset(x + 4, y),
+          Paint()
+            ..color = C.encre2.withValues(alpha: .5)
+            ..strokeWidth = 1.2,
+        );
       }
     }
     final n = max(2, (v.length * progres).ceil());
@@ -305,11 +350,14 @@ class _Courbe extends CustomPainter {
       ..lineTo(0, s.height)
       ..close();
     canvas.drawPath(aire, Paint()..color = couleur.withValues(alpha: .12));
-    canvas.drawPath(ligne, Paint()
-      ..color = couleur
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.4
-      ..strokeJoin = StrokeJoin.round);
+    canvas.drawPath(
+      ligne,
+      Paint()
+        ..color = couleur
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..strokeJoin = StrokeJoin.round,
+    );
     canvas.drawCircle(pt(n - 1), 4, Paint()..color = couleur);
   }
 
@@ -333,10 +381,13 @@ class Entete extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(surtitre.toUpperCase(), style: mono(12, couleur: couleur.withValues(alpha: .85))),
-      const SizedBox(height: 4),
-      Text(intitule, style: titre(46, couleur: couleur)),
-    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(surtitre.toUpperCase(), style: mono(12, couleur: couleur.withValues(alpha: .85))),
+        const SizedBox(height: 4),
+        Text(intitule, style: titre(46, couleur: couleur)),
+      ],
+    );
   }
 }

@@ -1,17 +1,34 @@
-# vigie_djibouti
+# Vigie Djibouti, l'application (Flutter)
 
-Vigie Djibouti : l'état du port de Djibouti
+L'application mobile du site Vigie Djibouti. Elle ne refait aucun calcul : elle lit le site par son API JSON
+(`interface_web/suivi/api.py`) et montre la même chose, adaptée au téléphone.
 
-## Getting Started
+| Onglet | Ce qu'il montre | Adresse lue |
+|---|---|---|
+| Le port | La mer du jour (calme, agitée, tempête), le score, le journal de bord, les faits et leurs sources, le trafic, les prévisions, l'équipage, l'historique | `/api/accueil/` |
+| Météo | Temps, vent, vagues, cinq jours, alertes, séismes, image satellite | `/api/capteurs/` |
+| Navires | Les navires à quai, par famille, et ceux qu'on attend à Doraleh | `/api/navires/` |
+| Analyses | Toutes les analyses, le détail de chacune, le lancement d'une nouvelle et son suivi en direct | `/api/analyses/`, `/api/lancer/` |
+| Épreuve | La crise de 2023 rejouée et les mesures des modèles | `/api/epreuve/` |
 
-This project is a starting point for a Flutter application.
+« Demander à la Vigie » (loupe en haut de l'accueil) utilise `/api/question/`. Les réglages (curseurs en haut de l'accueil)
+changent l'adresse du site lu : le site en ligne par défaut, ou le PC du projet sur le même réseau.
 
-A few resources to get you started if this is your first Flutter project:
+## Installer sur un téléphone Android
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Copier `Vigie_Djibouti.apk` (dossier `livrables`) sur le téléphone, l'ouvrir, et accepter l'installation d'une source inconnue.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Compiler
+
+Flutter 3.41 ou plus récent. Attention : la compilation Android échoue si le chemin du dossier contient une virgule
+(c'est le cas du dossier du projet, « AI Sectorielle, Secteur portuaire ») : copier `app_flutter` dans un dossier sans virgule pour compiler l'APK.
+
+```
+flutter pub get
+flutter run                      # sur un téléphone branché ou un émulateur
+flutter build apk --release      # build/app/outputs/flutter-apk/app-release.apk
+flutter build web --release      # build/web : la version navigateur (ajouter ?onglet=1 à l'adresse pour ouvrir un onglet)
+flutter build windows --release  # build/windows/x64/runner/Release
+```
+
+Le site en ligne s'endort après 15 minutes sans visite : le premier écran peut alors mettre une minute à s'afficher.

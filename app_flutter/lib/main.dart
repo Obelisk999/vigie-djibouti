@@ -23,12 +23,7 @@ class Vigie extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Vigie Djibouti',
-      debugShowCheckedModeBanner: false,
-      theme: theme(),
-      home: const Navigation(),
-    );
+    return MaterialApp(title: 'Vigie Djibouti', debugShowCheckedModeBanner: false, theme: theme(), home: const Navigation());
   }
 }
 
@@ -39,24 +34,30 @@ class Navigation extends StatefulWidget {
 }
 
 class _NavigationState extends State<Navigation> {
-  int _onglet = 0;
+  // Sur la version web, ?onglet=2 ouvre directement un onglet (pratique pour une démonstration)
+  int _onglet = (int.tryParse(Uri.base.queryParameters['onglet'] ?? '') ?? 0).clamp(0, 4);
   // Chaque onglet est construit à sa première visite, puis gardé.
-  final _vus = <int>{0};
+  late final _vus = <int>{_onglet};
 
   static const _ecrans = [EcranPort(), EcranMeteo(), EcranNavires(), EcranAnalyses(), EcranEpreuve()];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(children: [
-        for (var i = 0; i < _ecrans.length; i++)
-          if (_vus.contains(i))
-            AnimatedOpacity(
-              opacity: _onglet == i ? 1 : 0,
-              duration: const Duration(milliseconds: 280),
-              child: IgnorePointer(ignoring: _onglet != i, child: TickerMode(enabled: _onglet == i, child: _ecrans[i])),
-            ),
-      ]),
+      body: Stack(
+        children: [
+          for (var i = 0; i < _ecrans.length; i++)
+            if (_vus.contains(i))
+              AnimatedOpacity(
+                opacity: _onglet == i ? 1 : 0,
+                duration: const Duration(milliseconds: 280),
+                child: IgnorePointer(
+                  ignoring: _onglet != i,
+                  child: TickerMode(enabled: _onglet == i, child: _ecrans[i]),
+                ),
+              ),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _onglet,
         onDestinationSelected: (i) => setState(() {

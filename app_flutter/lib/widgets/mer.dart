@@ -30,17 +30,21 @@ class _SceneMerState extends State<SceneMer> with SingleTickerProviderStateMixin
   Widget build(BuildContext context) {
     return SizedBox(
       height: widget.hauteur,
-      child: Stack(fit: StackFit.expand, children: [
-        // Le changement de niveau se fait en fondu
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 900),
-          child: RepaintBoundary(
-            key: ValueKey(widget.mer),
-            child: CustomPaint(painter: _Peintre(widget.mer, _horloge, widget.bateau)),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Le changement de niveau se fait en fondu
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 900),
+            child: RepaintBoundary(
+              key: ValueKey(widget.mer),
+              // SizedBox.expand : dans l'AnimatedSwitcher, la scène reçoit des contraintes lâches et prendrait sinon une taille nulle
+              child: SizedBox.expand(child: CustomPaint(painter: _Peintre(widget.mer, _horloge, widget.bateau))),
+            ),
           ),
-        ),
-        if (widget.enfant != null) widget.enfant!,
-      ]),
+          if (widget.enfant != null) widget.enfant!,
+        ],
+      ),
     );
   }
 }
@@ -127,8 +131,10 @@ class _Peintre extends CustomPainter {
     const couleurs = [C.lagonFonce, C.soleil, C.corail, C.info, Color(0xFFA8186A), C.lagon];
     for (var i = 0; i < 7; i++) {
       for (var j = 0; j < (i.isEven ? 3 : 2); j++) {
-        canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-l / 2 + 22 + i * 12.5, -24 - j * 9.5, 11.5, 8.5), const Radius.circular(1.5)),
-            Paint()..color = couleurs[(i * 2 + j) % couleurs.length]);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTWH(-l / 2 + 22 + i * 12.5, -24 - j * 9.5, 11.5, 8.5), const Radius.circular(1.5)),
+          Paint()..color = couleurs[(i * 2 + j) % couleurs.length],
+        );
       }
     }
     // La passerelle
